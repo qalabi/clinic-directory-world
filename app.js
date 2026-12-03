@@ -546,4 +546,270 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
     if (dy > 110) dismissSheet();
   });
 })();
+
+/* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
+var P = {
+  ar: { official: 'من صفحاتها الرسمية', officialSub: 'منشآت أخذنا بياناتها من موقعها الرسمي', phone: 'يوجد رقم هاتف', phoneSub: 'اتصل بالمنشأة مباشرة', all: 'كل المنشآت', hospitalsIn: 'مستشفيات في ', seeAll: 'الكل',
+    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar-EG') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.' },
+  en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
+    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.' }
+};
+function p(k) { return P[lang][k]; }
+var HUES = [['#4a1d6b', '#8e44ad'], ['#6a1b5f', '#c2569f'], ['#3d2a7a', '#7e6bd6'], ['#7b2147', '#d0638f'], ['#552a86', '#a77ae0'], ['#5b1f4e', '#b4509a'], ['#43307f', '#8f7fe0'], ['#702a6a', '#c77ac0']];
+function hueOf(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return HUES[h % HUES.length]; }
+var CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg>';
+function nm(r) { return lang === 'ar' ? (r[3] || r[2]) : (r[2] || r[3]); }
+function cty(r) { return lang === 'ar' ? (r[5] || r[4]) : (r[4] || r[5]); }
+function fLink(r) { return '#/c/' + r[0].toLowerCase() + '/' + r[1]; }
+function icon(r) { var h = hueOf(r[0] + r[1]); return '<span class="ficon" style="background:linear-gradient(145deg,' + h[0] + ',' + h[1] + ')">' + CROSS + '</span>'; }
+function tile(r, km) {
+  return '<a class="ftile" href="' + esc(fLink(r)) + '">' + icon(r) + '<span class="fname">' + esc(nm(r)) + '</span><span class="fsub">' + esc(cty(r) || p('hospital')) + (km != null ? ' \u00b7 ' + Math.round(km) + ' ' + p('km') : '') + '</span>' +
+    '<span class="fbadges">' + (r[9] ? '<i class="bd off">' + p('badgeOff') + '</i>' : '') + (r[8] ? '<i class="bd ph">' + p('badgePh') + '</i>' : '') + '</span></a>';
+}
+var ROWS = null;
+function buildRows(all) {
+  if (ROWS) return ROWS;
+  var byCity = {};
+  all.forEach(function (r) { if (!r[4] && !r[5]) return; var k = r[0] + '|' + (r[4] || r[5]); (byCity[k] = byCity[k] || []).push(r); });
+  var cities = Object.keys(byCity).map(function (k) { return { k: k, n: byCity[k].length, rows: byCity[k] }; }).filter(function (c) { return c.n >= 8; })
+    .sort(function (a, b) { return b.n - a.n; });
+  var seenName = {}, top = [];
+  cities.forEach(function (c) { var nme = c.k.split('|')[1]; if (!seenName[nme] && top.length < 14) { seenName[nme] = 1; top.push(c); } });
+  var phone = all.filter(function (r) { return r[8] && !r[9]; });
+  phone = phone.slice().sort(function (a, b) { return (hueOf(a[1] + 'x')[0] + a[1]) < (hueOf(b[1] + 'x')[0] + b[1]) ? -1 : 1; });
+  ROWS = { all: all, official: all.filter(function (r) { return r[9]; }), phone: phone, cities: top, byCity: byCity };
+  return ROWS;
+}
+function rowSection(title, sub, key, rows, km) {
+  if (!rows.length) return '';
+  return '<section class="prow"><div class="prow-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div><a class="seeall" href="#/l/' + encodeURIComponent(key) + '">' + p('seeAll') + '</a></div>' +
+    '<div class="hscroll">' + rows.slice(0, 16).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
+}
+function homeView() {
+  return '<header class="topbar"><span class="brand">' + esc(t('title')) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
+    '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
+    '<div id="nearsec"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></div><div id="rows"><div class="skel"></div></div>';
+}
+function fillHome(R) {
+  var h = rowSection(p('official'), p('officialSub'), 'official', R.official) + rowSection(p('phone'), p('phoneSub'), 'phone', R.phone);
+  R.cities.forEach(function (c) { var f = c.rows[0]; h += rowSection(p('hospitalsIn') + cty(f), '', 'city:' + c.k, c.rows); });
+  h += '<section class="prow"><div class="prow-head"><div><h2>' + p('all') + '</h2><p>' + p('count')(R.all.length) + '</p></div></div><div class="vgrid" id="vg"></div><button type="button" class="morebtn" id="vmore">' + p('more') + '</button></section>';
+  h += '<p class="foot">' + t('warn') + '</p><div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
+  document.getElementById('rows').innerHTML = h;
+  fillGrid(R.all, 'vg', 'vmore');
+}
+var gridState = {};
+function fillGrid(rows, gid, bid) {
+  var g = document.getElementById(gid), b = document.getElementById(bid); if (!g) return;
+  var st = gridState[gid] = { rows: rows, n: 0 };
+  var step = function () { var next = st.rows.slice(st.n, st.n + 48); g.insertAdjacentHTML('beforeend', next.map(function (r) { return tile(r, r.km); }).join('')); st.n += next.length; if (b) b.hidden = st.n >= st.rows.length; };
+  step(); if (b) b.onclick = step;
+}
+function listRows(key, R) {
+  if (key === 'official') return { title: p('official'), rows: R.official };
+  if (key === 'phone') return { title: p('phone'), rows: R.phone };
+  if (key === 'near') return { title: p('near'), rows: nearRows || [] };
+  if (key.indexOf('city:') === 0) { var rs = R.byCity[key.slice(5)] || []; return { title: p('hospitalsIn') + (rs[0] ? cty(rs[0]) : ''), rows: rs }; }
+  return { title: p('all'), rows: R.all };
+}
+function listView(key, R) {
+  var l = listRows(key, R);
+  return '<header class="topbar"><button type="button" class="nav-back" data-back="#/"><span class="chev back"></span>' + p('back') + '</button><span class="brand small">' + esc(l.title) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
+    '<h1 class="ltitle">' + esc(l.title) + '</h1><p class="fact">' + p('count')(l.rows.length) + '</p>' + (l.rows.length ? '<div class="vgrid" id="lg"></div><button type="button" class="morebtn" id="lmore">' + p('more') + '</button>' : '<p class="foot">' + p('empty') + '</p>');
+}
+var nearRows = null;
+function nearBtn() {
+  var box = document.getElementById('nearsec'); if (!box) return;
+  if (!navigator.geolocation) { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; return; }
+  box.innerHTML = '<p class="foot">' + p('nearWait') + '</p>';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var la = pos.coords.latitude, lo = pos.coords.longitude;
+    load('data/all.json').then(function (all) {
+      nearRows = all.filter(function (r) { return r[6] || r[7]; }).map(function (r) { var c = r.slice(); c.km = haversine(la, lo, r[6], r[7]); return c; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 60);
+      box.innerHTML = rowSection(p('near'), p('nearSub'), 'near', nearRows);
+    });
+  }, function () { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 20000 });
+}
+document.addEventListener('click', function (e) { if (e.target.closest('#near-btn')) nearBtn(); });
+
+function realSheet(d, c) {
+  var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
+    : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
+  var rows = [];
+  if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
+  if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
+  if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
+  if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
+  rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
+  var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
+  return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</p>' +
+    actionBtns(c.name, c.phone) + kv(rows) + bookingBox(c) + geo +
+    '<a class="btn tinted" href="#/join">' + t('corr') + '</a><p class="foot">' + t('wdWarn') + '</p>' };
+}
+
+function suggest(q) {
+  var n = norm(q), box = document.getElementById('sugg');
+  if (!box) return;
+  if (!n) { box.hidden = true; box.innerHTML = ''; return; }
+  load('data/all.json').then(function (all) {
+    var out = [], seen = {};
+    all.forEach(function (r) {
+      var k = r[0] + '|' + (r[4] || r[5]);
+      if (!seen[k] && (r[4] || r[5]) && (norm(r[4]).indexOf(n) > -1 || norm(r[5]).indexOf(n) > -1)) { seen[k] = 1; out.push({ label: cty(r), sub: t('kCity'), go: '#/l/' + encodeURIComponent('city:' + k) }); }
+    });
+    out = out.slice(0, 3);
+    var fac = 0;
+    for (var i = 0; i < all.length && fac < 6; i++) { var r = all[i]; if (norm(r[2]).indexOf(n) > -1 || norm(r[3]).indexOf(n) > -1) { fac++; out.push({ label: nm(r), sub: t('kFac') + (cty(r) ? ' \u00b7 ' + cty(r) : ''), go: fLink(r) }); } }
+    box.hidden = false; box._items = out;
+    box.innerHTML = out.length ? out.map(function (o, i) { return '<li><button type="button" data-sugg="' + i + '"><span>' + esc(o.label) + '</span><small>' + esc(o.sub) + '</small></button></li>'; }).join('') : '<li class="none">' + t('noMatch') + '</li>';
+  });
+}
+function pickSuggestion(i) {
+  var box = document.getElementById('sugg'), o = box && box._items && box._items[i];
+  if (!o) return; box.hidden = true; location.hash = o.go;
+}
+
+function route() {
+  var app = document.getElementById('app');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title') + ' | ' + (lang === 'ar' ? 'العالم' : 'World');
+  stopMap();
+  var h = location.hash || '';
+  var fm = /^#\/c\/([a-z]{2})\/([\w-]+)$/.exec(h), lm = /^#\/l\/(.+)$/.exec(h);
+  load('data/countries.json').then(function (idx) {
+    countries = idx;
+    return load('data/all.json').then(function (all) {
+      var R = buildRows(all);
+      var view = lm ? 'l:' + lm[1] + ':' + lang : 'home:' + lang;
+      if (h === '#/join' || fm || !lm) {
+        if (app.getAttribute('data-view') !== 'home:' + lang) { app.innerHTML = homeView(); app.setAttribute('data-view', 'home:' + lang); fillHome(R); }
+      }
+      if (lm) { closeSheet(); app.innerHTML = listView(decodeURIComponent(lm[1]), R); app.setAttribute('data-view', view); var gl = listRows(decodeURIComponent(lm[1]), R); fillGrid(gl.rows, 'lg', 'lmore'); return; }
+      if (h === '#/join') { openSheet(joinSheet(), '#/'); return; }
+      if (fm) {
+        return load('data/' + fm[1] + '.json').then(function (d) {
+          var r = (d.real || []).filter(function (x) { return x.slug === fm[2]; })[0];
+          if (r) openSheet(realSheet(d, r), '#/'); else closeSheet();
+        });
+      }
+      closeSheet();
+    });
+  }).catch(function () { app.innerHTML = '<p class="foot">' + (lang === 'ar' ? 'تعذر تحميل البيانات.' : 'Could not load the data.') + '</p>'; });
+}
+
+
+/* ---------- v3: qalabi-style wide layout (top bar, tab strip, two-column hero, 4-across cards) ---------- */
+Object.assign(P.ar, { kicker: 'بيانات مفتوحة ومصادر معلنة', h1: 'مستشفيات وعيادات في مكان واحد.', h1d: 'ابحث بالاسم أو بالمدينة.',
+  lede: 'دليل للمستشفيات والعيادات من بيانات مفتوحة (ويكي بيانات CC0) ومن صفحات المنشآت الرسمية. يظهر المصدر وتاريخ الاطلاع في كل منشأة. قد تكون بعض البيانات قديمة، فاتصل بالمنشأة قبل الذهاب.',
+  chip: 'كل منشأة بمصدرها', sFac: 'منشأة في الدليل', sOff: 'من صفحاتها الرسمية', sPh: 'عليها رقم هاتف', tag: 'مصادر مفتوحة', join: 'سجّل عيادتك', nearTab: 'الأقرب إليك' });
+Object.assign(P.en, { kicker: 'Open data, named sources', h1: 'Hospitals and clinics in one place.', h1d: 'Search by name or city.',
+  lede: 'A directory of hospitals and clinics from open data (Wikidata CC0) and the facilities\u2019 own official pages. Each facility shows its source and the date we checked it. Some details may be out of date, so call before you go.',
+  chip: 'Every facility has its source', sFac: 'facilities listed', sOff: 'from official pages', sPh: 'with a phone number', tag: 'Open sources', join: 'List your clinic', nearTab: 'Near you' });
+var MARK = '<svg class="logo-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#6b2a8f"/><path d="M10.5 5h5v5.5H21v5h-5.5V21h-5v-5.5H5v-5h5.5z" fill="#fff"/></svg>';
+function num(n) { return n.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en'); }
+function topBar(extra) {
+  return '<header class="top"><div class="wrap"><a class="brand" href="#/">' + MARK + '<span class="mark">' + esc(t('title')) + '</span><span class="tag">' + p('tag') + '</span></a>' +
+    '<nav>' + (extra || '') + '<a href="#/join">' + p('join') + '</a><button type="button" class="langbtn" data-lang="' + t('otherCode') + '">' + t('other') + '</button></nav></header>'.replace('</header>', '</div></header>');
+}
+function homeView() {
+  return topBar('') + '<div class="tabs" id="tabs"><div class="wrap tabs-in" id="tabs-in"></div></div>' +
+    '<main class="wrap"><div id="hero"></div><div id="nearsec"></div><div id="rows"><div class="skel"></div></div></main>';
+}
+function sectionBlock(id, title, sub, key, rows, extraCls) {
+  if (!rows.length) return '';
+  return '<section class="prow" id="' + id + '"><div class="sec-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div><a class="seeall" href="#/l/' + encodeURIComponent(key) + '">' + p('seeAll') + '</a></div>' +
+    '<div class="cards">' + rows.slice(0, 8).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
+}
+function rowSection(title, sub, key, rows) { return sectionBlock('sec-' + key.replace(/\W/g, '_'), title, sub, key, rows); }
+function fillHome(R) {
+  var nPh = R.all.filter(function (r) { return r[8]; }).length;
+  document.getElementById('hero').innerHTML = '<div class="hero"><div class="hero-text"><span class="kicker">' + p('kicker') + '</span><h1>' + p('h1') + ' <span class="dim">' + p('h1d') + '</span></h1><p class="lede">' + p('lede') + '</p>' +
+    '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
+    '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
+    '<div class="banner"><img src="directory-hero.jpg" alt="" loading="eager"><div class="banner-over"><div class="bstat"><b>' + num(R.all.length) + '</b><span>' + p('sFac') + '</span></div><div class="bstat"><b>' + num(R.official.length) + '</b><span>' + p('sOff') + '</span></div><div class="bstat"><b>' + num(nPh) + '</b><span>' + p('sPh') + '</span></div></div><span class="bchip">' + p('chip') + '</span></div></div>' +
+    '<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
+    '<a class="tile" href="#/l/official"><div><div class="t-label">' + p('official') + '</div><div class="t-sub">' + p('officialSub') + '</div></div><span class="t-count">' + num(R.official.length) + '</span></a>' +
+    '<a class="tile" href="#/l/phone"><div><div class="t-label">' + p('phone') + '</div><div class="t-sub">' + p('phoneSub') + '</div></div><span class="t-count">' + num(nPh) + '</span></a></div>';
+  var h = sectionBlock('sec-official', p('official'), p('officialSub'), 'official', R.official) + sectionBlock('sec-phone', p('phone'), p('phoneSub'), 'phone', R.phone);
+  var tabs = [['sec-official', p('official')], ['sec-phone', p('phone')]];
+  R.cities.forEach(function (c, i) { var f = c.rows[0], id = 'sec-c' + i; h += sectionBlock(id, p('hospitalsIn') + cty(f), '', 'city:' + c.k, c.rows); if (i < 4) tabs.push([id, cty(f)]); });
+  h += '<section class="prow" id="sec-all"><div class="sec-head"><div><h2>' + p('all') + '</h2><p>' + p('count')(R.all.length) + '</p></div></div><div class="cards" id="vg"></div><button type="button" class="morebtn" id="vmore">' + p('more') + '</button></section>';
+  tabs.push(['sec-all', p('all')]);
+  h += '<p class="foot">' + t('warn') + '</p><p class="foot">' + t('foot') + '</p>';
+  document.getElementById('rows').innerHTML = h;
+  document.getElementById('tabs-in').innerHTML = tabs.map(function (x) { return '<button type="button" class="tab" data-go="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '<a class="tab" href="#/join">' + p('join') + '</a>';
+  fillGrid(R.all, 'vg', 'vmore');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-go]'); if (!b) return;
+  var el = document.getElementById(b.getAttribute('data-go')); if (!el) return;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: y, behavior: 'smooth' });
+});
+function nearBtn() {
+  var box = document.getElementById('nearsec'); if (!box) return;
+  if (!navigator.geolocation) { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; return; }
+  box.innerHTML = '<p class="foot">' + p('nearWait') + '</p>';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var la = pos.coords.latitude, lo = pos.coords.longitude;
+    load('data/all.json').then(function (all) {
+      nearRows = all.filter(function (r) { return r[6] || r[7]; }).map(function (r) { var c = r.slice(); c.km = haversine(la, lo, r[6], r[7]); return c; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 60);
+      box.innerHTML = sectionBlock('sec-near', p('near'), p('nearSub'), 'near', nearRows);
+      var el = document.getElementById('sec-near'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, function () { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 20000 });
+}
+function listView(key, R) {
+  var l = listRows(key, R);
+  return topBar('<a href="#/">' + p('back') + '</a>') + '<main class="wrap"><h1 class="ltitle">' + esc(l.title) + '</h1><p class="fact">' + p('count')(l.rows.length) + '</p>' +
+    (l.rows.length ? '<div class="cards" id="lg"></div><button type="button" class="morebtn" id="lmore">' + p('more') + '</button>' : '<p class="foot">' + p('empty') + '</p>') + '</main>';
+}
+
+
+/* ---------- v3b: countries only on the map and in search results ---------- */
+Object.assign(P.ar, { mapT: 'الخريطة', mapSub: 'اضغط لفتح الخريطة، وابحث فيها عن دولة أو مدينة.', kCountry: 'دولة' });
+Object.assign(P.en, { mapT: 'Map', mapSub: 'Tap to open the map, and search it for a country or city.', kCountry: 'Country' });
+function startLocate() { setStatus(''); }
+var _fillHome = fillHome;
+fillHome = function (R) {
+  _fillHome(R);
+  var tl = document.querySelector('#rows');
+  var mapHtml = '<section class="prow" id="sec-map"><div class="sec-head"><div><h2>' + p('mapT') + '</h2><p>' + p('mapSub') + '</p></div></div>' +
+    '<div class="mapwrap" id="mapwrap"><div id="map" class="map" dir="ltr"></div><button type="button" class="map-tap" id="map-tap" aria-label="' + esc(t('expand')) + '"><span>' + t('expand') + '</span></button><button type="button" class="map-close" id="map-close" hidden>' + t('done') + '</button></div>' +
+    '<p class="foot"><span id="map-status"></span> ' + t('mapNote') + '</p></section>';
+  var all = document.getElementById('sec-all'); if (all) all.insertAdjacentHTML('beforebegin', mapHtml);
+  var tabs = document.getElementById('tabs-in'); var last = tabs.querySelector('[data-go="sec-all"]');
+  if (last) last.insertAdjacentHTML('beforebegin', '<button type="button" class="tab" data-go="sec-map">' + p('mapT') + '</button>');
+  initMap();
+};
+var _listRows = listRows;
+listRows = function (key, R) {
+  if (key.indexOf('country:') === 0) {
+    var cc = key.slice(8).toUpperCase(), c = countries.filter(function (x) { return x.code === cc; })[0];
+    return { title: c ? loc(c.name) : cc, rows: R.all.filter(function (r) { return r[0] === cc; }) };
+  }
+  return _listRows(key, R);
+};
+var _suggest = suggest;
+suggest = function (q) {
+  var n = norm(q), box = document.getElementById('sugg'); if (!box) return;
+  _suggest(q);
+  if (!n) return;
+  load('data/all.json').then(function () {
+    setTimeout(function () {
+      var extra = [];
+      countries.forEach(function (c) { if (c.total > 0 && (norm(c.name.ar).indexOf(n) > -1 || norm(c.name.en).indexOf(n) > -1)) extra.push({ label: loc(c.name), sub: p('kCountry'), go: '#/l/' + encodeURIComponent('country:' + c.code.toLowerCase()) }); });
+      if (!extra.length || !box._items) return;
+      var out = extra.slice(0, 3).concat(box._items).slice(0, 8); box._items = out; box.hidden = false;
+      box.innerHTML = out.map(function (o, i) { return '<li><button type="button" data-sugg="' + i + '"><span>' + esc(o.label) + '</span><small>' + esc(o.sub) + '</small></button></li>'; }).join('');
+    }, 30);
+  });
+};
+var _route = route;
+route = function () {
+  var h = location.hash || '', cm = /^#\/c\/([a-z]{2})$/.exec(h);
+  if (cm) { history.replaceState(null, '', '#/l/' + encodeURIComponent('country:' + cm[1])); }
+  _route();
+};
+
 route();
