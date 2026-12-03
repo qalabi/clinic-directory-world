@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلبات: مطالبة بالملف وتصحيح وتقييم وتسجيل عيادة</title>
+<meta name="description" content="دليل عالمي للمستشفيات والعيادات: الأغلبية من بيانات مفتوحة، وعدد منها اتراجع من صفحة المنشأة الرسمية. كل منشأة مكتوب عليها مصدرها وتاريخ آخر مراجعة، واللي مش متحقق منه مكتوب عليه كده.">
+<meta name="theme-color" content="#f2f2f7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="static.css">
+</head>
+<body>
+<header class="s-top"><div class="s-in"><a class="s-brand" href="index.html"><i></i>دليل المستشفيات والعيادات حول العالم</a><nav class="s-nav"><a href="index.html">الدليل</a><a href="data-status.html">حالة البيانات</a><a href="niches.html">تخصصات ومغتربون</a><a href="requests.html" aria-current="page">طلبات</a><a href="app.html">بحث وخريطة</a></nav></div></header>
+<main class="s-wrap">
+<section class="s-hero"><span class="s-kick">طلبات</span><h1>مطالبة بالملف، تصحيح بيانات، تقييم، أو تسجيل عيادة</h1><p>كل الطلبات هنا بتوصلنا وبتتراجع قبل أي تغيير في الدليل. <b>المطالبة بالملف مش تأكيد إن الملف موثّق</b>، والتقييم مش بينشر قبل المراجعة، ومفيش دفع ولا حجز مؤكد في أي نموذج.</p></section><h2 class="s-h2" id="claim">١. طالب بالملف أو اطلب تصحيح</h2><p class="s-sub">لو انت المسؤول عن المنشأة، أو لقيت بيانات غلط: ابعت الطلب. بنراجع معاك ونعدّل أو نشيل. الشارة بتتغير بعد المراجعة بس.</p><form class="s-form" data-form="claim"><div class="s-two"><label>اسم المنشأة<input name="clinic" id="claim-clinic" required></label><label>اسمك<input name="name" required></label></div><div class="s-two"><label>وسيلة تواصل (واتساب أو بريد)<input name="contact" required></label><label>صفتك<select name="role"><option>المسؤول عن المنشأة</option><option>موظف في المنشأة</option><option>مريض أو زائر</option><option>غير ذلك</option></select></label></div><label>إيه المطلوب؟<select name="action"><option>تصحيح بيانات</option><option>إضافة ساعات العمل</option><option>إضافة تخصصات وأسعار من عندنا</option><option>إزالة الملف</option></select></label><label>التفاصيل<textarea name="details" rows="3" placeholder="اكتب الصح، ولو فيه رابط رسمي للتصحيح حطه"></textarea></label><p class="s-hint">مش بنطلب منك كلمة سر ولا مستندات هنا. لو احتجنا إثبات، بنطلبه منك في المراجعة.</p><button class="s-btn" type="submit">ابعت الطلب</button><div class="s-out" role="status"></div></form><h2 class="s-h2" id="add">٢. سجّل عيادة أو مركز</h2><p class="s-sub">الإدراج مجاني. مش بننشر أي حاجة قبل ما نتحقق من المصدر معاك، ومفيش ترتيب مدفوع ولا إعلانات.</p><form class="s-form" data-form="add"><div class="s-two"><label>اسم المنشأة<input name="clinic" required></label><label>الدولة والمدينة<input name="place" required></label></div><div class="s-two"><label>التخصص أو النوع<input name="specialty" placeholder="مثال: قلب أطفال، عيادة أسنان"></label><label>اللغات<input name="langs" placeholder="عربي، إنجليزي"></label></div><label>العنوان<input name="address"></label><div class="s-two"><label>الهاتف<input name="phone" type="tel"></label><label>الموقع الرسمي<input name="site" placeholder="https://"></label></div><label>ساعات العمل (لو عايز تنشرها)<input name="hours" placeholder="مثال: السبت–الخميس ٩:٠٠–٢١:٠٠"></label><div class="s-two"><label>اسمك<input name="name" required></label><label>وسيلة تواصل<input name="contact" required></label></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:3px" required> أوافق على إدراج المنشأة بالبيانات دي، وأقدر أطلب إزالتها في أي وقت.</label><button class="s-btn" type="submit">ابعت التسجيل</button><div class="s-out" role="status"></div></form><h2 class="s-h2" id="review">٣. ابعت تقييم</h2><p class="s-sub">التقييمات بتتراجع قبل النشر، وبننشر بس اللي نقدر نتأكد إنه من مريض حقيقي. <b>مفيش تقييمات منشورة لحد الآن</b>، ومفيش نجوم مخترعة على أي كارت.</p><form class="s-form" data-form="review"><div class="s-two"><label>المنشأة<input name="clinic" required></label><label>تاريخ الزيارة<input name="visit" type="date"></label></div><label>تقييمك<textarea name="text" rows="4" required placeholder="إيه اللي حصل، وإيه اللي ينفع حد تاني يعرفه"></textarea></label><label>وسيلة تواصل للمراجعة (مش بتُنشر)<input name="contact" required></label><p class="s-hint">بنراجع التقييم معاك قبل النشر، وممكن نطلب إثبات زيارة. مفيش تقييم بيتنشر من غير مراجعة.</p><button class="s-btn" type="submit">ابعت التقييم</button><div class="s-out" role="status"></div></form><p class="s-foot">مفيش دفع ولا حجز مؤكد في أي نموذج على الصفحة دي. للحجز، استخدم رابط واتساب على كارت المنشأة، وهو بيفتح رسالة جاهزة بتتبعت منك انت.</p>
+<script>
+(function(){
+  var KEY='8169150d-bd31-4844-a226-1fa0f63580bf';
+  document.querySelectorAll('form[data-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var out=f.querySelector('.s-out'), btn=f.querySelector('button[type=submit]');
+      var d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
+      if(d.consent===undefined && f.dataset.form==='add'){ out.className='s-out on'; out.textContent='لازم توافق على الإدراج.'; return; }
+      btn.disabled=true; out.className='s-out on'; out.textContent='جارٍ الإرسال...';
+      var payload={access_key:KEY, from_name:'Clinic directory request', subject:'['+f.dataset.form+'] '+(d.clinic||''), type:f.dataset.form};
+      for(var k in d) payload[k]=d[k];
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json();})
+        .then(function(){ out.textContent='وصل الطلب. بنراجعه وبنرد على وسيلة التواصل اللي كتبتها. مفيش تغيير في الدليل قبل المراجعة.'; f.reset(); })
+        .catch(function(){ out.textContent='الطلب ما وصلش. جرّب تاني بعد شوية.'; })
+        .finally(function(){ btn.disabled=false; });
+    });
+  });
+  var q=new URLSearchParams(location.search), t=q.get('type'), n=q.get('n');
+  if(n){ var c=document.getElementById('claim-clinic'); if(c) c.value=n; }
+  if(t){ var el=document.getElementById(t); if(el) el.scrollIntoView({block:'start'}); }
+})();
+</script>
+
+</main>
+<!-- qalabi-group-footer -->
+<footer id="qg-footer" dir="rtl" lang="ar">
+<style>
+#qg-footer{background:#12141a;color:#e9e6df;margin:0;padding:34px 18px 26px;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+#qg-footer .qg-in{max-width:1080px;margin:0 auto}
+#qg-footer .qg-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:#fff}
+#qg-footer .qg-brand span.qg-dot{width:10px;height:10px;border-radius:50%;background:#ff5a3c;display:inline-block}
+#qg-footer p{margin:6px 0 0;font-size:14px;color:#a9a5a0}
+#qg-footer nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;padding:0}
+#qg-footer nav a{color:#e9e6df;text-decoration:none;font-size:14.5px;border-bottom:1px solid transparent;padding:2px 0}
+#qg-footer nav a:hover{border-bottom-color:#ff5a3c;color:#fff}
+#qg-footer .qg-foot{margin-top:22px;padding-top:16px;border-top:1px solid #2b2f3a;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:13px;color:#8b8782}
+#qg-footer .qg-foot a{color:#c9c5bf;text-decoration:none}
+#qg-footer .qg-foot a:hover{color:#fff}
+@media(max-width:520px){#qg-footer{padding:26px 14px 20px}#qg-footer nav{gap:6px 14px}}
+</style>
+<div class="qg-in">
+  <div class="qg-brand"><span class="qg-dot" aria-hidden="true"></span>قالبي — مجموعة مواقع</div>
+  <p>كل موقع بيشتغل لوحده، وكلها بهوية واحدة. Independent sites, one identity.</p>
+  <nav aria-label="مواقع المجموعة">
+    <a href="https://qalabi.github.io/">الرئيسية</a>
+    <a href="https://qalabi.github.io/qalabi/">قالبي — قوالب</a>
+    <a href="https://qalabi.github.io/invoice-check/">مدقّق — فحص الفواتير</a>
+    <a href="https://qalabi.github.io/jobs-site/">الوظائف</a>
+    <a href="https://qalabi.github.io/channel-frequencies/">الترددات</a>
+    <a href="https://qalabi.github.io/books-forum/">منتدى الكتب</a>
+    <a href="https://qalabi.github.io/clinic-directory-world/">دليل العيادات</a>
+    <a href="https://qalabi.github.io/sakina/">سكينة</a>
+  </nav>
+  <div class="qg-foot">
+    <span>مجموعة قالبي — مواقع عربية وعالمية.</span>
+    <a href="https://qalabi.github.io/">كل المواقع في صفحة واحدة</a>
+  </div>
+</div>
+</footer>
+</body>
+</html>
