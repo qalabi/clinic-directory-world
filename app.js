@@ -114,7 +114,8 @@ function homeView() {
     '<p class="foot"><button type="button" class="pill" id="show-rest">' + t('showAll') + '</button></p><div class="cgrid" id="rest-grid" hidden>' + rest.map(cardHtml).join('') + '</div>' +
     '<p class="foot">' + t('warn') + '</p>' +
     '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div>' +
-    '<p class="foot">' + t('foot') + '</p>';
+    '<p class="foot">' + t('foot') + '</p>' +
+    '<p class="foot"><a href="https://qalabi.github.io/clinic-directory-arab/">' + (lang === 'ar' ? 'نسخة الدول العربية' : 'Arab countries version') + '</a> \u00b7 <a href="https://qalabi.github.io/clinic-directory/">' + (lang === 'ar' ? 'نسخة القاهرة التجريبية' : 'Cairo demo') + '</a></p>';
 }
 
 function sourceBox(d) {
