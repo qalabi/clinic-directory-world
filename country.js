@@ -27,6 +27,7 @@
   ];
   var KIND = { hospital: 'مستشفى', clinic: 'عيادة', lab: 'مختبر' };
   var LSKEY = 'clinic-world-country';
+  var ARAB = ["dz", "bh", "km", "dj", "eg", "iq", "jo", "kw", "lb", "ly", "mr", "ma", "om", "ps", "qa", "sa", "so", "sd", "sy", "tn", "ae", "ye"]; /* the 22 Arab League countries, listed first in the switcher */
 
   var countries = null, byCode = {}, cache = {}, cur = null, st = { kind: 'all', city: '', spec: '' }, map = null, layer = null, LFl = null;
 
@@ -89,19 +90,21 @@
 
   function fillSelect(chosen) {
     var live = [], none = [];
-    countries.forEach(function (c) { (c.real > 0 ? live : none).push(c); });
+    var arabs = [];
+    countries.forEach(function (c) { if (ARAB.indexOf(c.code.toLowerCase()) > -1) arabs.push(c); else (c.real > 0 ? live : none).push(c); });
     var s = function (a, b) { return ar(a.name).localeCompare(ar(b.name), 'ar'); };
-    live.sort(s); none.sort(s);
+    live.sort(s); none.sort(s); arabs.sort(s);
     var o = function (c) { return '<option value="' + c.code.toLowerCase() + '"' + (c.code.toLowerCase() === chosen ? ' selected' : '') + '>' + esc(ar(c.name)) + (c.real ? ' (' + fmt(c.real) + ')' : '') + '</option>'; };
     sel.innerHTML = (chosen ? '' : '<option value="" selected disabled>اختر دولتك</option>') +
-      '<optgroup label="فيها بيانات">' + live.map(o).join('') + '</optgroup>' +
-      '<optgroup label="لسه فاضية">' + none.map(o).join('') + '</optgroup>';
+      '<optgroup label="الدول العربية">' + arabs.map(o).join('') + '</optgroup>' +
+      '<optgroup label="باقي العالم، فيها بيانات">' + live.map(o).join('') + '</optgroup>' +
+      '<optgroup label="باقي العالم، لسه فاضية">' + none.map(o).join('') + '</optgroup>';
   }
 
   function prompt() {
     hideStatic(true);
     fillSelect('');
-    var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { return b.real - a.real; });
+    var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { var x = ARAB.indexOf(a.code.toLowerCase()) > -1 ? 0 : 1, y = ARAB.indexOf(b.code.toLowerCase()) > -1 ? 0 : 1; return x - y || b.real - a.real; });
     cx.innerHTML = '<div class="s-note cx-ask"><b>اختر دولتك</b>ما قدرناش نحدد دولتك من إعدادات المتصفح، فاختارها من القائمة جنب البحث أو من هنا. بنعرض لك منشآتها على طول.</div>' +
       '<div class="panel"><div class="panel-h">الدول <span class="m">' + fmt(live.length) + ' دولة</span></div><div style="padding:12px"><div class="s-cgrid">' +
       live.map(function (c) { return '<a class="s-cc" href="?c=' + c.code.toLowerCase() + '" data-cc="' + c.code.toLowerCase() + '"><span>' + esc(ar(c.name)) + '</span><b>' + fmt(c.real) + ' منشأة</b></a>'; }).join('') +
@@ -134,7 +137,9 @@
   function render() {
     var d = cur.d, name = ar(cur.c.name), rows = d.real || [];
     var counts = { hospital: 0, clinic: 0, lab: 0 }, ph = 0, off = 0, hrs = 0, cities = {}, specs = {};
+    var allOff = !(d.sources && d.sources.length);
     rows.forEach(function (r) {
+      if (allOff) r.official = true;
       r._k = kindOf(r); r._s = specOf(r); r._c = ar(r.city);
       counts[r._k]++; if (r.phone) ph++; if (r.official) off++; if (r.hours) hrs++;
       cities[r._c] = (cities[r._c] || 0) + 1; specs[r._s] = (specs[r._s] || 0) + 1;
@@ -197,13 +202,14 @@
           '<a href="requests.html?type=claim&amp;f=' + cur.cc + '/' + esc(r.slug) + '&amp;n=' + encodeURIComponent(r.name && r.name.en || ar(r.name)) + '">طلب</a></td></tr>';
       }).join('') + '</tbody></table></div></div>';
 
+    var owner = ''; [].forEach.call(document.querySelectorAll('.cards3 .sidecard'), function (e) { if (!cx.contains(e) && /المسؤول/.test(e.textContent)) owner = e.outerHTML; });
     var srcs = (d.sources || []).map(function (s) {
       return s.kind === 'official' ? '<li>' + fmt(s.count) + ' من صفحات المنشآت الرسمية نفسها.</li>'
         : '<li>' + fmt(s.count) + ' من <a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.name) + '</a> (' + esc(s.license) + ')، تاريخ الجلب <bdi>' + esc(s.date) + '</bdi>.</li>';
     }).join('');
     html += '<div class="cards3"><div class="sidecard"><h3>من فين بيانات ' + esc(name) + '</h3><ul>' + srcs +
       (tot > n ? '<li>نعرض ' + fmt(n) + ' من ' + fmt(tot) + ' في المصدر.</li>' : '') + '<li>كل صف فيه رابط المصدر وتاريخ آخر مراجعة.</li></ul><p style="margin:10px 0 0"><a href="data-status.html">المنهجية والأرقام كاملة</a></p></div>' +
-      '<div class="sidecard"><h3>قبل ما تعتمد على أي صف</h3><ul><li>اتصل بالمنشأة وأكّد العنوان والمواعيد.</li><li>الدبابيس على مستوى المدينة في كثير من الصفوف.</li><li>مفيش حجز مؤكد ولا تقييمات منشورة، والدليل مش بديل عن استشارة طبية.</li></ul></div></div>';
+      '<div class="sidecard"><h3>قبل ما تعتمد على أي صف</h3><ul><li>اتصل بالمنشأة وأكّد العنوان والمواعيد.</li><li>الدبابيس على مستوى المدينة في كثير من الصفوف.</li><li>مفيش حجز مؤكد ولا تقييمات منشورة، والدليل مش بديل عن استشارة طبية.</li></ul></div>' + owner + '</div>';
 
     cx.innerHTML = html;
     apply();
