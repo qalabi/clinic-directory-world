@@ -1,0 +1,9 @@
+/* Country default + switcher. Uses the site's own tokens only, so it follows the current design system and dark mode. */
+.cxsel{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--label2)}
+.cxsel select{font:inherit;font-size:13.5px;color:var(--label);background:var(--card);border:1px solid var(--sep);border-radius:9px;padding:7px 10px;max-width:min(240px,46vw);min-height:0}
+#cx{margin:12px 0 0}
+#cx .cx-head h2{margin:0;font-size:clamp(18px,2.4vw,24px);letter-spacing:-.02em}
+#cx .cx-head p{margin:2px 0 0;color:var(--label2);font-size:12.5px}
+#cx .cx-load{padding:24px;color:var(--label2)}
+#cx-map{height:340px;position:relative;z-index:0;isolation:isolate;background:var(--fill)}
+@media(max-width:600px){#cx-map{height:260px}.cxsel span{display:none}}
