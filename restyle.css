@@ -1,21 +1,5 @@
-/* Flat design system: white / #f4f6f8 cards / 1px #dde2e8 borders / 10px radius / single green accent; dark via prefers-color-scheme */
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
-button,input,select,textarea{font-family:inherit}
-h1{font-size:clamp(1.3rem,2.6vw,1.6rem)!important;line-height:1.4!important;letter-spacing:0!important}
-h2{letter-spacing:0}
-.card,.kpi,.callout,.note,.panel,.sidecard,.alert-card,.elig,.rail,.sheet{border-radius:10px!important;box-shadow:none!important}
-.card:hover,.card:focus-within{transform:none!important;box-shadow:none!important}
-input,select,textarea{border:1px solid var(--line,#dde2e8);border-radius:8px;min-height:42px;padding:8px 12px}
-.chip,.tab,#tabs button,.btn.chip,.t button{border-radius:999px}
-[hidden]{display:none!important}
-.hero-img{display:block;height:clamp(150px,22vw,260px);border-radius:10px;border:1px solid var(--line,#dde2e8);background:url("restyle-hero.jpg") center/cover no-repeat;box-shadow:none;margin:0 0 22px}
-@media(max-width:600px){.hero-img{height:150px}}
+/* Old layout, current palette (7 Dec 2026): palette variables only.
+   The Dec 4 flat-design overrides (fonts, radii, shadows, hero image, widths) are removed
+   so the pre-redesign layout is back, with the current colours kept. */
 :root{--bg:#fff;--canvas:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--ink3:#5b6470;--line:#dde2e8;--sep:#dde2e8;--fill:#eef1f4;--bar:rgba(255,255,255,.9);--label:#1a1d21;--label2:#5b6470;--label3:#8b94a0;--accent:#6b2a8f;--accent2:#6b2a8f;--blue:#6b2a8f;--blue-tint:#f0e6f6;--soft:#f0e6f6;--od:#6b2a8f;--rose:#6b2a8f;--rose-soft:#f0e6f6}
-@media(prefers-color-scheme:dark){:root{--bg:#12161a;--canvas:#12161a;--card:#1b2127;--ink:#e8ebee;--ink2:#9aa4af;--ink3:#9aa4af;--line:#2a323a;--sep:#2a323a;--fill:#2a323a;--bar:rgba(18,22,26,.9);--label:#e8ebee;--label2:#9aa4af;--label3:#6f7a86;--accent:#c58be6;--accent2:#c58be6;--blue:#c58be6;--blue-tint:rgba(255,255,255,.08);--soft:rgba(255,255,255,.08);--od:#c58be6;--rose:#c58be6;--rose-soft:rgba(255,255,255,.08)}}
-.searchbox{border-radius:8px;border:1px solid var(--line);box-shadow:none}
-.side .brand,.side .brand span,.side h3,.side .tbtitle{color:var(--side-ink)}
-@media(prefers-color-scheme:dark){.hero-img{filter:brightness(.55) saturate(.8)}}
-:root{--side:#f4f6f8;--side2:#e7eaee;--side-ink:#1a1d21;--side-mut:#5b6470}
-.side{border-inline-end:1px solid #dde2e8}.side nav a{border-radius:8px}.side nav a:hover,.side nav a[aria-current]{color:#1a1d21}
-.content{padding:20px;max-width:1280px;margin-inline:auto}
-@media(prefers-color-scheme:dark){:root{--side:#1b2127;--side2:#2a323a;--side-ink:#e8ebee;--side-mut:#9aa4af}.side{border-color:#2a323a}.side nav a:hover,.side nav a[aria-current]{color:#e8ebee}}
+[hidden]{display:none!important}
