@@ -5,7 +5,7 @@ body.app{margin:0;background:var(--bg);color:var(--label);font-size:14px}
 .app-shell{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:var(--side-ink);padding:16px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}
 .side .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;letter-spacing:-.01em}
-.side .brand i{width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block}
+.side .brand i{width:22px;height:22px;border-radius:6px;flex:0 0 22px;background:url(brand/mark-96.png) center/contain no-repeat;display:inline-block}
 .side .brand small{display:block;font-weight:400;font-size:11px;color:var(--side-mut);letter-spacing:0}
 .side nav{display:flex;flex-direction:column;gap:2px}
 .side nav a{color:var(--side-mut);text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
