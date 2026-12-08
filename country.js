@@ -117,7 +117,11 @@
     var c = byCode[cc];
     if (!c) return;
     sel.value = cc; fillSelect(cc);
-    cx.innerHTML = '<div class="cx-load">جارٍ تحميل ' + esc(ar(c.name)) + '...</div>';
+    cx.innerHTML = '<div class="cx-load" role="status" aria-busy="true" aria-label="' + esc(ar(c.name)) + '">'
+      + '<div style="height:22px;width:34%;background:currentColor;opacity:.13;border-radius:6px;margin:0 0 12px"></div>'
+      + '<div style="height:70px;background:currentColor;opacity:.09;border-radius:12px;margin:0 0 12px"></div>'
+      + '<div style="height:240px;background:currentColor;opacity:.06;border-radius:12px"></div>'
+      + '</div>';
     hideStatic(true);
     var done = function (d) { cur = { cc: cc, d: d, by: by, c: c }; st = { kind: 'all', city: '', spec: '' }; render(); };
     get('data/' + cc + '.json').then(function (d) { return { d: d }; }, function () { return null; }).then(function (res) {
