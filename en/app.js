@@ -1,3 +1,38 @@
+/* QFORM — نقطة استقبال طلبات المواقع.
+   كل طلب بيتحفظ في شيت عند صاحب المواقع، وبيوصله بريد من حسابه هو نفسه.
+   مفيش وسيط بريد تالت طرف، فمفيش سبام. */
+var QFORM = (function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbw3fU9VHVd9YzD7nPCxQSh5SZqvLqXXOEkNzSjlmUiDmdhr5C62ba9LsJzamLESYcUy/exec';
+  var T = 'qf-2026-9c41d7b2';
+  function send(site, form, fields) {
+    var f = {}, k;
+    fields = fields || {};
+    for (k in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
+      if (k === 'access_key' || k === 'from_name' || k === 'subject') continue;
+      f[k] = fields[k];
+    }
+    var name = form || fields.subject || 'طلب جديد';
+    return fetch(URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ t: T, site: site, form: name, fields: f })
+    }).then(function (r) {
+      if (!r.ok) return bad(r.status);
+      return r.json().then(function (j) {
+        var ok = !!(j && j.ok);
+        return { ok: ok, status: r.status, json: function () { return Promise.resolve({ success: ok }); } };
+      }, function () {
+        return { ok: true, status: r.status, json: function () { return Promise.resolve({ success: true }); } };
+      });
+    }).catch(function () { return bad(0); });
+  }
+  function bad(status) {
+    return { ok: false, status: status, json: function () { return Promise.resolve({ success: false }); } };
+  }
+  return { send: send };
+})();
+
 /* Clinic directory, world. Static site, no build step.
  * World version. Data: data/countries.json (index), data/all.json (compact search/map index), data/<cc>.json per country (Wikidata CC0 + official pages).
  * Routes: #/  |  #/c/<cc>  |  #/c/<cc>/<slug>  |  #/join
@@ -480,7 +515,7 @@ document.addEventListener('submit', function (e) {
   var body = { access_key: FORM_KEY, subject: 'New clinic listing request: ' + v('name'), from_name: 'Clinic directory',
     name: v('name'), type: v('type'), country: v('country'), city: v('city'), address: v('address'), neighborhood: v('neighborhood'), services: v('services'), phone: v('phone'), email: v('email'),
     website: v('website'), prices: v('prices'), consent: 'yes', page_language: lang, botcheck: f.elements.botcheck.checked ? 'on' : '' };
-  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+  QFORM.send('clinic-directory-world', null, body)
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (j && j.success) { f.reset(); msg.textContent = t('sentOk'); }
