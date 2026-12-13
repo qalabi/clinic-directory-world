@@ -21,7 +21,7 @@ var T = {
     sourceL: 'Official source', checked: 'Seen', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (not real)',
     sampleWarn: 'These clinics are made-up samples for display only and are not real.', corr: 'Ask for a correction or removal', nfac: function (n) { return n + ' facilities'; },
     joinT: 'List your clinic', joinLede: 'Fill in your clinic\'s details and they reach us directly. Nothing appears before we review it with you.',
-    fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Neighbourhood and area (for example: Khartoum, Arkoweet, block 63)', fServ: 'Services (separate with a comma)', fRegion: 'Area', regGov: 'Governorates', regArea: 'Greater Cairo areas', regPick: 'Choose the area', regionL: 'Area', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
+    fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Neighbourhood and area (for example: Khartoum, Arkoweet, block 63)', fServ: 'Services (separate with a comma)', fRegion: 'Area', regGov: 'Governorates', regArea: 'Metro areas', regPick: 'Choose the area', regionL: 'Area', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
     fWeb: 'Official website (if any)', fPrices: 'Prices, one line per service', fConsent: 'I agree to list this clinic with the details above in the directory, and I can ask for it to be removed at any time.',
     send: 'Send', sending: 'Sending...', sentOk: 'Sent. We will review your details and get in touch.', sentFail: 'The request was not sent. Try again in a moment.', missing: 'Complete: name, country, address, a way to contact you, and the consent.',
     coming: 'Soon', demo: 'Sample data', live: 'Available', n0: 'No clinics yet',
@@ -45,7 +45,7 @@ var T = {
     sourceL: 'Official source', checked: 'Checked', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
     joinT: 'List your clinic for free', joinLede: 'Fill in your clinic details and they reach us directly. Nothing is shown before we review it and confirm with you.',
-    fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Area and neighbourhood (e.g. Khartoum, Arkoit, square 63)', fServ: 'Services (separate with commas)', fRegion: 'Region', regGov: 'Governorates', regArea: 'Greater Cairo areas', regPick: 'Choose a region', regionL: 'Region', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
+    fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Area and neighbourhood (e.g. Khartoum, Arkoit, square 63)', fServ: 'Services (separate with commas)', fRegion: 'Region', regGov: 'Governorates', regArea: 'Metro areas', regPick: 'Choose a region', regionL: 'Region', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
     fWeb: 'Official website (if any)', fPrices: 'Prices (one service per line)', fConsent: 'I agree to list this clinic with the details above in the directory, and I can ask for removal at any time.',
     send: 'Send', sending: 'Sending...', sentOk: 'Sent. We will review your details and get back to you.', sentFail: 'The request was not sent. Please try again shortly.', missing: 'Please complete: name, country, address, a contact, and consent.',
     coming: 'Coming soon', demo: 'Sample data', live: 'Live', n0: 'No clinics yet',
@@ -111,7 +111,7 @@ function homeView() {
     '<p class="foot">' + t('warn') + '</p>' +
     '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div>' +
     '<p class="foot">' + t('foot') + '</p>' +
-    '<p class="foot"><a href="https://qalabi.github.io/clinic-directory/">' + (lang === 'ar' ? 'The Cairo sample' : 'Cairo demo') + '</a></p>';
+    '<p class="foot"><a href="https://qalabi.github.io/clinic-directory/">' + (lang === 'ar' ? 'Clinic directory demo' : 'Clinic directory demo') + '</a></p>';
 }
 
 function sourceBox(d) {
@@ -544,7 +544,7 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
 /* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
 var P = {
   ar: { official: 'from their own official pages', officialSub: 'facilities whose data came from their own official site', phone: 'has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'All',
-    near: 'Nearest to you', nearAsk: 'Show nearest to me', nearWait: 'Finding your location...', nearDeny: 'We could not find your location.', nearSub: 'from your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('ar-EG') + ' facilities'; }, hospital: 'Hospital', sp: 'Search for a hospital or city', back: 'Back', km: 'km', empty: 'No results.' },
+    near: 'Nearest to you', nearAsk: 'Show nearest to me', nearWait: 'Finding your location...', nearDeny: 'We could not find your location.', nearSub: 'from your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('ar') + ' facilities'; }, hospital: 'Hospital', sp: 'Search for a hospital or city', back: 'Back', km: 'km', empty: 'No results.' },
   en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
     near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.' }
 };
@@ -701,7 +701,7 @@ Object.assign(P.en, { kicker: 'Open data, named sources', h1: 'Hospitals and cli
   lede: 'A directory of hospitals and clinics from open data (Wikidata CC0) and the facilities\u2019 own official pages. Each facility shows its source and the date we checked it. Some details may be out of date, so call before you go.',
   chip: 'Every facility has its source', sFac: 'facilities listed', sOff: 'from official pages', sPh: 'with a phone number', tag: 'Open sources', join: 'List your clinic', nearTab: 'Near you' });
 var MARK = '<svg class="logo-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#6b2a8f"/><path d="M10.5 5h5v5.5H21v5h-5.5V21h-5v-5.5H5v-5h5.5z" fill="#fff"/></svg>';
-function num(n) { return n.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en'); }
+function num(n) { return n.toLocaleString(lang === 'ar' ? 'ar' : 'en'); }
 function topBar(extra) {
   return '<header class="top"><div class="wrap"><a class="brand" href="#/">' + MARK + '<span class="mark">' + esc(t('title')) + '</span><span class="tag">' + p('tag') + '</span></a>' +
     '<nav>' + (extra || '') + '<a href="#/join">' + p('join') + '</a><button type="button" class="langbtn" data-lang="' + t('otherCode') + '">' + t('other') + '</button></nav></header>'.replace('</header>', '</div></header>');
