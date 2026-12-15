@@ -12,7 +12,7 @@
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--label);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, 'Noto Kufi Arabic',system-ui,sans-serif, "Geeza Pro", sans-serif;
   font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased;
 }
 body.map-open, body.sheet-open { overflow: hidden; }
@@ -138,9 +138,9 @@ html[dir="rtl"] .switch:checked::after { transform: translateX(-20px); }
 .leaflet-control-attribution svg { display: none !important; }
 
 /* Typography matched to qalabi: Noto Sans Arabic stack, 400 body, 600/700/800 headings, line-heights 1.7/1.35/1.22 */
-:root { --display: "Noto Sans Arabic", "Segoe UI", Tahoma, -apple-system, system-ui, sans-serif; --latin: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; }
+:root { --display: 'Noto Kufi Arabic',system-ui,sans-serif, "Segoe UI", Tahoma, -apple-system, system-ui, sans-serif; --latin: 'Manrope',system-ui,sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; }
 html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input, html[lang="ar"] textarea, html[lang="ar"] select, html[lang="ar"] .leaflet-container { font-family: var(--display); }
-html[lang="en"] body, html[lang="en"] button, html[lang="en"] input, html[lang="en"] textarea, html[lang="en"] select, html[lang="en"] .leaflet-container { font-family: "Noto Sans Arabic", var(--latin); }
+html[lang="en"] body, html[lang="en"] button, html[lang="en"] input, html[lang="en"] textarea, html[lang="en"] select, html[lang="en"] .leaflet-container { font-family: 'Noto Kufi Arabic',system-ui,sans-serif, var(--latin); }
 body { font-size: 16.5px; line-height: 1.7; letter-spacing: 0; font-weight: 400; }
 .large-title { font-weight: 800; line-height: 1.22; letter-spacing: -.5px; }
 .nav-title, .sheet-title { font-weight: 700; line-height: 1.35; }
@@ -220,15 +220,15 @@ h1 { font-weight: 800; line-height: 1.22; } h2, h3 { font-weight: 800; line-heig
 .btn { background: var(--blue); }
 
 /* v3 wide layout, plum palette, Plex font */
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-lat-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:400;font-display:swap;src:url(fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:600;font-display:swap;src:url(fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:600;font-display:swap;src:url(fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif;font-weight:700;font-display:swap;src:url(fonts/plex-lat-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 :root{--ink:#17121c;--ink2:#52485c;--ink3:#8a8093;--canvas:#f8f4fa;--line:#e6dded;--accent:#6b2a8f;--accent2:#55207a;--soft:#f0e6f6;--rose:#b8326f;--rose-soft:#fdecf3;--blue:#6b2a8f;--blue-tint:#f0e6f6;--bg:#f8f4fa}
 html,body{background:var(--canvas)}
-body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:0}
+body{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif,"Segoe UI",Tahoma,system-ui,sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:0}
 body.map-open,body.sheet-open{overflow:hidden}
 .page{max-width:none;padding:0;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
