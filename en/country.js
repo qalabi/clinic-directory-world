@@ -95,7 +95,7 @@
     var s = function (a, b) { return ar(a.name).localeCompare(ar(b.name), 'ar'); };
     live.sort(s); none.sort(s); arabs.sort(s);
     var o = function (c) { return '<option value="' + c.code.toLowerCase() + '"' + (c.code.toLowerCase() === chosen ? ' selected' : '') + '>' + esc(ar(c.name)) + (c.real ? ' (' + fmt(c.real) + ')' : '') + '</option>'; };
-    sel.innerHTML = (chosen ? '' : '<option value="" selected disabled>Choose your country</option>') +
+    sel.innerHTML = '<option value="all"' + (chosen === 'all' ? ' selected' : '') + '>All countries</option>' +
       '<optgroup label="Arab countries">' + arabs.map(o).join('') + '</optgroup>' +
       '<optgroup label="Rest of the world, with data">' + live.map(o).join('') + '</optgroup>' +
       '<optgroup label="Rest of the world, no data yet">' + none.map(o).join('') + '</optgroup>';
