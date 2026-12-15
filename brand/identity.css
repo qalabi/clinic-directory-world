@@ -34,3 +34,14 @@
   --latin:'Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .side .brand{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif}
+/* الوضع الليلي يفضل شغال زي ما كان: نفس ألوان الهوية على خلفية غامقة */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14101A;--card:#1D1826;--bar:rgba(20,16,26,.85);
+    --label:#F7F5FA;--label2:rgba(240,235,248,.66);--label3:rgba(240,235,248,.34);
+    --ink:#F7F5FA;--ink2:rgba(240,235,248,.66);--ink3:rgba(240,235,248,.34);
+    --sep:rgba(150,135,159,.42);--line:rgba(150,135,159,.35);--fill:rgba(149,135,159,.22);
+    --blue:#B98FE0;--blue-tint:rgba(185,143,224,.18);
+    --accent:#B98FE0;--accent2:#B98FE0;--soft:rgba(185,143,224,.18);
+  }
+}
