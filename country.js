@@ -95,15 +95,24 @@
     var s = function (a, b) { return ar(a.name).localeCompare(ar(b.name), 'ar'); };
     live.sort(s); none.sort(s); arabs.sort(s);
     var o = function (c) { return '<option value="' + c.code.toLowerCase() + '"' + (c.code.toLowerCase() === chosen ? ' selected' : '') + '>' + esc(ar(c.name)) + (c.real ? ' (' + fmt(c.real) + ')' : '') + '</option>'; };
-    sel.innerHTML = (chosen ? '' : '<option value="" selected disabled>اختر دولتك</option>') +
+    sel.innerHTML = '<option value="all"' + (chosen === 'all' ? ' selected' : '') + '>كل الدول</option>' +
       '<optgroup label="الدول العربية">' + arabs.map(o).join('') + '</optgroup>' +
       '<optgroup label="باقي العالم، فيها بيانات">' + live.map(o).join('') + '</optgroup>' +
       '<optgroup label="باقي العالم، لسه فاضية">' + none.map(o).join('') + '</optgroup>';
   }
 
+
+  /* Neutral default: the worldwide view, with no country chosen for the visitor. */
+  function neutral() {
+    cur = null; st = { kind: 'all', city: '', spec: '' };
+    fillSelect('all'); sel.value = 'all';
+    cx.innerHTML = '';
+    hideStatic(false);
+  }
+
   function prompt() {
     hideStatic(true);
-    fillSelect('');
+    fillSelect('all');
     var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { var x = ARAB.indexOf(a.code.toLowerCase()) > -1 ? 0 : 1, y = ARAB.indexOf(b.code.toLowerCase()) > -1 ? 0 : 1; return x - y || b.real - a.real; });
     cx.innerHTML = '<div class="s-note cx-ask"><b>اختر دولتك</b>ما قدرناش نحدد دولتك من إعدادات المتصفح، فاختارها من القائمة جنب البحث أو من هنا. بنعرض لك منشآتها على طول.</div>' +
       '<div class="panel"><div class="panel-h">الدول <span class="m">' + fmt(live.length) + ' دولة</span></div><div style="padding:12px"><div class="s-cgrid">' +
@@ -281,7 +290,10 @@
     try { history.replaceState(null, '', '?c=' + cc); } catch (e) {}
     show(cc, by || 'user');
   }
-  sel.addEventListener('change', function () { if (sel.value) choose(sel.value, 'user'); });
+  sel.addEventListener('change', function () {
+    if (sel.value === 'all') { try { localStorage.removeItem(LSKEY); } catch (e) {} try { history.replaceState(null, '', location.pathname); } catch (e) {} neutral(); return; }
+    if (sel.value) choose(sel.value, 'user');
+  });
   cx.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cc]'); if (a) { e.preventDefault(); choose(a.getAttribute('data-cc'), 'user'); return; }
     var k = e.target.closest('#cx-chips [data-k]');
@@ -300,10 +312,9 @@
   /* ---------- start ---------- */
   get('data/countries.json').then(function (idx) {
     countries = idx; idx.forEach(function (c) { byCode[c.code.toLowerCase()] = c; });
-    var u = fromUrl(), s = saved(), pick = null;
-    if (u && byCode[u]) pick = { cc: u, by: 'user' };
-    else if (s && byCode[s]) pick = { cc: s, by: 'user' };
-    else pick = detect();
-    if (pick) show(pick.cc, pick.by); else prompt();
+    var u = fromUrl(), s = saved();
+    if (u && byCode[u]) show(u, 'user');
+    else if (s && byCode[s]) show(s, 'user');
+    else neutral();
   }).catch(function () { /* leave the static page as it is */ });
 })();
