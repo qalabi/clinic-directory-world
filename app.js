@@ -150,7 +150,6 @@ function homeView() {
     '<p class="foot">' + t('warn') + '</p>' +
     '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div>' +
     '<p class="foot">' + t('foot') + '</p>' +
-    '<p class="foot"><a href="https://qalabi.github.io/clinic-directory/">' + (lang === 'ar' ? 'عرض تجريبي لدليل العيادات' : 'Clinic directory demo') + '</a></p>';
 }
 
 function sourceBox(d) {
