@@ -30,7 +30,7 @@
   --label:#14101A;--bg:#F7F5FA;--card:#FFFFFF;--sep:#E3DDEC;--fill:#EFEBF4;
   --ink:#14101A;--ink2:#5E5568;--ink3:#8A8095;--line:#E3DDEC;
   --teal:#2BFB9A;--neutral:#95879F;
-  --display:'Noto Kufi Arabic','Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   --latin:'Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .side .brand{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif}
