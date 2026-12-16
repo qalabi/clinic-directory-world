@@ -43,7 +43,7 @@ h1,h2,h3,h4,.brand,.large-title{font-family:var(--display);letter-spacing:-.012e
 a{color:var(--id-brand)}
 .side{background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF5F2;border-inline-end:1px solid #12332D}
 .side .brand{font-family:var(--display);font-weight:800;color:#fff}
-.side .brand i{display:inline-block;width:26px;height:26px;flex:0 0 26px;background:url(mark.svg) center/contain no-repeat}
+.side .brand i{display:inline-block;width:26px;height:26px;flex:0 0 26px;background:url(mark-on-dark.svg) center/contain no-repeat}
 .side nav a{color:rgba(234,245,242,.74)}
 .side nav a[aria-current="page"],.side nav a:hover{color:#fff;background:rgba(79,191,174,.14)}
 .btn,.btn-s,.chip,.chips .chip{border-radius:10px}

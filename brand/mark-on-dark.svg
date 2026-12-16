@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="العيادات — Clinics"><title>العيادات — Clinics</title>
-<rect x="19.5" y="4" width="9" height="34" rx="4.5" fill="#FFFFFF"/>
-<rect x="4" y="19.5" width="40" height="9" rx="4.5" fill="#FFFFFF"/>
-<path d="M19.5 33 24 45.5 28.5 33Z" fill="#FFFFFF"/>
-<circle cx="24" cy="24" r="4.6" fill="#2BFB9A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="دليل العيادات العالمي"><title>دليل العيادات العالمي</title>
+<circle cx="24" cy="24" r="17" fill="none" stroke="#6FD3C2" stroke-width="3.6"/>
+<ellipse cx="24" cy="24" rx="7.6" ry="17" fill="none" stroke="#6FD3C2" stroke-width="2" opacity=".55"/>
+<path d="M24 15v18M15 24h18" stroke="#6FD3C2" stroke-width="5" stroke-linecap="round"/>
+<circle cx="35.5" cy="12.5" r="3.2" fill="#D9563F"/>
 </svg>
