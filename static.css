@@ -65,3 +65,9 @@
 .s-en{border-top:.5px solid var(--sep);margin-top:34px;padding-top:14px;color:var(--label2);font-size:13.5px}
 .s-en h2{font-size:16px;color:var(--label)}
 .s-foot{color:var(--label2);font-size:12.5px;margin:18px 0 0}
+
+/* مساحة لمس أكبر للروابط الصغيرة على الموبايل، بدون تغيير الشكل: منطقة ضغط خفية حوالين الرابط */
+@media (pointer:coarse){
+.s-links a,.s-hours a,.s-card h3 a,.s-foot a,.s-note a,td a,.lang-switch-en,p a{position:relative}
+.s-links a::after,.s-hours a::after,.s-card h3 a::after,.s-foot a::after,.s-note a::after,td a::after,.lang-switch-en::after,p a::after{content:"";position:absolute;inset:-5px -6px}
+}

@@ -76,7 +76,7 @@
   cx.setAttribute('aria-live', 'polite');
   h1row.parentNode.insertBefore(cx, h1row.nextSibling);
 
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'country.css'; document.head.appendChild(css);
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../country.css'; document.head.appendChild(css);
 
   function outside(sel) {
     var l = document.querySelectorAll(sel);
