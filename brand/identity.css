@@ -1,3 +1,4 @@
+/* الخطوط: IBM Plex Sans Arabic مستضافة مع الموقع */
 @font-face{font-family:'Manrope';src:url('fonts/manrope-latin-ext-37d603ac.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Manrope';src:url('fonts/manrope-latin-70c9200a.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Manrope';src:url('fonts/manrope-latin-ext-09cff862.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -20,28 +21,32 @@
 @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/noto-kufi-arabic-arabic-1d122897.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
 @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/noto-kufi-arabic-latin-ext-b94af856.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/noto-kufi-arabic-latin-d1b1240f.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-/* العيادات — الهوية البصرية (حزمة الهوية ١، ١٥ ديسمبر ٢٠٢٦)
-   بنفسجي #5B2A86 هو الأساس، والأخضر الفاتح #2BFB9A لمسة، والخلفية #F7F5FA.
-   الخطوط: Manrope للاتيني + Noto Kufi Arabic للعربي. */
+
+/* دليل العيادات العالمي — الهوية البصرية: أخضر طبي عميق + نعناعي على أبيض بارد */
 :root{
-  --id-brand:#5B2A86;--id-brand2:#4A2070;--id-accent:#2BFB9A;--id-ink:#14101A;--id-paper:#F7F5FA;--id-neutral:#95879F;
-  --blue:#5B2A86;--blue-tint:#EFE7F6;
-  --accent:#5B2A86;--accent2:#4A2070;--soft:#EFE7F6;
-  --label:#14101A;--bg:#F7F5FA;--card:#FFFFFF;--sep:#E3DDEC;--fill:#EFEBF4;
-  --ink:#14101A;--ink2:#5E5568;--ink3:#8A8095;--line:#E3DDEC;
-  --teal:#2BFB9A;--neutral:#95879F;
+  --id-brand:#0B6B63;--id-brand2:#07514A;--id-mint:#DCEFE9;--id-coral:#D9563F;
+  --id-ink:#0B1A18;--id-paper:#F6FAF8;--id-line:#DCE7E4;--id-muted:#556763;--id-neutral:#7C8B87;--latin:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --accent:#0B6B63;--accent2:#07514A;--soft:#E4F1EE;--blue:#0B6B63;--blue-tint:#E4F1EE;--teal:#0B6B63;
+  --label:#0B1A18;--bg:#F6FAF8;--card:#FFFFFF;--sep:#DCE7E4;--fill:#EDF4F2;
+  --ink:#0B1A18;--ink2:#556763;--ink3:#7C8B87;--line:#DCE7E4;
   --display:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --latin:'Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.side .brand{font-family:'Manrope','Noto Kufi Arabic',system-ui,sans-serif}
-/* الوضع الليلي يفضل شغال زي ما كان: نفس ألوان الهوية على خلفية غامقة */
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#14101A;--card:#1D1826;--bar:rgba(20,16,26,.85);
-    --label:#F7F5FA;--label2:rgba(240,235,248,.66);--label3:rgba(240,235,248,.34);
-    --ink:#F7F5FA;--ink2:rgba(240,235,248,.66);--ink3:rgba(240,235,248,.34);
-    --sep:rgba(150,135,159,.42);--line:rgba(150,135,159,.35);--fill:rgba(149,135,159,.22);
-    --blue:#B98FE0;--blue-tint:rgba(185,143,224,.18);
-    --accent:#B98FE0;--accent2:#B98FE0;--soft:rgba(185,143,224,.18);
-  }
+@media (prefers-color-scheme:dark){
+  :root{--bg:#07110F;--card:#0E1B18;--label:#F2F8F6;--ink:#F2F8F6;
+  --ink2:rgba(226,240,236,.72);--ink3:rgba(226,240,236,.42);--line:#1E2F2B;--sep:#1E2F2B;--fill:#152623;
+  --bar:rgba(7,17,15,.86);--label2:rgba(226,240,236,.72);--label3:rgba(226,240,236,.42);--accent:#4FBFAE;--accent2:#6FD3C2;--blue:#4FBFAE;--blue-tint:rgba(79,191,174,.16);--soft:rgba(79,191,174,.16);}
 }
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,.brand,.large-title{font-family:var(--display);letter-spacing:-.012em}
+a{color:var(--id-brand)}
+.side{background:linear-gradient(180deg,#081715,#0C2A26);color:#EAF5F2;border-inline-end:1px solid #12332D}
+.side .brand{font-family:var(--display);font-weight:800;color:#fff}
+.side .brand i{display:inline-block;width:26px;height:26px;flex:0 0 26px;background:url(mark.svg) center/contain no-repeat}
+.side nav a{color:rgba(234,245,242,.74)}
+.side nav a[aria-current="page"],.side nav a:hover{color:#fff;background:rgba(79,191,174,.14)}
+.btn,.btn-s,.chip,.chips .chip{border-radius:10px}
+.btn{background:var(--id-brand);color:#fff;border:1px solid var(--id-brand)}
+.btn:hover{background:var(--id-brand2)}
+.card,.ccard,.kpi,.panel,.banner{background:var(--card);border:1px solid var(--id-line);box-shadow:none;border-radius:14px}
+.kpi b,.bstat b,.big{color:var(--id-brand)}
+.kicker,.badge{border-radius:999px}

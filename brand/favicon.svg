@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="#5B2A86"/><rect x="27.5" y="10" width="9" height="36" rx="4.5" fill="#fff"/><rect x="14" y="23.5" width="36" height="9" rx="4.5" fill="#fff"/><circle cx="32" cy="28" r="5" fill="#2BFB9A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="دليل العيادات العالمي — Clinics"><title>دليل العيادات العالمي — Clinics</title>
+<circle cx="24" cy="24" r="17" fill="none" stroke="#0B6B63" stroke-width="3.6"/>
+<ellipse cx="24" cy="24" rx="7.6" ry="17" fill="none" stroke="#0B6B63" stroke-width="2" opacity=".5"/>
+<path d="M24 15v18M15 24h18" stroke="#0B6B63" stroke-width="5" stroke-linecap="round"/>
+<circle cx="35.5" cy="12.5" r="3.2" fill="#D9563F"/>
+</svg>
