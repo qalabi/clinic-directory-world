@@ -30,6 +30,8 @@
   --label:#0B1A18;--bg:#F6FAF8;--card:#FFFFFF;--sep:#DCE7E4;--fill:#EDF4F2;
   --ink:#0B1A18;--ink2:#556763;--ink3:#7C8B87;--line:#DCE7E4;
   --display:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --side:#07110F;--side2:#0C1F1B;--side-ink:#EAF5F2;--side-mut:#9FB8B2;
+  --rose:#C24B39;--rose-soft:#FBEAE6;--od:#0B6B63;--ok:#1F7A5C;--warn:#B4690E;--canvas:#F6FAF8;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#07110F;--card:#0E1B18;--label:#F2F8F6;--ink:#F2F8F6;
@@ -39,7 +41,7 @@
 body{background:var(--bg);color:var(--ink)}
 h1,h2,h3,h4,.brand,.large-title{font-family:var(--display);letter-spacing:-.012em}
 a{color:var(--id-brand)}
-.side{background:linear-gradient(180deg,#081715,#0C2A26);color:#EAF5F2;border-inline-end:1px solid #12332D}
+.side{background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF5F2;border-inline-end:1px solid #12332D}
 .side .brand{font-family:var(--display);font-weight:800;color:#fff}
 .side .brand i{display:inline-block;width:26px;height:26px;flex:0 0 26px;background:url(mark.svg) center/contain no-repeat}
 .side nav a{color:rgba(234,245,242,.74)}
