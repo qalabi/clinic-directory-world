@@ -18,3 +18,19 @@
   .mapwrap{float:inline-start;width:40%;margin-inline-end:18px;margin-bottom:10px}
   #clist{overflow:hidden}
 }
+
+/* شريط الفئات: صف مستقل، ومساحة تحتية كافية عشان زر «الدليل» العائم ما يغطيش آخر فئة */
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:10px 0 16px;margin:0 0 6px;flex-wrap:nowrap;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;border:1px solid #DFDACD;background:#fff;color:inherit;border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;text-decoration:none;white-space:nowrap}
+.cat-chip b{font-weight:700;opacity:.75;margin-inline-start:5px}
+.cat-chip.on{background:#0b6b4d;color:#fff;border-color:#0b6b4d}
+.cat-chip.dim{opacity:.65}
+@media(max-width:640px){
+  .catbar{padding:8px 0 26px;margin-bottom:10px}
+  .cat-chip{padding:8px 13px;font-size:13px}
+}
+/* قائمة الدول */
+.ctyline{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.cty-lbl{font-size:13px;opacity:.8}
+.cty-pick{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #DFDACD;border-radius:10px;background:#fff;max-width:60vw}
