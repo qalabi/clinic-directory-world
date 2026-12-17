@@ -679,15 +679,8 @@ function rowSection(title, sub, key, rows, km) {
     '<div class="hscroll">' + rows.slice(0, 16).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
 }
 function homeView() {
-  /* الصف الأول: الدولة + البحث + الفئات، كلهم في سطر واحد عشان الزائر
-     يختار فئة من أول لحظة بدل ما ينزل يدوّر عليها. الفئات بتتعبّى بأعدادها
-     بعد وصول البيانات (fillHome)، والمكان محجوز من الأول فمفيش قفزة. */
   return '<header class="topbar"><span class="brand">' + esc(t('title')) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
-    '<div class="homerow">' +
-      '<select id="home-country" class="ctry-sel" aria-label="' + esc(p('ctryLbl')) + '"><option value="">' + esc(p('allCtry')) + '</option></select>' +
-      '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-      '<nav class="catbar" id="home-catbar" aria-label="' + esc(p('catHosp')) + '"></nav>' +
-    '</div>' +
+    '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
     '<div id="nearsec"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></div><div id="rows"><div class="skel"></div></div>';
 }
 function fillHome(R) {
@@ -697,22 +690,6 @@ function fillHome(R) {
   h += '<p class="foot">' + t('warn') + '</p><div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
   document.getElementById('rows').innerHTML = h;
   fillGrid(R.all, 'vg', 'vmore');
-  /* صف الفئات: الأعداد من البيانات نفسها. الفئة اللي مالهاش بيانات بتظهر
-     باهتة وبصفر — مش بنخترع أرقام ولا بنخفي الفئة. */
-  var cb = document.getElementById('home-catbar');
-  if (cb) {
-    var cats = [['all', p('catHosp'), R.all.length], ['cat:clinic', p('catClinic'), 0], ['cat:lab', p('catLab'), 0], ['cat:pharm', p('catPharm'), 0]];
-    cb.innerHTML = cats.map(function (c) {
-      return '<a class="cat-chip' + (c[0] === 'all' ? ' on' : '') + (c[2] ? '' : ' dim') + '" href="#/l/' + encodeURIComponent(c[0]) + '">' + esc(c[1]) + ' <b>' + num(c[2]) + '</b></a>';
-    }).join('');
-  }
-  var cs = document.getElementById('home-country');
-  if (cs && !cs.getAttribute('data-filled')) {
-    cs.setAttribute('data-filled', '1');
-    cs.insertAdjacentHTML('beforeend', sortedCountries(countries.filter(function (c) { return c.real > 0; })).map(function (c) {
-      return '<option value="' + esc(c.code) + '">' + esc(loc(c.name)) + '</option>';
-    }).join(''));
-  }
 }
 var gridState = {};
 function fillGrid(rows, gid, bid) {
@@ -846,16 +823,25 @@ function sectionBlock(id, title, sub, key, rows, extraCls) {
 function rowSection(title, sub, key, rows) { return sectionBlock('sec-' + key.replace(/\W/g, '_'), title, sub, key, rows); }
 function fillHome(R) {
   var nPh = R.all.filter(function (r) { return r[8]; }).length;
-  document.getElementById('hero').innerHTML = '<div class="hero"><div class="hero-text"><span class="kicker">' + p('kicker') + '</span><h1>' + p('h1') + ' <span class="dim">' + p('h1d') + '</span></h1><p class="lede">' + p('lede') + '</p>' +
+  /* الصف الأول: الدولة + البحث + الفئات في سطر واحد فوق الهيرو، عشان الزائر
+     يختار فئة من أول لحظة بدل ما ينزل يدوّر عليها. الفئات هي نفس الأزرار
+     اللي كانت تحت البانر — اتنقلت مش اتشالت. */
+  var catbar = '<nav class="catbar" id="catbar" aria-label="' + esc(p('catHosp')) + '">' +
+    '<a class="cat-chip on" href="#/l/all">' + esc(p('catHosp')) + ' <b>' + num(R.all.length) + '</b></a>' +
+    '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +
+    '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +
+    '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a></nav>';
+  var ctySel = '<select id="cty-pick" class="cty-pick" aria-label="' + esc(p('ctyPick')) + '"><option value="">' + esc(p('ctyAll')) + '</option>' +
+    countries.filter(function(c){ return c.real > 0; }).sort(function(a,b){ return loc(a.name).localeCompare(loc(b.name)); }).map(function(c){
+      return '<option value="' + esc(c.code) + '"' + (detectedCountry === c.code ? ' selected' : '') + '>' + esc(loc(c.name)) + '</option>';
+    }).join('') + '</select>';
+  var toprow = '<div class="toprow">' + ctySel +
     '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-    '<p class="ctyline"><label class="cty-lbl" for="cty-pick">' + esc(p('ctyPick')) + '</label>' +
-      '<select id="cty-pick" class="cty-pick"><option value="">' + esc(p('ctyAll')) + '</option>' +
-      countries.filter(function(c){ return c.real > 0; }).sort(function(a,b){ return loc(a.name).localeCompare(loc(b.name)); }).map(function(c){
-        return '<option value="' + esc(c.code) + '"' + (detectedCountry === c.code ? ' selected' : '') + '>' + esc(loc(c.name)) + '</option>';
-      }).join('') + '</select></p>' +
-      '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
+    catbar + '</div>';
+  document.getElementById('hero').innerHTML = toprow + '<div class="hero"><div class="hero-text"><span class="kicker">' + p('kicker') + '</span><h1>' + p('h1') + ' <span class="dim">' + p('h1d') + '</span></h1><p class="lede">' + p('lede') + '</p>' +
+    '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
     '<div class="banner"><img src="directory-hero.jpg" alt="" loading="eager"><div class="banner-over"><div class="bstat"><b>' + num(R.all.length) + '</b><span>' + p('sFac') + '</span></div><div class="bstat"><b>' + num(R.official.length) + '</b><span>' + p('sOff') + '</span></div><div class="bstat"><b>' + num(nPh) + '</b><span>' + p('sPh') + '</span></div></div><span class="bchip">' + p('chip') + '</span></div></div>' +
-    '<nav class="catbar" id="catbar" aria-label="' + esc(p('catHosp')) + '">' +'<a class="cat-chip on" href="#/l/all">' + esc(p('catHosp')) + ' <b>' + num(R.all.length) + '</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a>' +'</nav>' +'<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
+    '<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
     '<a class="tile" href="#/l/official"><div><div class="t-label">' + p('official') + '</div><div class="t-sub">' + p('officialSub') + '</div></div><span class="t-count">' + num(R.official.length) + '</span></a>' +
     '<a class="tile" href="#/l/phone"><div><div class="t-label">' + p('phone') + '</div><div class="t-sub">' + p('phoneSub') + '</div></div><span class="t-count">' + num(nPh) + '</span></a></div>';
   var h = sectionBlock('sec-official', p('official'), p('officialSub'), 'official', R.official) + sectionBlock('sec-phone', p('phone'), p('phoneSub'), 'phone', R.phone);
