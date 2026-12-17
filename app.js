@@ -774,6 +774,9 @@ function route() {
   var fm = /^#\/c\/([a-z]{2})\/([\w-]+)$/.exec(h), lm = /^#\/l\/(.+)$/.exec(h);
   load('data/countries.json').then(function (idx) {
     countries = idx;
+    if (detectedCountry === null) detectedCountry = detectCountryCode(idx) || '';
+    var fab = document.getElementById('fab-guide');
+    if (fab) fab.style.display = h ? '' : 'none';   /* في الهوم الشريط موجود، فالزر العائم زيادة */
     return load('data/all.json').then(function (all) {
       var R = buildRows(all);
       var view = lm ? 'l:' + lm[1] + ':' + lang : 'home:' + lang;
@@ -821,7 +824,12 @@ function fillHome(R) {
   var nPh = R.all.filter(function (r) { return r[8]; }).length;
   document.getElementById('hero').innerHTML = '<div class="hero"><div class="hero-text"><span class="kicker">' + p('kicker') + '</span><h1>' + p('h1') + ' <span class="dim">' + p('h1d') + '</span></h1><p class="lede">' + p('lede') + '</p>' +
     '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-    '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
+    '<p class="ctyline"><label class="cty-lbl" for="cty-pick">' + esc(p('ctyPick')) + '</label>' +
+      '<select id="cty-pick" class="cty-pick"><option value="">' + esc(p('ctyAll')) + '</option>' +
+      countries.filter(function(c){ return c.real > 0; }).sort(function(a,b){ return loc(a.name).localeCompare(loc(b.name)); }).map(function(c){
+        return '<option value="' + esc(c.code) + '"' + (detectedCountry === c.code ? ' selected' : '') + '>' + esc(loc(c.name)) + '</option>';
+      }).join('') + '</select></p>' +
+      '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
     '<div class="banner"><img src="directory-hero.jpg" alt="" loading="eager"><div class="banner-over"><div class="bstat"><b>' + num(R.all.length) + '</b><span>' + p('sFac') + '</span></div><div class="bstat"><b>' + num(R.official.length) + '</b><span>' + p('sOff') + '</span></div><div class="bstat"><b>' + num(nPh) + '</b><span>' + p('sPh') + '</span></div></div><span class="bchip">' + p('chip') + '</span></div></div>' +
     '<nav class="catbar" id="catbar" aria-label="' + esc(p('catHosp')) + '">' +'<a class="cat-chip on" href="#/l/all">' + esc(p('catHosp')) + ' <b>' + num(R.all.length) + '</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a>' +'</nav>' +'<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
     '<a class="tile" href="#/l/official"><div><div class="t-label">' + p('official') + '</div><div class="t-sub">' + p('officialSub') + '</div></div><span class="t-count">' + num(R.official.length) + '</span></a>' +
@@ -836,6 +844,23 @@ function fillHome(R) {
   document.getElementById('tabs-in').innerHTML = tabs.map(function (x) { return '<button type="button" class="tab" data-go="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '<a class="tab" href="#/join">' + p('join') + '</a>';
   fillGrid(R.all, 'vg', 'vmore');
 }
+/* الدولة: القائمة هي أداة التحكم وبتشتغل دايمًا. الكشف من لغة المتصفح بيحدد القيمة
+   الابتدائية بس — مفيش تحويل ولا routing عند التحميل، ولو مش معروف بتفضل «كل الدول». */
+var detectedCountry = null;
+function detectCountryCode(idx, tag) {
+  var codes = {};
+  (idx || []).forEach(function (c) { if (c.real > 0) codes[c.code] = 1; });
+  var t = tag || ((navigator.languages && navigator.languages[0]) || navigator.language || '');
+  var m = /[-_]([A-Za-z]{2})$/.exec(t);
+  if (m && codes[m[1].toUpperCase()]) return m[1].toUpperCase();
+  return null;
+}
+document.addEventListener('change', function (e) {
+  if (e.target.id !== 'cty-pick') return;
+  var cc = e.target.value;
+  location.hash = cc ? '#/l/' + encodeURIComponent('country:' + cc.toLowerCase()) : '#/';
+});
+
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-go]'); if (!b) return;
   var el = document.getElementById(b.getAttribute('data-go')); if (!el) return;
