@@ -32,3 +32,16 @@
 .ctyline{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
 .cty-lbl{font-size:13px;opacity:.8}
 .cty-pick{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #DFDACD;border-radius:10px;background:#fff;max-width:60vw}
+
+/* الصف الأول في الرئيسية: الدولة + البحث + الفئات في سطر واحد.
+   على الموبايل: الدولة في سطر، والفئات والبحث تحت بعض بعرض كامل. */
+.homerow{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.homerow .search{flex:1 1 auto;min-width:0;margin:0}
+.homerow .catbar{margin:0;padding:0;flex:0 0 auto;overflow-x:auto;max-width:60%}
+.ctry-sel{flex:0 0 auto;border:1px solid var(--line,#DFDACD);background:#fff;color:inherit;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;max-width:180px}
+@media (max-width:720px){
+  .homerow{flex-wrap:wrap;gap:8px}
+  .homerow .catbar{max-width:100%;order:1;flex:1 1 100%}
+  .homerow .search{order:2;flex:1 1 100%}
+  .ctry-sel{order:0}
+}

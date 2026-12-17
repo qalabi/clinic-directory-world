@@ -643,9 +643,9 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
 /* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
 var P = {
   ar: { official: 'من صفحاتها الرسمية', officialSub: 'منشآت أخذنا بياناتها من موقعها الرسمي', phone: 'يوجد رقم هاتف', phoneSub: 'اتصل بالمنشأة مباشرة', all: 'كل المنشآت', hospitalsIn: 'مستشفيات في ', seeAll: 'الكل',
-    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
+    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', ctryLbl: 'الدولة', allCtry: 'كل الدول', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
   en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
-    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility' }
+    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', ctryLbl: 'Country', allCtry: 'All countries', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility' }
 };
 function p(k) { return P[lang][k]; }
 var HUES = [['#4a1d6b', '#8e44ad'], ['#6a1b5f', '#c2569f'], ['#3d2a7a', '#7e6bd6'], ['#7b2147', '#d0638f'], ['#552a86', '#a77ae0'], ['#5b1f4e', '#b4509a'], ['#43307f', '#8f7fe0'], ['#702a6a', '#c77ac0']];
@@ -679,8 +679,15 @@ function rowSection(title, sub, key, rows, km) {
     '<div class="hscroll">' + rows.slice(0, 16).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
 }
 function homeView() {
+  /* الصف الأول: الدولة + البحث + الفئات، كلهم في سطر واحد عشان الزائر
+     يختار فئة من أول لحظة بدل ما ينزل يدوّر عليها. الفئات بتتعبّى بأعدادها
+     بعد وصول البيانات (fillHome)، والمكان محجوز من الأول فمفيش قفزة. */
   return '<header class="topbar"><span class="brand">' + esc(t('title')) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
-    '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
+    '<div class="homerow">' +
+      '<select id="home-country" class="ctry-sel" aria-label="' + esc(p('ctryLbl')) + '"><option value="">' + esc(p('allCtry')) + '</option></select>' +
+      '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
+      '<nav class="catbar" id="home-catbar" aria-label="' + esc(p('catHosp')) + '"></nav>' +
+    '</div>' +
     '<div id="nearsec"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></div><div id="rows"><div class="skel"></div></div>';
 }
 function fillHome(R) {
@@ -690,6 +697,22 @@ function fillHome(R) {
   h += '<p class="foot">' + t('warn') + '</p><div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
   document.getElementById('rows').innerHTML = h;
   fillGrid(R.all, 'vg', 'vmore');
+  /* صف الفئات: الأعداد من البيانات نفسها. الفئة اللي مالهاش بيانات بتظهر
+     باهتة وبصفر — مش بنخترع أرقام ولا بنخفي الفئة. */
+  var cb = document.getElementById('home-catbar');
+  if (cb) {
+    var cats = [['all', p('catHosp'), R.all.length], ['cat:clinic', p('catClinic'), 0], ['cat:lab', p('catLab'), 0], ['cat:pharm', p('catPharm'), 0]];
+    cb.innerHTML = cats.map(function (c) {
+      return '<a class="cat-chip' + (c[0] === 'all' ? ' on' : '') + (c[2] ? '' : ' dim') + '" href="#/l/' + encodeURIComponent(c[0]) + '">' + esc(c[1]) + ' <b>' + num(c[2]) + '</b></a>';
+    }).join('');
+  }
+  var cs = document.getElementById('home-country');
+  if (cs && !cs.getAttribute('data-filled')) {
+    cs.setAttribute('data-filled', '1');
+    cs.insertAdjacentHTML('beforeend', sortedCountries(countries.filter(function (c) { return c.real > 0; })).map(function (c) {
+      return '<option value="' + esc(c.code) + '">' + esc(loc(c.name)) + '</option>';
+    }).join(''));
+  }
 }
 var gridState = {};
 function fillGrid(rows, gid, bid) {
@@ -726,6 +749,7 @@ function nearBtn() {
   }, function () { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 20000 });
 }
 document.addEventListener('click', function (e) { if (e.target.closest('#near-btn')) nearBtn(); });
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'home-country' && e.target.value) location.hash = '#/c/' + String(e.target.value).toLowerCase(); });
 
 function realSheet(d, c) {
   var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
