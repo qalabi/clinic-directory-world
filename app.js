@@ -643,9 +643,9 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
 /* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
 var P = {
   ar: { official: 'من صفحاتها الرسمية', officialSub: 'منشآت أخذنا بياناتها من موقعها الرسمي', phone: 'يوجد رقم هاتف', phoneSub: 'اتصل بالمنشأة مباشرة', all: 'كل المنشآت', hospitalsIn: 'مستشفيات في ', seeAll: 'الكل',
-    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك', ctyPick: 'الدولة', ctyAll: 'كل الدول', ctyDenied: 'مقدرناش نعرف دولتك — اختارها من القائمة.' },
+    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
   en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
-    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility', ctyPick: 'Country', ctyAll: 'All countries', ctyDenied: 'We could not tell your country — pick it from the list.' }
+    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility' }
 };
 function p(k) { return P[lang][k]; }
 var HUES = [['#4a1d6b', '#8e44ad'], ['#6a1b5f', '#c2569f'], ['#3d2a7a', '#7e6bd6'], ['#7b2147', '#d0638f'], ['#552a86', '#a77ae0'], ['#5b1f4e', '#b4509a'], ['#43307f', '#8f7fe0'], ['#702a6a', '#c77ac0']];
@@ -774,10 +774,6 @@ function route() {
   var fm = /^#\/c\/([a-z]{2})\/([\w-]+)$/.exec(h), lm = /^#\/l\/(.+)$/.exec(h);
   load('data/countries.json').then(function (idx) {
     countries = idx;
-    /* أول زيارة: لو المتصفح بيقول دولته وموجودة عندنا، نفتح نتايجها. لو مش معروف، الصفحة الرئيسية
-       بتفضل زي ما هي ومعاها قائمة الدول — مفيش حالة ميتة ومفيش طلب موقع دقيق. */
-    var det = firstVisitCountry(idx);
-    if (det) { curCountry = det; location.hash = '#/l/' + encodeURIComponent('country:' + det.toLowerCase()); return; }
     return load('data/all.json').then(function (all) {
       var R = buildRows(all);
       var view = lm ? 'l:' + lm[1] + ':' + lang : 'home:' + lang;
@@ -825,9 +821,7 @@ function fillHome(R) {
   var nPh = R.all.filter(function (r) { return r[8]; }).length;
   document.getElementById('hero').innerHTML = '<div class="hero"><div class="hero-text"><span class="kicker">' + p('kicker') + '</span><h1>' + p('h1') + ' <span class="dim">' + p('h1d') + '</span></h1><p class="lede">' + p('lede') + '</p>' +
     '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-    '<p class="ctyline"><label class="cty-lbl" for="cty-pick">' + p('ctyPick') + '</label>' +
-      '<select id="cty-pick" class="cty-pick"><option value="">' + p('ctyAll') + '</option>' + countries.filter(function(c){return c.real>0;}).sort(function(a,b){return loc(a.name).localeCompare(loc(b.name));}).map(function(c){ return '<option value="' + esc(c.code) + '"' + (curCountry && curCountry === c.code ? ' selected' : '') + '>' + esc(loc(c.name)) + '</option>'; }).join('') + '</select></p>' +
-      '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
+    '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
     '<div class="banner"><img src="directory-hero.jpg" alt="" loading="eager"><div class="banner-over"><div class="bstat"><b>' + num(R.all.length) + '</b><span>' + p('sFac') + '</span></div><div class="bstat"><b>' + num(R.official.length) + '</b><span>' + p('sOff') + '</span></div><div class="bstat"><b>' + num(nPh) + '</b><span>' + p('sPh') + '</span></div></div><span class="bchip">' + p('chip') + '</span></div></div>' +
     '<nav class="catbar" id="catbar" aria-label="' + esc(p('catHosp')) + '">' +'<a class="cat-chip on" href="#/l/all">' + esc(p('catHosp')) + ' <b>' + num(R.all.length) + '</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a>' +'</nav>' +'<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
     '<a class="tile" href="#/l/official"><div><div class="t-label">' + p('official') + '</div><div class="t-sub">' + p('officialSub') + '</div></div><span class="t-count">' + num(R.official.length) + '</span></a>' +
@@ -842,28 +836,6 @@ function fillHome(R) {
   document.getElementById('tabs-in').innerHTML = tabs.map(function (x) { return '<button type="button" class="tab" data-go="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '<a class="tab" href="#/join">' + p('join') + '</a>';
   fillGrid(R.all, 'vg', 'vmore');
 }
-/* اختيار الدولة + كشفها من لغة المتصفح (بدون طلب موقع دقيق وبدون إذن). */
-var curCountry = null;
-document.addEventListener('change', function (e) {
-  if (e.target.id !== 'cty-pick') return;
-  var cc = e.target.value;
-  location.hash = cc ? '#/l/' + encodeURIComponent('country:' + cc.toLowerCase()) : '#/';
-});
-function detectCountry(idx) {
-  var codes = {};
-  (idx || []).forEach(function (c) { if (c.real > 0) codes[c.code] = 1; });
-  var tag = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-  var m = /[-_]([A-Za-z]{2})$/.exec(tag);
-  if (m && codes[m[1].toUpperCase()]) return m[1].toUpperCase();
-  return null;
-}
-function firstVisitCountry(idx) {
-  if (location.hash) return null;
-  if (sessionStorage.getItem('ctyAsked')) return null;
-  sessionStorage.setItem('ctyAsked', '1');
-  return detectCountry(idx);
-}
-
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-go]'); if (!b) return;
   var el = document.getElementById(b.getAttribute('data-go')); if (!el) return;
