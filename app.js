@@ -643,9 +643,9 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
 /* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
 var P = {
   ar: { official: 'من صفحاتها الرسمية', officialSub: 'منشآت أخذنا بياناتها من موقعها الرسمي', phone: 'يوجد رقم هاتف', phoneSub: 'اتصل بالمنشأة مباشرة', all: 'كل المنشآت', hospitalsIn: 'مستشفيات في ', seeAll: 'الكل',
-    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.' },
+    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
   en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
-    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.' }
+    near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility' }
 };
 function p(k) { return P[lang][k]; }
 var HUES = [['#4a1d6b', '#8e44ad'], ['#6a1b5f', '#c2569f'], ['#3d2a7a', '#7e6bd6'], ['#7b2147', '#d0638f'], ['#552a86', '#a77ae0'], ['#5b1f4e', '#b4509a'], ['#43307f', '#8f7fe0'], ['#702a6a', '#c77ac0']];
@@ -699,6 +699,8 @@ function fillGrid(rows, gid, bid) {
   step(); if (b) b.onclick = step;
 }
 function listRows(key, R) {
+  /* الفئات اللي مالهاش بيانات في المصدر: صفحة فاضية صريحة بتودّي على التسجيل، مش نتايج مزيفة. */
+  if (key.indexOf('cat:') === 0) { var nm = key.slice(4); var lbl = nm === 'clinic' ? p('catClinic') : nm === 'lab' ? p('catLab') : p('catPharm'); return { title: lbl, rows: [], empty: p('catEmpty') }; }
   if (key === 'official') return { title: p('official'), rows: R.official };
   if (key === 'phone') return { title: p('phone'), rows: R.phone };
   if (key === 'near') return { title: p('near'), rows: nearRows || [] };
@@ -821,7 +823,7 @@ function fillHome(R) {
     '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
     '<p class="nearline"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></p></div>' +
     '<div class="banner"><img src="directory-hero.jpg" alt="" loading="eager"><div class="banner-over"><div class="bstat"><b>' + num(R.all.length) + '</b><span>' + p('sFac') + '</span></div><div class="bstat"><b>' + num(R.official.length) + '</b><span>' + p('sOff') + '</span></div><div class="bstat"><b>' + num(nPh) + '</b><span>' + p('sPh') + '</span></div></div><span class="bchip">' + p('chip') + '</span></div></div>' +
-    '<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
+    '<nav class="catbar" id="catbar" aria-label="' + esc(p('catHosp')) + '">' +'<a class="cat-chip on" href="#/l/all">' + esc(p('catHosp')) + ' <b>' + num(R.all.length) + '</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +'<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a>' +'</nav>' +'<div class="tiles"><a class="tile" href="#/l/all"><div><div class="t-label">' + p('all') + '</div><div class="t-sub">' + p('count')(R.all.length) + '</div></div><span class="t-count">' + num(R.all.length) + '</span></a>' +
     '<a class="tile" href="#/l/official"><div><div class="t-label">' + p('official') + '</div><div class="t-sub">' + p('officialSub') + '</div></div><span class="t-count">' + num(R.official.length) + '</span></a>' +
     '<a class="tile" href="#/l/phone"><div><div class="t-label">' + p('phone') + '</div><div class="t-sub">' + p('phoneSub') + '</div></div><span class="t-count">' + num(nPh) + '</span></a></div>';
   var h = sectionBlock('sec-official', p('official'), p('officialSub'), 'official', R.official) + sectionBlock('sec-phone', p('phone'), p('phoneSub'), 'phone', R.phone);
@@ -855,7 +857,7 @@ function nearBtn() {
 function listView(key, R) {
   var l = listRows(key, R);
   return topBar('<a href="#/">' + p('back') + '</a>') + '<main class="wrap"><h1 class="ltitle">' + esc(l.title) + '</h1><p class="fact">' + p('count')(l.rows.length) + '</p>' +
-    (l.rows.length ? '<div class="cards" id="lg"></div><button type="button" class="morebtn" id="lmore">' + p('more') + '</button>' : '<p class="foot">' + p('empty') + '</p>') + '</main>';
+    (l.rows.length ? '<div class="cards" id="lg"></div><button type="button" class="morebtn" id="lmore">' + p('more') + '</button>' : (l.empty ? '<div class="callout">' + esc(l.empty) + ' <a class="btn tinted" href="#/join">' + esc(p('catEmptyBtn')) + '</a></div>' : '<p class="foot">' + p('empty') + '</p>')) + '</main>';
 }
 
 
