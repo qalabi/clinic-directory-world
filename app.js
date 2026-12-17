@@ -130,10 +130,6 @@ var countries = null;
 function t(k) { return T[lang][k]; }
 function loc(o) { return o && typeof o === 'object' ? o[lang] : o; }
 function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function telNum(v) { return String(v).replace(/[^0-9+]/g, ''); }
-function callout(title, body) { return '<div class="note"><strong>' + esc(title) + '</strong><p>' + esc(body) + '</p></div>'; }
-function statusLabel(s) { return s === 'demo' ? t('demo') : s === 'live' ? t('live') : t('coming'); }
-function langBar() { return '<div class="langbar"><button type="button" class="lang-btn" data-lang="' + t('otherCode') + '">' + t('other') + '</button></div>'; }
 
 function load(url) {
   if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
@@ -146,70 +142,9 @@ function load(url) {
 var navDepth = 0;
 var sheetOpen = false;
 
-function navbar(opts) {
-  var back = opts.back ? '<button type="button" class="nav-back" data-back="' + esc(opts.back) + '"><span class="chev back"></span>' + esc(opts.backLabel || t('back2')) + '</button>' : '<span></span>';
-  return '<header class="navbar" id="navbar">' + back + '<span class="nav-title" id="nav-title">' + esc(opts.title) + '</span>' +
-    '<button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
-    '<h1 class="large-title" id="large-title">' + esc(opts.title) + '</h1>';
-}
 
 function sortedCountries(list) {
   return list.slice().sort(function (a, b) { return loc(a.name).localeCompare(loc(b.name), lang); });
-}
-function cardHtml(c) {
-  var live = c.real > 0;
-  return '<a class="pkg' + (live ? '' : ' dim') + '" href="#/c/' + c.code.toLowerCase() + '"><span class="cover"><span class="word" aria-hidden="true">' + esc(c.code) + '</span></span>' +
-    '<span class="pbody"><span class="ptitle">' + esc(loc(c.name)) + '</span><span class="badge ' + (live ? 'live' : 'soon') + '">' + (live ? t('nfac')(c.real) : t('mapOnly')) + '</span></span></a>';
-}
-function homeView() {
-  var live = sortedCountries(countries.filter(function (c) { return c.real > 0; })), rest = sortedCountries(countries.filter(function (c) { return !c.real; }));
-  return navbar({ title: t('title') }) + '<p class="lede">' + t('lede') + '</p>' +
-    '<div class="search"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(t('searchPh')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(t('searchPh')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-    '<div class="mapwrap" id="mapwrap"><div id="map" class="map" dir="ltr"></div><button type="button" class="map-tap" id="map-tap" aria-label="' + esc(t('expand')) + '"><span>' + t('expand') + '</span></button><button type="button" class="map-close" id="map-close" hidden>' + t('done') + '</button></div>' +
-    '<p class="foot"><span id="map-status"></span> <button type="button" class="pill" id="use-loc">' + t('useLoc') + '</button><br>' + t('mapNote') + '</p>' +
-    '<div id="nearby"></div>' +
-    '<h2 class="sect">' + t('countriesH') + ' (' + live.length + ')</h2><div class="cgrid">' + live.map(cardHtml).join('') + '</div>' +
-    '<h2 class="sect">' + t('mapOnlyH') + ' (' + rest.length + ')</h2><p class="foot">' + t('mapOnlyNote') + '</p>' +
-    '<p class="foot"><button type="button" class="pill" id="show-rest">' + t('showAll') + '</button></p><div class="cgrid" id="rest-grid" hidden>' + rest.map(cardHtml).join('') + '</div>' +
-    '<p class="foot">' + t('warn') + '</p>' +
-    '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div>' +
-    '<p class="foot">' + t('foot') + '</p>';
-}
-
-function sourceBox(d) {
-  var rows = (d.sources || []).map(function (s) {
-    if (s.kind === 'official') return '<li>' + t('srcOff')(s.count) + '</li>';
-    return '<li>' + t('srcWd')(s.count) + ' <a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.name) + '</a> (' + esc(s.license) + '), ' + t('srcDate') + ' <bdi>' + esc(s.date) + '</bdi></li>';
-  }).join('');
-  var more = d.total > d.shown ? '<li>' + t('srcCap')(d.shown, d.total) + '</li>' : '';
-  return '<div class="note"><strong>' + t('srcH') + '</strong><ul class="srcl">' + rows + more + '</ul><p>' + t('srcWarn') + '</p></div>';
-}
-function countryView(d) {
-  var real = d.real || [];
-  var head = navbar({ title: loc(d.name), back: '#/', backLabel: t('allCountries') });
-  var body;
-  if (!real.length) {
-    body = '<div class="mapwrap"><div id="map" class="map tall" dir="ltr"></div></div>' + callout(t('mapOnly'), t('noOpen')) +
-      '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div>';
-    return head + '<p class="fact">' + t('mapOnly') + '</p>' + body + '<p class="foot">' + t('foot') + '</p>';
-  }
-  body = '<div class="mapwrap"><div id="map" class="map tall" dir="ltr"></div></div><p class="foot">' + t('mapNote') + '</p>' +
-    '<div class="search"><span class="search-ico"></span><input type="search" id="cq" placeholder="' + esc(t('cSearch')) + '" autocomplete="off" aria-label="' + esc(t('cSearch')) + '"></div>' +
-    '<div class="catbar" id="catbar">' + [
-      ['all', t('catAll'), real.length],
-      ['hospital', t('catHospital'), real.filter(function(c){return /hospital|مستشفى|مستشفي/i.test((c.type&&(c.type.en||c.type.ar))||'');}).length],
-      ['clinic', t('catClinic'), real.filter(function(c){return /clinic|عيادة|مصحة/i.test((c.type&&(c.type.en||c.type.ar))||'');}).length],
-      ['lab', t('catLab'), 0],
-      ['pharm', t('catPharm'), 0]
-    ].map(function(x){ return '<button type="button" class="cat-chip' + (x[0]==='all'?' on':'') + (x[2]? '':' dim') + '" data-cat="' + x[0] + '">' + esc(x[1]) + ' <b>' + x[2] + '</b></button>'; }).join('') + '</div>' +
-    '<div id="cat-empty" class="callout" hidden></div>' +
-    '<h2 class="sect">' + t('realH') + '</h2><div class="group" id="clist">' + real.map(function (c) {
-      var ct = ((c.type && (c.type.en || c.type.ar)) || '').toLowerCase();
-      var ck = /hospital|مستشفى|مستشفي/.test(ct) ? 'hospital' : (/clinic|عيادة|مصحة/.test(ct) ? 'clinic' : 'other');
-      return '<a class="row-link" data-t="' + ck + '" data-s="' + esc(norm(c.name.ar + ' ' + c.name.en + ' ' + (c.city.ar || '') + ' ' + (c.city.en || '') + ' ' + (c.address || ''))) + '" href="#/c/' + d.code.toLowerCase() + '/' + esc(c.slug) + '"><span class="row-main"><span class="row-title">' + esc(loc(c.name)) + '</span><span class="row-sub">' +
-        esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</span></span><span class="chev"></span></a>'; }).join('') + '</div>';
-  return head + '<p class="fact">' + t('nfac')(real.length) + (d.total > real.length ? ' ' + t('ofTotal')(d.total) : '') + '</p>' + body + sourceBox(d) +
-    '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
 }
 
 function kv(rows) {
@@ -242,23 +177,6 @@ function bookingBox(c) {
     irow(t('bkName'), inp('pname')) + irow(t('bkPhone'), inp('pphone', 'tel')) + '</div>' +
     '<div id="bk-msg" class="note" role="status" hidden></div>' +
     '<a class="btn act-wa" id="bk-send" target="_blank" rel="noopener" href="#">' + t('bkSend') + '</a></form><p class="foot">' + t('bkFoot') + '</p>';
-}
-function realSheet(d, c) {
-  var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
-    : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
-  var rows = [];
-  if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
-  if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
-  if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
-  if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
-  if (c.hours) rows.push([t('fHours') || 'ساعات العمل', esc(c.hours)]); else rows.push([t('hoursNa'), '<span class="dim">—</span>']);
-  rows.push([t('priceNa'), '<span class="dim">—</span>']);
-  rows.push([t('bookHow'), esc(t('bookHowHint') || '')]);
-  rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
-  var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
-  return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + ', ' + esc(loc(d.name)) + '</p>' +
-    actionBtns(c.name, c.phone) + kv(rows) + bookingBox(c) + geo +
-    '<a class="btn tinted" href="#/join">' + t('corr') + '</a><p class="foot">' + t('wdWarn') + '</p>' };
 }
 
 function irow(label, input) { return '<label class="irow"><span class="ilabel">' + esc(label) + '</span>' + input + '</label>'; }
@@ -299,35 +217,6 @@ function dismissSheet() {
   if (navDepth > 0) history.back(); else location.hash = base;
 }
 
-function route() {
-  var app = document.getElementById('app');
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = t('title') + ' | ' + (lang === 'ar' ? 'العالم' : 'World');
-  stopMap();
-  var h = location.hash || '';
-  var m = /^#\/c\/([a-z]{2})(?:\/([\w-]+))?$/.exec(h);
-  load('data/countries.json').then(function (idx) {
-    countries = idx;
-    if (h === '#/join') { app.innerHTML = homeView(); initMap(); watchScroll(); openSheet(joinSheet(), '#/'); return; }
-    if (!m) { closeSheet(); app.innerHTML = homeView(); initMap(); watchScroll(); return; }
-    return load('data/' + m[1] + '.json').then(function (d) {
-      var r = m[2] && (d.real || []).filter(function (x) { return x.slug === m[2]; })[0];
-      app.innerHTML = countryView(d);
-      initMap({ cc: m[1], empty: !(d.real || []).length });
-      watchScroll();
-      var base = '#/c/' + m[1];
-      if (r) openSheet(realSheet(d, r), base); else closeSheet();
-    });
-  }).catch(function () { app.innerHTML = '<p class="foot">' + (lang === 'ar' ? 'تعذر تحميل البيانات.' : 'Could not load the data.') + '</p>'; });
-}
-
-function watchScroll() {
-  var nb = document.getElementById('navbar'), lt = document.getElementById('large-title');
-  if (!nb || !lt) return;
-  var fn = function () { nb.classList.toggle('scrolled', lt.getBoundingClientRect().bottom < 56); };
-  window.onscroll = fn; fn();
-}
 
 
 /* ---------- map, location, search ---------- */
@@ -357,11 +246,6 @@ function loadAll() {
   });
 }
 function facLink(x) { return '#/c/' + x.d.code.toLowerCase() + '/' + x.c.slug; }
-function facRow(x, km) {
-  return '<a class="row-link" href="' + esc(facLink(x)) + '"><span class="row-main"><span class="row-title">' + esc(loc(x.c.name)) + '</span>' +
-    '<span class="row-sub">' + esc(loc(x.c.type)) + ' \u00b7 ' + esc(loc(x.c.city)) + ', ' + esc(loc(x.d.name)) + '</span></span>' +
-    (km != null ? '<span class="row-detail">' + Math.round(km) + ' ' + (lang === 'ar' ? 'كم' : 'km') + '</span>' : '') + '<span class="chev"></span></a>';
-}
 function stopMap() {
   if (mapState.watch != null && navigator.geolocation) navigator.geolocation.clearWatch(mapState.watch);
   mapState.watch = null;
@@ -369,11 +253,6 @@ function stopMap() {
   mapState.user = null; mapState.acc = null; mapState.pins = []; mapState.follow = true; mapState.layer = null; document.body.classList.remove('map-open');
 }
 function setStatus(txt) { var e = document.getElementById('map-status'); if (e) e.textContent = txt; }
-function showNearby(items, title) {
-  var e = document.getElementById('nearby'); if (!e) return;
-  if (!items.length) { e.innerHTML = ''; return; }
-  e.innerHTML = '<h2 class="sect">' + esc(title) + '</h2><div class="group">' + items.map(function (x) { return facRow(x, x.km); }).join('') + '</div>';
-}
 function showAll() {
   var m = mapState.map; if (!m) return;
   if (!mapState.cc) { m.fitBounds([[-50, -170], [72, 175]], { padding: [2, 2] }); return; }
@@ -471,75 +350,13 @@ function addRecenter() {
   b.onclick = function () { mapState.follow = true; if (mapState.user) mapState.map.setView(mapState.user.getLatLng(), Math.max(mapState.map.getZoom(), 11)); b.remove(); };
   st.parentNode.insertBefore(b, st.nextSibling);
 }
-function startLocate() {
-  if (!navigator.geolocation) { setStatus(t('denied')); return; }
-  setStatus(t('locating'));
-  var first = true;
-  mapState.watch = navigator.geolocation.watchPosition(function (pos) {
-    var m = mapState.map; if (!m) return;
-    var ll = [pos.coords.latitude, pos.coords.longitude];
-    if (!mapState.user) {
-      mapState.user = LF.circleMarker(ll, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#1b6ca8', fillOpacity: 1 }).addTo(m);
-      mapState.acc = LF.circle(ll, { radius: pos.coords.accuracy || 50, color: '#1b6ca8', weight: 1, fillOpacity: 0.1 }).addTo(m);
-    } else { mapState.user.setLatLng(ll); mapState.acc.setLatLng(ll).setRadius(pos.coords.accuracy || 50); }
-    if (first) { first = false; mapState.follow = false; setStatus(t('located')); addRecenter(); }
-    else if (mapState.follow) m.panTo(ll);
-    loadAll().then(function (all) {
-      var list = all.items.filter(function (x) { return x.c.geo; }).map(function (x) { x.km = haversine(ll[0], ll[1], x.c.geo.lat, x.c.geo.lon); return x; })
-        .sort(function (a, b) { return a.km - b.km; }).slice(0, 10);
-      if (!document.getElementById('q') || document.getElementById('q').value === '') showNearby(list, t('nearT'));
-    });
-  }, function () {
-    mapState.watch = null; setStatus(t('denied')); showAll();
-  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
-}
-
-function suggest(q) {
-  var n = norm(q), box = document.getElementById('sugg');
-  if (!box) return;
-  if (!n) { box.hidden = true; box.innerHTML = ''; return; }
-  loadAll().then(function (all) {
-    var out = [], seen = {};
-    countries.forEach(function (c) {
-      if (norm(c.name.ar).indexOf(n) > -1 || norm(c.name.en).indexOf(n) > -1) out.push({ k: 'c', label: loc(c.name), sub: t('kCountry'), go: '#/c/' + c.code.toLowerCase() });
-    });
-    all.items.forEach(function (x) {
-      var ck = x.d.code + x.c.city.en;
-      if (!seen[ck] && x.c.city.en && (norm(x.c.city.ar).indexOf(n) > -1 || norm(x.c.city.en).indexOf(n) > -1)) {
-        seen[ck] = 1; out.push({ k: 'city', label: loc(x.c.city) + ', ' + loc(x.d.name), sub: t('kCity'), city: x.c.city.en, cc: x.d.code, geo: x.c.geo });
-      }
-    });
-    all.items.forEach(function (x) {
-      if (norm(x.c.name.ar).indexOf(n) > -1 || norm(x.c.name.en).indexOf(n) > -1) out.push({ k: 'f', label: loc(x.c.name), sub: t('kFac') + ' \u00b7 ' + loc(x.c.city), go: facLink(x) });
-    });
-    out = out.slice(0, 8);
-    box.hidden = false;
-    box._items = out;
-    box.innerHTML = out.length ? out.map(function (o, i) { return '<li><button type="button" data-sugg="' + i + '"><span>' + esc(o.label) + '</span><small>' + esc(o.sub) + '</small></button></li>'; }).join('')
-      : '<li class="none">' + t('noMatch') + '</li>';
-  });
-}
-function pickSuggestion(i) {
-  var box = document.getElementById('sugg'), o = box && box._items && box._items[i];
-  if (!o) return;
-  box.hidden = true;
-  if (o.go) { location.hash = o.go; return; }
-  var q = document.getElementById('q'); if (q) q.value = o.label;
-  loadAll().then(function (all) {
-    var list = all.items.filter(function (x) { return x.d.code === o.cc && x.c.city.en === o.city; });
-    showNearby(list, t('cityT') + ' ' + o.label);
-    if (mapState.map && o.geo) { mapState.follow = false; if (mapState.user) addRecenter(); mapState.map.setView([o.geo.lat, o.geo.lon], 11); }
-  });
-}
 document.addEventListener('input', function (e) { if (e.target.id === 'q') suggest(e.target.value); });
 document.addEventListener('keydown', function (e) {
   if (e.target.id === 'q' && e.key === 'Enter') { e.preventDefault(); pickSuggestion(0); }
 });
 document.addEventListener('click', function (e) {
-  if (e.target.closest('#show-rest')) { var g = document.getElementById('rest-grid'); g.hidden = !g.hidden; return; }
   if (e.target.closest('#map-tap')) { setFull(true); return; }
   if (e.target.closest('#map-close')) { setFull(false); return; }
-  if (e.target.closest('#use-loc')) { if (mapState.watch == null) { startLocate(); } else if (mapState.user) { mapState.follow = true; mapState.map.setView(mapState.user.getLatLng(), Math.max(mapState.map.getZoom(), 11)); } return; }
   var b = e.target.closest('[data-sugg]');
   if (b) { pickSuggestion(+b.getAttribute('data-sugg')); return; }
   if (!e.target.closest('.searchbox')) { var s = document.getElementById('sugg'); if (s) s.hidden = true; }
@@ -566,33 +383,6 @@ document.addEventListener('submit', function (e) {
 });
 
 
-/* فئات المنشآت: تفلتر القائمة المحمّلة لنفس الدولة. الفئات اللي مالهاش بيانات
-   بتقول كده صريح وبتودّي على فورم التسجيل، مش بتعرض صفحات فاضية. */
-document.addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('[data-cat]') : null;
-  if (!b) return;
-  var cat = b.getAttribute('data-cat');
-  var bar = document.getElementById('catbar');
-  if (!bar) return;
-  [].forEach.call(bar.querySelectorAll('.cat-chip'), function (x) { x.classList.toggle('on', x === b); });
-  var empty = document.getElementById('cat-empty');
-  var shown = 0;
-  [].forEach.call(document.querySelectorAll('#clist a'), function (a) {
-    var ok = cat === 'all' || a.getAttribute('data-t') === cat;
-    a.hidden = !ok; if (ok) shown++;
-  });
-  if (empty) {
-    var none = shown === 0;
-    empty.hidden = !none;
-    if (none) empty.innerHTML = esc(t('catEmpty')) + ' <a href="#/join">' + esc(t('joinT')) + '</a>';
-  }
-});
-
-document.addEventListener('input', function (e) {
-  if (e.target.id !== 'cq') return;
-  var n = norm(e.target.value);
-  [].forEach.call(document.querySelectorAll('#clist .row-link'), function (a) { a.hidden = !!n && a.getAttribute('data-s').indexOf(n) < 0; });
-});
 function bkUpdate(f) {
   var v = function (n) { return (f.elements[n].value || '').trim(); };
   var ok = v('day') && v('time') && v('pname') && v('pphone');
@@ -673,24 +463,6 @@ function buildRows(all) {
   ROWS = { all: all, official: all.filter(function (r) { return r[9]; }), phone: phone, cities: top, byCity: byCity };
   return ROWS;
 }
-function rowSection(title, sub, key, rows, km) {
-  if (!rows.length) return '';
-  return '<section class="prow"><div class="prow-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div><a class="seeall" href="#/l/' + encodeURIComponent(key) + '">' + p('seeAll') + '</a></div>' +
-    '<div class="hscroll">' + rows.slice(0, 16).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
-}
-function homeView() {
-  return '<header class="topbar"><span class="brand">' + esc(t('title')) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
-    '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
-    '<div id="nearsec"><button type="button" class="nearbtn" id="near-btn">' + p('nearAsk') + '</button></div><div id="rows"><div class="skel"></div></div>';
-}
-function fillHome(R) {
-  var h = rowSection(p('official'), p('officialSub'), 'official', R.official) + rowSection(p('phone'), p('phoneSub'), 'phone', R.phone);
-  R.cities.forEach(function (c) { var f = c.rows[0]; h += rowSection(p('hospitalsIn') + cty(f), '', 'city:' + c.k, c.rows); });
-  h += '<section class="prow"><div class="prow-head"><div><h2>' + p('all') + '</h2><p>' + p('count')(R.all.length) + '</p></div></div><div class="vgrid" id="vg"></div><button type="button" class="morebtn" id="vmore">' + p('more') + '</button></section>';
-  h += '<p class="foot">' + t('warn') + '</p><div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
-  document.getElementById('rows').innerHTML = h;
-  fillGrid(R.all, 'vg', 'vmore');
-}
 var gridState = {};
 function fillGrid(rows, gid, bid) {
   var g = document.getElementById(gid), b = document.getElementById(bid); if (!g) return;
@@ -707,26 +479,8 @@ function listRows(key, R) {
   if (key.indexOf('city:') === 0) { var rs = R.byCity[key.slice(5)] || []; return { title: p('hospitalsIn') + (rs[0] ? cty(rs[0]) : ''), rows: rs }; }
   return { title: p('all'), rows: R.all };
 }
-function listView(key, R) {
-  var l = listRows(key, R);
-  return '<header class="topbar"><button type="button" class="nav-back" data-back="#/"><span class="chev back"></span>' + p('back') + '</button><span class="brand small">' + esc(l.title) + '</span><button type="button" class="nav-act" data-lang="' + t('otherCode') + '">' + t('other') + '</button></header>' +
-    '<h1 class="ltitle">' + esc(l.title) + '</h1><p class="fact">' + p('count')(l.rows.length) + '</p>' + (l.rows.length ? '<div class="vgrid" id="lg"></div><button type="button" class="morebtn" id="lmore">' + p('more') + '</button>' : '<p class="foot">' + p('empty') + '</p>');
-}
 var nearRows = null;
-function nearBtn() {
-  var box = document.getElementById('nearsec'); if (!box) return;
-  if (!navigator.geolocation) { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; return; }
-  box.innerHTML = '<p class="foot">' + p('nearWait') + '</p>';
-  navigator.geolocation.getCurrentPosition(function (pos) {
-    var la = pos.coords.latitude, lo = pos.coords.longitude;
-    load('data/all.json').then(function (all) {
-      nearRows = all.filter(function (r) { return r[6] || r[7]; }).map(function (r) { var c = r.slice(); c.km = haversine(la, lo, r[6], r[7]); return c; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 60);
-      box.innerHTML = rowSection(p('near'), p('nearSub'), 'near', nearRows);
-    });
-  }, function () { box.innerHTML = '<p class="foot">' + p('nearDeny') + '</p>'; }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 20000 });
-}
 document.addEventListener('click', function (e) { if (e.target.closest('#near-btn')) nearBtn(); });
-document.addEventListener('change', function (e) { if (e.target && e.target.id === 'home-country' && e.target.value) location.hash = '#/c/' + String(e.target.value).toLowerCase(); });
 
 function realSheet(d, c) {
   var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
@@ -820,7 +574,6 @@ function sectionBlock(id, title, sub, key, rows, extraCls) {
   return '<section class="prow" id="' + id + '"><div class="sec-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div><a class="seeall" href="#/l/' + encodeURIComponent(key) + '">' + p('seeAll') + '</a></div>' +
     '<div class="cards">' + rows.slice(0, 8).map(function (r) { return tile(r, r.km); }).join('') + '</div></section>';
 }
-function rowSection(title, sub, key, rows) { return sectionBlock('sec-' + key.replace(/\W/g, '_'), title, sub, key, rows); }
 function fillHome(R) {
   var nPh = R.all.filter(function (r) { return r[8]; }).length;
   /* الصف الأول: الدولة + البحث + الفئات في سطر واحد فوق الهيرو، عشان الزائر
