@@ -3,3 +3,18 @@
    so the pre-redesign layout is back, with the current colours kept. */
 :root{--bg:#fff;--canvas:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--ink3:#5b6470;--line:#dde2e8;--sep:#dde2e8;--fill:#eef1f4;--bar:rgba(255,255,255,.9);--label:#1a1d21;--label2:#5b6470;--label3:#8b94a0;--accent:#6b2a8f;--accent2:#6b2a8f;--blue:#6b2a8f;--blue-tint:#f0e6f6;--soft:#f0e6f6;--od:#6b2a8f;--rose:#6b2a8f;--rose-soft:#f0e6f6}
 [hidden]{display:none!important}
+
+/* شريط فئات المنشآت (مستشفيات / عيادات / معامل / صيدليات) */
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;border:1px solid var(--line,#DFDACD);background:#fff;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cat-chip b{font-weight:700;opacity:.75;margin-inline-start:4px}
+.cat-chip.on{background:#0b6b4d;color:#fff;border-color:#0b6b4d}
+.cat-chip.dim{opacity:.6}
+.dim{opacity:.65}
+
+/* لوحة الخريطة على الشمال في الشاشات الواسعة، والقائمة جنبها */
+@media(min-width:900px){
+  .mapwrap{float:inline-start;width:40%;margin-inline-end:18px;margin-bottom:10px}
+  #clist{overflow:hidden}
+}

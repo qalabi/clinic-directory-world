@@ -55,6 +55,18 @@ var T = {
     cityT: 'منشآت في', approxKm: 'تقريبًا', noMatch: 'لا نتائج', kCountry: 'دولة', kCity: 'مدينة', kFac: 'منشأة', facHere: 'منشأة هنا',
     sourceL: 'المصدر الرسمي', checked: 'تم الاطلاع', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
     sampleWarn: 'هذه العيادات نماذج وهمية للعرض فقط وليست حقيقية.', corr: 'طلب تصحيح أو إزالة', nfac: function (n) { return n + ' منشأة'; },
+    catAll: 'الكل',
+    catHospital: 'المستشفيات',
+    catClinic: 'العيادات',
+    catLab: 'المعامل والتحاليل',
+    catPharm: 'الصيدليات',
+    catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.',
+    hoursNa: 'ساعات العمل: مش موجودة في المصدر',
+    priceNa: 'سعر الكشف: مش موجود في المصدر',
+    bookHow: 'الحجز: اتصل بالمنشأة أو ابعت طلب من هنا',
+    fSpec: 'التخصص (مثال: أسنان، باطنية، أطفال)',
+    fHours: 'ساعات العمل (مثال: يوميًا ١٠ص–٨م، الجمعة مغلق)',
+    bookHowHint: 'اتصل بالمنشأة أو ابعت طلب من هنا',
     joinT: 'سجّل عيادتك', joinLede: 'املأ بيانات عيادتك وستصلنا مباشرة. لا تظهر قبل أن نراجعها ونتأكد منها معك.',
     fName: 'اسم العيادة', fType: 'النوع', fCountry: 'الدولة', fCity: 'المدينة', fHood: 'الحي والمنطقة (مثال: الخرطوم، أركويت، مربع 63)', fServ: 'الخدمات (افصل بينها بفاصلة)', fRegion: 'المنطقة', regGov: 'المحافظات', regArea: 'المناطق الحضرية', regPick: 'اختر المنطقة', regionL: 'المنطقة', fAddr: 'العنوان', fPhone: 'الهاتف', fEmail: 'البريد الإلكتروني',
     fWeb: 'الموقع الرسمي (إن وجد)', fPrices: 'الأسعار، سطر لكل خدمة', fConsent: 'أوافق على إدراج هذه العيادة بالبيانات أعلاه في الدليل، ويمكنني طلب إزالتها في أي وقت.',
@@ -79,6 +91,18 @@ var T = {
     cityT: 'Facilities in', approxKm: 'approx.', noMatch: 'No matches', kCountry: 'Country', kCity: 'City', kFac: 'Facility', facHere: 'facilities here',
     sourceL: 'Official source', checked: 'Checked', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
+    catAll: 'All',
+    catHospital: 'Hospitals',
+    catClinic: 'Clinics',
+    catLab: 'Labs & diagnostics',
+    catPharm: 'Pharmacies',
+    catEmpty: 'No data for this category yet. List your facility and it appears here after review.',
+    hoursNa: 'Opening hours: not in the source',
+    priceNa: 'Consultation price: not in the source',
+    bookHow: 'Booking: call the facility or send a request from here',
+    fSpec: 'Specialty (e.g. dental, internal, pediatrics)',
+    fHours: 'Opening hours (e.g. daily 10–20, closed Friday)',
+    bookHowHint: 'Call the facility or send a request from here',
     joinT: 'List your clinic for free', joinLede: 'Fill in your clinic details and they reach us directly. Nothing is shown before we review it and confirm with you.',
     fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Area and neighbourhood (e.g. Khartoum, Arkoit, square 63)', fServ: 'Services (separate with commas)', fRegion: 'Region', regGov: 'Governorates', regArea: 'Metro areas', regPick: 'Choose a region', regionL: 'Region', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
     fWeb: 'Official website (if any)', fPrices: 'Prices (one service per line)', fConsent: 'I agree to list this clinic with the details above in the directory, and I can ask for removal at any time.',
@@ -171,8 +195,18 @@ function countryView(d) {
   }
   body = '<div class="mapwrap"><div id="map" class="map tall" dir="ltr"></div></div><p class="foot">' + t('mapNote') + '</p>' +
     '<div class="search"><span class="search-ico"></span><input type="search" id="cq" placeholder="' + esc(t('cSearch')) + '" autocomplete="off" aria-label="' + esc(t('cSearch')) + '"></div>' +
+    '<div class="catbar" id="catbar">' + [
+      ['all', t('catAll'), real.length],
+      ['hospital', t('catHospital'), real.filter(function(c){return /hospital|مستشفى|مستشفي/i.test((c.type&&(c.type.en||c.type.ar))||'');}).length],
+      ['clinic', t('catClinic'), real.filter(function(c){return /clinic|عيادة|مصحة/i.test((c.type&&(c.type.en||c.type.ar))||'');}).length],
+      ['lab', t('catLab'), 0],
+      ['pharm', t('catPharm'), 0]
+    ].map(function(x){ return '<button type="button" class="cat-chip' + (x[0]==='all'?' on':'') + (x[2]? '':' dim') + '" data-cat="' + x[0] + '">' + esc(x[1]) + ' <b>' + x[2] + '</b></button>'; }).join('') + '</div>' +
+    '<div id="cat-empty" class="callout" hidden></div>' +
     '<h2 class="sect">' + t('realH') + '</h2><div class="group" id="clist">' + real.map(function (c) {
-      return '<a class="row-link" data-s="' + esc(norm(c.name.ar + ' ' + c.name.en + ' ' + (c.city.ar || '') + ' ' + (c.city.en || '') + ' ' + (c.address || ''))) + '" href="#/c/' + d.code.toLowerCase() + '/' + esc(c.slug) + '"><span class="row-main"><span class="row-title">' + esc(loc(c.name)) + '</span><span class="row-sub">' +
+      var ct = ((c.type && (c.type.en || c.type.ar)) || '').toLowerCase();
+      var ck = /hospital|مستشفى|مستشفي/.test(ct) ? 'hospital' : (/clinic|عيادة|مصحة/.test(ct) ? 'clinic' : 'other');
+      return '<a class="row-link" data-t="' + ck + '" data-s="' + esc(norm(c.name.ar + ' ' + c.name.en + ' ' + (c.city.ar || '') + ' ' + (c.city.en || '') + ' ' + (c.address || ''))) + '" href="#/c/' + d.code.toLowerCase() + '/' + esc(c.slug) + '"><span class="row-main"><span class="row-title">' + esc(loc(c.name)) + '</span><span class="row-sub">' +
         esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</span></span><span class="chev"></span></a>'; }).join('') + '</div>';
   return head + '<p class="fact">' + t('nfac')(real.length) + (d.total > real.length ? ' ' + t('ofTotal')(d.total) : '') + '</p>' + body + sourceBox(d) +
     '<div class="group"><a class="row-link accent" href="#/join"><span class="row-main"><span class="row-title">' + t('joinT') + '</span></span><span class="chev"></span></a></div><p class="foot">' + t('foot') + '</p>';
@@ -217,6 +251,9 @@ function realSheet(d, c) {
   if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
   if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
   if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
+  if (c.hours) rows.push([t('fHours') || 'ساعات العمل', esc(c.hours)]); else rows.push([t('hoursNa'), '<span class="dim">—</span>']);
+  rows.push([t('priceNa'), '<span class="dim">—</span>']);
+  rows.push([t('bookHow'), esc(t('bookHowHint') || '')]);
   rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
   return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + ', ' + esc(loc(d.name)) + '</p>' +
@@ -231,7 +268,7 @@ function joinSheet() {
   return { title: t('joinT'), html: '<p class="lede">' + t('joinLede') + '</p><form id="join-form" novalidate><div class="group">' +
     irow(t('fName'), inp('name')) + irow(t('fType'), inp('type')) +
     irow(t('fCountry'), '<select name="country">' + sortedCountries(countries).map(function (c) { return '<option value="' + esc(c.name.en) + '">' + esc(loc(c.name)) + '</option>'; }).join('') + '</select>') +
-    irow(t('fCity'), inp('city')) + irow(t('fAddr'), inp('address')) + irow(t('fHood'), inp('neighborhood')) + irow(t('fServ'), inp('services')) + irow(t('fPhone'), inp('phone', 'tel')) + irow(t('fEmail'), inp('email', 'email')) + irow(t('fWeb'), inp('website', 'url')) +
+    irow(t('fCity'), inp('city')) + irow(t('fSpec'), inp('specialty')) + irow(t('fHours'), inp('hours')) + irow(t('fAddr'), inp('address')) + irow(t('fHood'), inp('neighborhood')) + irow(t('fServ'), inp('services')) + irow(t('fPhone'), inp('phone', 'tel')) + irow(t('fEmail'), inp('email', 'email')) + irow(t('fWeb'), inp('website', 'url')) +
     '</div><h2 class="sect">' + t('fPrices') + '</h2><div class="group"><textarea name="prices" rows="3" class="ta"></textarea></div>' +
     '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">' +
     '<div class="group"><label class="irow switchrow"><span class="ilabel wrap">' + t('fConsent') + '</span><input type="checkbox" name="consent" class="switch"></label></div>' +
@@ -517,7 +554,7 @@ document.addEventListener('submit', function (e) {
   btn.disabled = true; msg.hidden = false; msg.textContent = t('sending');
   var body = { access_key: FORM_KEY, subject: 'New clinic listing request: ' + v('name'), from_name: 'Clinic directory',
     name: v('name'), type: v('type'), country: v('country'), city: v('city'), address: v('address'), neighborhood: v('neighborhood'), services: v('services'), phone: v('phone'), email: v('email'),
-    website: v('website'), prices: v('prices'), consent: 'yes', page_language: lang, botcheck: f.elements.botcheck.checked ? 'on' : '' };
+    website: v('website'), specialty: v('specialty'), hours: v('hours'), prices: v('prices'), consent: 'yes', page_language: lang, botcheck: f.elements.botcheck.checked ? 'on' : '' };
   QFORM.send('clinic-directory-world', null, body)
     .then(function (r) { return r.json(); })
     .then(function (j) {
@@ -528,6 +565,28 @@ document.addEventListener('submit', function (e) {
     .then(function () { btn.disabled = false; });
 });
 
+
+/* فئات المنشآت: تفلتر القائمة المحمّلة لنفس الدولة. الفئات اللي مالهاش بيانات
+   بتقول كده صريح وبتودّي على فورم التسجيل، مش بتعرض صفحات فاضية. */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-cat]') : null;
+  if (!b) return;
+  var cat = b.getAttribute('data-cat');
+  var bar = document.getElementById('catbar');
+  if (!bar) return;
+  [].forEach.call(bar.querySelectorAll('.cat-chip'), function (x) { x.classList.toggle('on', x === b); });
+  var empty = document.getElementById('cat-empty');
+  var shown = 0;
+  [].forEach.call(document.querySelectorAll('#clist a'), function (a) {
+    var ok = cat === 'all' || a.getAttribute('data-t') === cat;
+    a.hidden = !ok; if (ok) shown++;
+  });
+  if (empty) {
+    var none = shown === 0;
+    empty.hidden = !none;
+    if (none) empty.innerHTML = esc(t('catEmpty')) + ' <a href="#/join">' + esc(t('joinT')) + '</a>';
+  }
+});
 
 document.addEventListener('input', function (e) {
   if (e.target.id !== 'cq') return;
