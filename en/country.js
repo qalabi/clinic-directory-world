@@ -27,7 +27,6 @@
   ];
   var KIND = { hospital: 'Hospital', clinic: 'Clinic', lab: 'Laboratory' };
   var LSKEY = 'clinic-world-country';
-  var ARAB = ["dz", "bh", "km", "dj", "eg", "iq", "jo", "kw", "lb", "ly", "mr", "ma", "om", "ps", "qa", "sa", "so", "sd", "sy", "tn", "ae", "ye"]; /* the 22 Arab League countries, listed first in the switcher */
 
   var countries = null, byCode = {}, cache = {}, cur = null, st = { kind: 'all', city: '', spec: '' }, map = null, layer = null, LFl = null;
 
@@ -89,16 +88,13 @@
   }
 
   function fillSelect(chosen) {
-    var live = [], none = [];
-    var arabs = [];
-    countries.forEach(function (c) { if (ARAB.indexOf(c.code.toLowerCase()) > -1) arabs.push(c); else (c.real > 0 ? live : none).push(c); });
+    /* One worldwide list, alphabetical by country name. No regional grouping. */
+    var all = countries.slice();
     var s = function (a, b) { return ar(a.name).localeCompare(ar(b.name), 'ar'); };
-    live.sort(s); none.sort(s); arabs.sort(s);
+    all.sort(s);
     var o = function (c) { return '<option value="' + c.code.toLowerCase() + '"' + (c.code.toLowerCase() === chosen ? ' selected' : '') + '>' + esc(ar(c.name)) + (c.real ? ' (' + fmt(c.real) + ')' : '') + '</option>'; };
     sel.innerHTML = '<option value="all"' + (chosen === 'all' ? ' selected' : '') + '>All countries</option>' +
-      '<optgroup label="Arab countries">' + arabs.map(o).join('') + '</optgroup>' +
-      '<optgroup label="Rest of the world, with data">' + live.map(o).join('') + '</optgroup>' +
-      '<optgroup label="Rest of the world, no data yet">' + none.map(o).join('') + '</optgroup>';
+      all.map(o).join('');
   }
 
 
@@ -113,7 +109,7 @@
   function prompt() {
     hideStatic(true);
     fillSelect('all');
-    var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { var x = ARAB.indexOf(a.code.toLowerCase()) > -1 ? 0 : 1, y = ARAB.indexOf(b.code.toLowerCase()) > -1 ? 0 : 1; return x - y || b.real - a.real; });
+    var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { return b.real - a.real; });
     cx.innerHTML = '<div class="s-note cx-ask"><b>Choose your country</b>We could not tell your country from the browser settings, so pick it from the list next to the search or here. We will show you its facilities straight away.</div>' +
       '<div class="panel"><div class="panel-h">Countries <span class="m">' + fmt(live.length) + ' countries</span></div><div style="padding:12px"><div class="s-cgrid">' +
       live.map(function (c) { return '<a class="s-cc" href="?c=' + c.code.toLowerCase() + '" data-cc="' + c.code.toLowerCase() + '"><span>' + esc(ar(c.name)) + '</span><b>' + fmt(c.real) + ' facilities</b></a>'; }).join('') +
