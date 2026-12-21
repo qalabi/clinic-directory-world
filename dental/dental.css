@@ -1,0 +1,66 @@
+/* قسم أسنان — امتداد لهوية دليل العيادات */
+.dhero{background:linear-gradient(160deg,var(--id-mint,#DCEFE9),var(--card,#fff));border-radius:18px;padding:26px 22px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.dstats>div{background:var(--card,#fff);border:1px solid var(--line,#DCE7E4);border-radius:12px;padding:10px 12px;text-align:center}
+.dstats b{display:block;font-size:22px;line-height:1.2;color:var(--id-brand,#0B6B63)}
+.dstats span{font-size:12.5px;color:var(--ink2,#556763)}
+.dsec{margin:34px 0}
+.dctl{display:grid;grid-template-columns:2fr 1.2fr 1.2fr auto;gap:8px;margin:12px 0}
+.dctl input,.dctl select{width:100%;padding:10px 12px;border:1px solid var(--line,#DCE7E4);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit}
+.dmore{padding:10px 16px;border-radius:10px;border:1px solid var(--id-brand,#0B6B63);background:transparent;color:var(--id-brand,#0B6B63);font:inherit;cursor:pointer}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line,#DCE7E4);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--id-brand,#0B6B63);color:#fff;border-color:var(--id-brand,#0B6B63)}
+.dtoggles{display:flex;gap:16px;font-size:13.5px;color:var(--ink2,#556763);margin-bottom:8px}
+.dcount{font-size:13px;color:var(--ink2,#556763);margin:6px 0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.dgrid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dcard{background:var(--card,#fff);border:1px solid var(--line,#DCE7E4);border-radius:14px;padding:14px 15px}
+.dcard h3{margin:0 0 6px;font-size:16px}
+.dcard h3 a{color:inherit;text-decoration:none}
+.dcard h3 a:hover{text-decoration:underline}
+.dcard p{margin:4px 0;font-size:13.5px;line-height:1.65}
+.dmut{color:var(--ink2,#556763)}
+.dask{color:var(--ink2,#556763);border-top:1px dashed var(--line,#DCE7E4);padding-top:8px;margin-top:8px!important}
+.dlink{font-size:13px;color:var(--id-brand,#0B6B63);text-decoration:none;font-weight:600}
+.dmeta{color:var(--ink2,#556763);font-size:12.5px}
+.dsp{display:flex;flex-wrap:wrap;gap:4px}
+.dsp .sp{background:var(--soft,#E4F1EE);color:var(--id-brand2,#07514A);border-radius:999px;padding:2px 8px;font-size:11.5px}
+.dbadges2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px!important}
+.dbadges2 .b{font-style:normal;font-size:11px;border-radius:6px;padding:2px 7px;background:var(--fill,#EDF4F2);color:var(--ink2,#556763)}
+.dbadges2 .b.ph{background:#E4F1EE;color:#0B6B63}
+.dbadges2 .b.hr{background:#FDF1DC;color:#8A5A0B}
+.dtel a{color:inherit;text-decoration:none;font-weight:600}
+.dacts2{margin-top:8px!important}
+.dacts2 .go{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--id-brand,#0B6B63);border-radius:9px;padding:6px 12px;text-decoration:none}
+.dempty{color:var(--ink2,#556763);padding:18px 0}
+.dtblwrap{overflow-x:auto}
+.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.dtbl th,.dtbl td{border-bottom:1px solid var(--line,#DCE7E4);padding:9px 10px;text-align:start;vertical-align:top}
+.dq{padding-inline-start:20px;line-height:1.9}
+.dq li{margin:4px 0}
+/* صفحة العيادة */
+.dpage{background:var(--bg,#F6FAF8);color:var(--ink,#0B1A18);margin:0}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--card,#fff);border-bottom:1px solid var(--line,#DCE7E4);flex-wrap:wrap}
+.dbrand{font-weight:700;color:var(--id-brand,#0B6B63);text-decoration:none}
+.dtoplinks{display:flex;gap:14px;font-size:13px}
+.dtoplinks a{color:var(--ink2,#556763);text-decoration:none}
+.dwrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.dwrap h1{font-size:clamp(24px,3vw,34px);margin:6px 0 4px;line-height:1.3}
+.dcrumb{font-size:12.5px;color:var(--ink2,#556763);margin-bottom:6px}
+.dcrumb a{color:inherit}
+.dsub{color:var(--ink2,#556763);margin:0 0 16px}
+.dfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 18px}
+.dfacts .f{background:var(--card,#fff);border:1px solid var(--line,#DCE7E4);border-radius:12px;padding:10px 12px}
+.dfacts dt{font-size:11.5px;color:var(--ink2,#556763);margin-bottom:3px}
+.dfacts dd{margin:0;font-size:14px;word-break:break-word}
+.dfacts a{color:var(--id-brand,#0B6B63)}
+.dsec h2{font-size:17px;margin:18px 0 8px}
+.dsame{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dsame li{background:var(--card,#fff);border:1px solid var(--line,#DCE7E4);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.dsame a{color:inherit;font-weight:600;text-decoration:none}
+.dsame span{color:var(--ink2,#556763);font-size:12.5px}
+.dnote{font-size:12.5px;color:var(--ink2,#556763);line-height:1.8}
+.dfoot{border-top:1px solid var(--line,#DCE7E4);padding:16px;text-align:center;font-size:12px;color:var(--ink2,#556763);background:var(--card,#fff)}
+.dfoot a{color:inherit}
+@media(max-width:720px){.dctl{grid-template-columns:1fr 1fr}.dstats{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}}
