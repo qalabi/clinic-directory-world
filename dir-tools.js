@@ -44,11 +44,22 @@
     try { p = new URLSearchParams(location.search); } catch (e) { return false; }
     var any = false, q = $('q'), c = $('f-city'), s = $('f-spec');
     if (p.get('q') && q) { q.value = p.get('q'); any = true; }
-    if (p.get('city') && c) { c.value = p.get('city'); any = true; }
-    if (p.get('spec') && s) { s.value = p.get('spec'); any = true; }
+    /* القوائم بتتملى بعد التحميل، فلو مش جاهزة بعد بنستنى ونحاول تاني */
+    if (p.get('city') && c) {
+      if (c.options.length < 2) return false;
+      c.value = p.get('city');
+      if (!c.value) return false;
+      any = true;
+    }
+    if (p.get('spec') && s) {
+      if (s.options.length < 2) return false;
+      s.value = p.get('spec');
+      if (!s.value) return false;
+      any = true;
+    }
     if (p.get('kind')) {
       var b = document.querySelector('[data-k="' + p.get('kind').replace(/"/g, '') + '"]');
-      if (b) { b.click(); any = true; }
+      if (b) { b.click(); any = true; if (kind() !== p.get('kind')) return false; }
     }
     if (any) {
       if (q && p.get('q')) q.dispatchEvent(new Event('input', { bubbles: true }));
@@ -130,12 +141,15 @@
     }, true);
   }
 
+  function restore(n) {
+    if (readUrl()) { setTimeout(syncUrl, 600); return; }
+    if (n < 8) setTimeout(function () { restore(n + 1); }, 500);
+  }
   function boot() {
     if (!table()) { setTimeout(boot, 400); return; }
     ui();
     hook();
-    readUrl();
-    setTimeout(syncUrl, 400);
+    restore(0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
