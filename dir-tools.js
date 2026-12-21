@@ -11,6 +11,8 @@
     file: 'العيادات', cleared: 'مسح الفلاتر', copied: 'اتنسخ رابط الفلتر'
   };
 
+  var INIT = null;
+  try { INIT = new URLSearchParams(location.search); } catch (e) { INIT = null; }
   function $(id) { return document.getElementById(id); }
   function table() { return document.querySelector('table.dt'); }
   function rows() {
@@ -40,8 +42,8 @@
   }
 
   function readUrl() {
-    var p;
-    try { p = new URLSearchParams(location.search); } catch (e) { return false; }
+    var p = INIT;
+    if (!p) return false;
     var any = false, q = $('q'), c = $('f-city'), s = $('f-spec');
     if (p.get('q') && q) { q.value = p.get('q'); any = true; }
     /* القوائم بتتملى بعد التحميل، فلو مش جاهزة بعد بنستنى ونحاول تاني */
@@ -124,7 +126,6 @@
       '.dir-hint{font-size:11.5px;color:var(--ink-3,#777);line-height:1.5}'
     ].join('\n');
     document.head.appendChild(st);
-    syncUrl();
   }
 
   function hook() {
