@@ -67,9 +67,9 @@
     if (hours) b += '<i class="b hr">' + esc(L.badge_hours) + '</i>';
     if (web) b += '<i class="b wb">' + esc(L.badge_web) + '</i>';
     var chips = specs.map(function (k) { return '<span class="sp">' + esc(SP[k] || k) + '</span>'; }).join('');
-    var link = (tier === 'a') ? '<a class="go" href="' + L.dir + cc + '/' + slug + '.html">' + esc(L.open_page) + '</a>' : '';
+    var link = (tier === 'p') ? '<a class="go" href="' + L.dir + cc + '/' + slug + '.html">' + esc(L.open_page) + '</a>' : '';
     var tel = phone ? '<a class="tel" dir="ltr" href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a>' : '';
-    return '<article class="dcard dres"><h3>' + (tier === 'a' ? '<a href="' + L.dir + cc + '/' + slug + '.html">' + esc(name) + '</a>' : esc(name)) + '</h3>' +
+    return '<article class="dcard dres"><h3>' + (tier === 'p' ? '<a href="' + L.dir + cc + '/' + slug + '.html">' + esc(name) + '</a>' : esc(name)) + '</h3>' +
       '<p class="dmeta">' + esc(city || '') + (city ? ' · ' : '') + esc(ccName(cc)) + '</p>' +
       (chips ? '<p class="dsp">' + chips + '</p>' : '') +
       (hours ? '<p class="dhrs">' + esc(L.hours) + ': ' + esc(hours) + '</p>' : '') +
