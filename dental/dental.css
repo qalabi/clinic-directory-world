@@ -65,8 +65,8 @@
 .dfoot a{color:inherit}
 @media(max-width:720px){.dctl{grid-template-columns:1fr 1fr}.dstats{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}}
 
-.dactbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.dbtn{display:inline-block;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line,#DCE7E4);color:inherit;background:var(--card,#fff)}
+.dactbar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:14px 0 18px}
+.dbtn{display:inline-flex;align-items:center;height:auto;min-height:0;align-self:flex-start;line-height:1.4;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line,#DCE7E4);color:inherit;background:var(--card,#fff)}
 .dbtn.call{background:var(--id-brand,#0B6B63);color:#fff;border-color:var(--id-brand,#0B6B63)}
 .dbtn.wa{background:#1F7A5C;color:#fff;border-color:#1F7A5C}
 .dbtn.map:hover{background:var(--soft,#E4F1EE)}
