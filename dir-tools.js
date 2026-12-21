@@ -24,9 +24,9 @@
   }
 
   /* ---------- حالة الفلتر في الرابط ---------- */
-  var writing = false;
+  var writing = false, restoring = false;
   function syncUrl() {
-    if (writing) return;
+    if (writing || restoring) return;
     var p = [];
     var q = $('q'), c = $('f-city'), s = $('f-spec'), k = kind();
     if (q && q.value.trim()) p.push('q=' + encodeURIComponent(q.value.trim()));
@@ -142,8 +142,10 @@
   }
 
   function restore(n) {
-    if (readUrl()) { setTimeout(syncUrl, 600); return; }
-    if (n < 8) setTimeout(function () { restore(n + 1); }, 500);
+    restoring = true;
+    if (readUrl()) { restoring = false; setTimeout(syncUrl, 700); return; }
+    if (n < 24) { setTimeout(function () { restore(n + 1); }, 500); return; }
+    restoring = false;
   }
   function boot() {
     if (!table()) { setTimeout(boot, 400); return; }
