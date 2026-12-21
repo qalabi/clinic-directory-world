@@ -372,12 +372,43 @@ document.addEventListener('submit', function (e) {
   var body = { access_key: FORM_KEY, subject: 'New clinic listing request: ' + v('name'), from_name: 'Clinic directory',
     name: v('name'), type: v('type'), country: v('country'), city: v('city'), address: v('address'), neighborhood: v('neighborhood'), services: v('services'), phone: v('phone'), email: v('email'),
     website: v('website'), specialty: v('specialty'), hours: v('hours'), prices: v('prices'), consent: 'yes', page_language: lang, botcheck: f.elements.botcheck.checked ? 'on' : '' };
-  QFORM.send('clinic-directory-world', null, body)
-    .then(function (r) { return r.json(); })
-    .then(function (j) {
-      if (j && j.success) { f.reset(); msg.textContent = t('sentOk'); }
-      else { msg.textContent = t('sentFail'); }
-    })
+  /* الطلبات بتروح على Supabase: جدول clinic_join، إدخال بس بالمفتاح العام.
+     كل حاجة بتتنضف على العميل قبل الإرسال: قصّ الطول، وسيلة تواصل واحدة على الأقل، والموافقة. */
+  var SB_URL = 'https://looepytttvyowhtenmnp.supabase.co';
+  var SB_KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+  var SB_TABLE = 'clinic_join';
+  var cut = function (v, n) { v = String(v == null ? '' : v).trim(); return v ? v.slice(0, n) : null; };
+  var ref = 'CLN-' + (function () {
+    var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', i2, r;
+    try { r = crypto.getRandomValues(new Uint8Array(6)); } catch (err) { r = []; for (i2 = 0; i2 < 6; i2++) r.push(Math.floor(Math.random() * 256)); }
+    for (i2 = 0; i2 < 6; i2++) out += a[r[i2] % a.length];
+    return out;
+  })();
+  var row = {
+    ref: ref,
+    name: cut(v('name'), 160),
+    type: cut(v('type'), 60),
+    country: cut(v('country'), 80),
+    city: cut(v('city'), 120),
+    address: cut(v('address'), 300),
+    neighborhood: cut(v('neighborhood'), 120),
+    services: cut(v('services'), 600),
+    phone: cut(v('phone'), 60),
+    email: cut(v('email'), 160),
+    website: cut(v('website'), 200),
+    specialty: cut(v('specialty'), 120),
+    hours: cut(v('hours'), 200),
+    prices: cut(v('prices'), 200),
+    consent: !!f.elements.consent.checked,
+    page_language: lang === 'en' ? 'en' : 'ar'
+  };
+  if (!row.name || (!row.phone && !row.email) || !row.consent) { btn.disabled = false; msg.textContent = t('missing'); return; }
+  fetch(SB_URL + '/rest/v1/' + SB_TABLE, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Prefer: 'return=minimal' },
+    body: JSON.stringify(row)
+  })
+    .then(function (r) { if (!r.ok) throw new Error('db ' + r.status); f.reset(); msg.textContent = t('sentOk') + ' · ' + ref; })
     .catch(function () { msg.textContent = t('sentFail'); })
     .then(function () { btn.disabled = false; });
 });
