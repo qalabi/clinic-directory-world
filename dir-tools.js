@@ -104,6 +104,46 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 
+  /* ---------- تصنيف النوع من اسم المنشأة (مش تخمين: من الكلمات اللي في الاسم) ---------- */
+  var PAT = {
+    lab: /\blab\b|laborator|patholog|مختبر|معمل|تحاليل/i,
+    hosp: /hospital|infirmary|medical complex|medical city|مستشفى|مستشفي|مستشفيات|مجمع طب|klinikum|krankenhaus|hospitalier/i,
+    clin: /clinic|polyclinic|medical cent(er|re)|health cent(er|re)|dispensar|dental|dentist|doctor|physician|عياد|مركز طب|مركز طبي|مستوصف|أسنان|اسنان|طبيب|مركز صح/i
+  };
+  function nameOf(tr) {
+    var td = tr.querySelector('td.nm');
+    if (!td) return '';
+    var a = td.querySelector('a');
+    return (a ? a.textContent : td.textContent).replace(/\s+/g, ' ').trim();
+  }
+  function kindOf(n) {
+    if (PAT.lab.test(n)) return 'lab';
+    if (PAT.hosp.test(n)) return 'hospital';
+    if (PAT.clin.test(n)) return 'clinic';
+    return 'unknown';
+  }
+  function fixKinds() {
+    var tb = document.querySelector('table.dt tbody');
+    if (!tb) return false;
+    var any = false;
+    [].forEach.call(tb.rows, function (tr) {
+      if (tr.getAttribute('data-kx') === '1') return;
+      tr.setAttribute('data-kind', kindOf(nameOf(tr)));
+      tr.setAttribute('data-kx', '1');
+      any = true;
+    });
+    return any;
+  }
+  function refilterNow() {
+    var q = $('q'), c = $('f-city');
+    if (q && q.value) q.dispatchEvent(new Event('input', { bubbles: true }));
+    else if (c && c.value) c.dispatchEvent(new Event('change', { bubbles: true }));
+    else {
+      var b = document.querySelector('[data-k].on');
+      if (b) b.click();
+    }
+  }
+
   function ui() {
     var tbl = table();
     if (!tbl || document.getElementById('dirTools')) return;
@@ -152,6 +192,13 @@
     if (!table()) { setTimeout(boot, 400); return; }
     ui();
     hook();
+    fixKinds();
+    var tb = document.querySelector('table.dt tbody');
+    if (tb && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (fixKinds()) { clearTimeout(boot._t); boot._t = setTimeout(refilterNow, 120); }
+      }).observe(tb, { childList: true });
+    }
     restore(0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
