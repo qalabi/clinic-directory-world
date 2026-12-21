@@ -494,7 +494,7 @@ document.addEventListener('click', function (e) {
   }
 });
 
-function realSheet(d, c) {
+function realSheet(d, c, cc) {
   var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
     : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
   var rows = [];
@@ -505,7 +505,7 @@ function realSheet(d, c) {
   rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
   /* مشاركة العيادة: نفس فكرة Practo/Vezeeta — لكل منشأة لينك تقدر تبعته لحد */
-  var shareUrl = location.origin + location.pathname + '#/c/' + d.toLowerCase() + '/' + c.slug;
+  var shareUrl = location.origin + location.pathname + '#/c/' + (cc || d.code || '').toLowerCase() + '/' + c.slug;
   var share = '<div class="share-row"><button type="button" class="btn tinted" data-share="' + esc(shareUrl) + '" data-share-name="' + esc(loc(c.name)) + '">' + t('share') + '</button>' +
     '<a class="btn tinted" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(loc(c.name) + ' — ' + shareUrl) + '">' + t('shareWa') + '</a></div>';
   return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</p>' +
@@ -559,7 +559,7 @@ function route() {
       if (fm) {
         return load('data/' + fm[1] + '.json').then(function (d) {
           var r = (d.real || []).filter(function (x) { return x.slug === fm[2]; })[0];
-          if (r) openSheet(realSheet(d, r), '#/'); else closeSheet();
+          if (r) openSheet(realSheet(d, r, fm[1]), '#/'); else closeSheet();
         });
       }
       closeSheet();
