@@ -1,0 +1,711 @@
+[
+ {
+  "batch": "2026-12-22-de-01",
+  "date": "2026-12-22",
+  "country": "DE",
+  "count": 100,
+  "rule": "phone + hours + coordinates + city; address when OSM has it",
+  "clinics": [
+   {
+    "slug": "a-nejad-325161442",
+    "name": "A. Nejad",
+    "city": "Berlin",
+    "address": "Weinmeisterhornweg 89, 13593, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "adentics-kieferorthopade-berlin-mitte-5522678114",
+    "name": "Adentics Kieferorthopäde Berlin-Mitte",
+    "city": "Berlin",
+    "address": "Leipziger Platz 7, 10117, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "alexander-krom-8007613102",
+    "name": "Alexander Krom",
+    "city": "Berlin",
+    "address": "Geisenheimer Straße 34, 14197, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "andreas-krautien-8430105026",
+    "name": "Andreas Krautien",
+    "city": "Berlin",
+    "address": "Wildenbruchplatz 6, 12045, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "annett-roger-traboulsi-9598362840",
+    "name": "Annett & Roger Traboulsi",
+    "city": "Berlin",
+    "address": "Wilmersdorfer Straße 52, 10627, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "antje-brandt-7902838213",
+    "name": "Antje Brandt",
+    "city": "Berlin",
+    "address": "Alt-Rudow 64-66, 12355, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "daniel-babel-7728839480",
+    "name": "Daniel Babel",
+    "city": "Berlin",
+    "address": "Liebenwalder Straße 32, 13347, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dipl-med-b-spuhle-6419453960",
+    "name": "Dipl.-Med. B. Spuhle",
+    "city": "Berlin",
+    "address": "Teterower Ring 41, 12619, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dorfer-kieferorthopadie-6917396184",
+    "name": "Dörfer Kieferorthopädie",
+    "city": "Berlin",
+    "address": "Tauentzienstraße 5, 10789, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "dr-annegret-presting-koite-1248850994",
+    "name": "Dr. Annegret Presting-Koite",
+    "city": "Berlin",
+    "address": "Gierkeplatz 12, 10585, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-gerald-keller-und-dr-deepa-rayamajhi-4773307934",
+    "name": "Dr. Gerald Keller und Dr. Deepa Rayamajhi",
+    "city": "Berlin",
+    "address": "Wühlischstraße 30, 10245, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-med-dent-beate-viol-6419453961",
+    "name": "Dr. med. dent. Beate Viol",
+    "city": "Berlin",
+    "address": "Teterower Ring 41, 12619, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-med-dent-eva-helldorfer-9461788108",
+    "name": "Dr. med. dent. Eva Helldörfer",
+    "city": "Berlin",
+    "address": "Amendestraße 109, 13409, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-med-dent-gabriele-grafentin-9138261917",
+    "name": "Dr. med. dent. Gabriele Grafentin",
+    "city": "Berlin",
+    "address": "Heerstraße 417, 13593, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-med-m-dachner-3826013975",
+    "name": "Dr. Med. M. Dachner",
+    "city": "Berlin",
+    "address": "Motzstraße 11, 10777, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-roman-kogan-2410196747",
+    "name": "Dr. Roman Kogan",
+    "city": "Berlin",
+    "address": "Schönhauser Allee 48, 10437, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-sabine-wei-juliane-sonnen-1150113155",
+    "name": "Dr. Sabine Weiß & Juliane Sonnen",
+    "city": "Berlin",
+    "address": "Hubertusstraße 11, 12163, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-sandra-g-ammar-6764573665",
+    "name": "Dr. Sandra G. Ammar",
+    "city": "Berlin",
+    "address": "Lankwitzer Straße 9, 12209, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-saskia-herbst-liebmann-kieferorthopadie-1285681206",
+    "name": "Dr. Saskia Herbst-Liebmann Kieferorthopädie",
+    "city": "Berlin",
+    "address": "Länderallee 10, 14052, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "dr-seda-sanli-1870414833",
+    "name": "Dr. Seda Sanli",
+    "city": "Berlin",
+    "address": "Eisenacher Straße 108, 10777, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-tatjana-hussain-4692697892",
+    "name": "Dr. Tatjana Hussain",
+    "city": "Berlin",
+    "address": "Unter den Eichen 62, 12203, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-terkhany-1104987496",
+    "name": "Dr. Terkhany",
+    "city": "Berlin",
+    "address": "Grüner Weg 46, 12359, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "dr-waldemar-goldin-6652785315",
+    "name": "Dr. Waldemar Goldin",
+    "city": "Berlin",
+    "address": "Oberhofer Weg 2, 12209, Berlin",
+    "spec": "implant"
+   },
+   {
+    "slug": "dr-med-dent-birgit-kuhne-4124277988",
+    "name": "Dr.med.dent. Birgit Kühne",
+    "city": "Berlin",
+    "address": "Florian-Geyer-Straße 98, 12489, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "f-brouwer-m-lehmensiek-3837620218",
+    "name": "F. Brouwer & M. Lehmensiek",
+    "city": "Berlin",
+    "address": "Potsdamer Straße 116, 10785, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "f-michel-2429478687",
+    "name": "F. Michel",
+    "city": "Berlin",
+    "address": "Oderstraße 10, 10247, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "fachzahnarztpraxis-fur-oralchirurgie-implantol-9839824871",
+    "name": "Fachzahnarztpraxis für Oralchirurgie Implantologie",
+    "city": "Berlin",
+    "address": "Britzer Damm 73, 12347, Berlin",
+    "spec": "surgery"
+   },
+   {
+    "slug": "fachzentrum-fur-zahnheilkunde-und-implantologi-1270213088",
+    "name": "Fachzentrum für Zahnheilkunde und Implantologie",
+    "city": "Berlin",
+    "address": "Karl-Marx-Allee 105A, 10243, Berlin",
+    "spec": "implant"
+   },
+   {
+    "slug": "faire-dentaire-dr-ladwig-9704352559",
+    "name": "Faire Dentaire Dr. Ladwig",
+    "city": "Berlin",
+    "address": "Albrechtstraße 70, 12167, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "familienzahnmedizin-frohnau-8542075825",
+    "name": "Familienzahnmedizin Frohnau",
+    "city": "Berlin",
+    "address": "Ludolfingerplatz 4, 13465, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "familienzahnmedizin-prenzlauer-berg-1026128272",
+    "name": "Familienzahnmedizin Prenzlauer Berg",
+    "city": "Berlin",
+    "address": "Schivelbeiner Straße 19, 10439, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "froben-11-zahnarztpraxis-6339449283",
+    "name": "froben 11 Zahnarztpraxis",
+    "city": "Berlin",
+    "address": "Frobenstraße 11, 10783, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "georg-scherpf-zahnarzt-8508833124",
+    "name": "Georg Scherpf Zahnarzt",
+    "city": "Berlin",
+    "address": "Fürstendamm 66, 13465, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "george-chirilas-7255687766",
+    "name": "George Chirilas",
+    "city": "Berlin",
+    "address": "Weisestraße 13, 12049, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "gohdarz-hajo-und-cheirko-hajo-9820874123",
+    "name": "Gohdarz Hajo und Cheirko Hajo",
+    "city": "Berlin",
+    "address": "Emser Straße 26, 12051, Berlin",
+    "spec": "pedo"
+   },
+   {
+    "slug": "grietje-franken-1145597657",
+    "name": "Grietje Franken",
+    "city": "Berlin",
+    "address": "Bernauer Straße 132a, 13507, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "grundmann-dentistry-2362657759",
+    "name": "Grundmann Dentistry",
+    "city": "Berlin",
+    "address": "Parrisiusstraße 2, 12555, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "harald-roller-7995684587",
+    "name": "Harald Roller",
+    "city": "Berlin",
+    "address": "Hauptstraße 100, 10827, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "hey-kieferorthopadie-pankow-1786026749",
+    "name": "hey Kieferorthopädie Pankow",
+    "city": "Berlin",
+    "address": "Pastor-Niemöller-Platz 6, 13156, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "holger-heyn-und-kollegen-7258885928",
+    "name": "Holger Heyn und Kollegen",
+    "city": "Berlin",
+    "address": "Hermannstraße 158a, 12051, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "horst-wendorff-7683100379",
+    "name": "Horst Wendorff",
+    "city": "Berlin",
+    "address": "Schmargendorfer Straße 16, 12159, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ihre-zahnarzte-am-bundesplatz-3-4381928514",
+    "name": "Ihre Zahnärzte am Bundesplatz 3",
+    "city": "Berlin",
+    "address": "Bundesplatz 3, 10715, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "implantat-praxis-rudow-4990230195",
+    "name": "Implantat-Praxis-Rudow",
+    "city": "Berlin",
+    "address": "Krokusstraße 90, 12357, Berlin",
+    "spec": "implant"
+   },
+   {
+    "slug": "ina-elisabeth-dietrich-knauth-3714770725",
+    "name": "Ina Elisabeth Dietrich-Knauth",
+    "city": "Berlin",
+    "address": "Tauernallee 2a, 12107, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ines-bergmann-6371252644",
+    "name": "Ines Bergmann",
+    "city": "Berlin",
+    "address": "Warnitzer Straße 28, 13057, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ingo-ziemann-6046293838",
+    "name": "Ingo Ziemann",
+    "city": "Berlin",
+    "address": "Florastraße 44, 13187, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "integrative-kieferorthopadie-konig-9436903921",
+    "name": "Integrative Kieferorthopädie König",
+    "city": "Berlin",
+    "address": "Stubnitzstraße 1, 13189, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "irina-talesnik-dr-igor-talesnik-9548281678",
+    "name": "Irina Talesnik, Dr. Igor Talesnik",
+    "city": "Berlin",
+    "address": "Schloßstraße 29, 12163, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "iris-gohringer-7680001265",
+    "name": "Iris Göhringer",
+    "city": "Berlin",
+    "address": "Saarstraße 5, 12161, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ivana-naumann-9611720491",
+    "name": "Ivana Naumann",
+    "city": "Berlin",
+    "address": "Pestalozzistraße 78, 10627, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "j-u-arndt-7859148824",
+    "name": "J.-U. Arndt",
+    "city": "Berlin",
+    "address": "Rheinstraße 56, 12159, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "j-u-schneider-dr-a-schwarz-3900935677",
+    "name": "J.U. Schneider / Dr. A. Schwarz",
+    "city": "Berlin",
+    "address": "Husemannstraße 13, 10435, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "janka-huttula-2625897815",
+    "name": "Janka Huttula",
+    "city": "Berlin",
+    "address": "Fröaufstraße 5, 12161, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "jorg-sommer-zahnarzt-5230011456",
+    "name": "Jörg Sommer Zahnarzt",
+    "city": "Berlin",
+    "address": "Mädewalder Weg 22, 12621, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "juphia-zahnmedizin-6404662492",
+    "name": "Juphia Zahnmedizin",
+    "city": "Berlin",
+    "address": "Savignyplatz 6, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "kathrin-genger-2146656155",
+    "name": "Kathrin Genger",
+    "city": "Berlin",
+    "address": "Wollankstraße 123A, 13187, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "kathrin-schimmack-4113764194",
+    "name": "Kathrin Schimmack",
+    "city": "Berlin",
+    "address": "Wilhelminenhofstraße 30, 12459, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "kaugut-1444275444",
+    "name": "KAUGUT",
+    "city": "Berlin",
+    "address": "Düppelstraße 38, 12163, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "kieferorthopadie-an-der-kaisereiche-7679907384",
+    "name": "Kieferorthopädie an der Kaisereiche",
+    "city": "Berlin",
+    "address": "Saarstraße 1, 12161, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "kieferorthopadie-dr-kappler-dres-kossack-9180698922",
+    "name": "Kieferorthopädie Dr. Käppler & Dres. Kossack",
+    "city": "Berlin",
+    "address": "Hönower Straße 74, 12623, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "kieferorthopadie-korb-9713211078",
+    "name": "Kieferorthopädie Korb",
+    "city": "Berlin",
+    "address": "Oberfeldstraße 2, 12683, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "kieferorthopadische-praxis-kerstin-winkelmann-4145388521",
+    "name": "Kieferorthopädische Praxis Kerstin Winkelmann",
+    "city": "Berlin",
+    "address": "Schlieperstraße 59, 13507, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "kiez-zahnarztpraxis-9193385058",
+    "name": "Kiez Zahnarztpraxis",
+    "city": "Berlin",
+    "address": "Kottbusser Damm 95, 10967, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "kinderzahnarzt-dr-monzer-solyman-7867810049",
+    "name": "Kinderzahnarzt Dr. Monzer Solyman",
+    "city": "Berlin",
+    "address": "Winsstraße 43, 10405, Berlin",
+    "spec": "pedo"
+   },
+   {
+    "slug": "kleene-groe-zahne-8177206748",
+    "name": "kleene große zähne",
+    "city": "Berlin",
+    "address": "Schloßstraße 114, 12163, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ku64-die-kiezpraxis-zahnarzt-berlin-wilmersdor-9631262555",
+    "name": "KU64 - Die KiezPraxis - Zahnarzt Berlin Wilmersdorf - Zahnärzte Dr. Ziegler & Partner",
+    "city": "Berlin",
+    "address": "Gasteiner Straße 9, 10717, Berlin",
+    "spec": "implant"
+   },
+   {
+    "slug": "ku64-dr-ziegler-partner-zahnarzte-2629814814",
+    "name": "KU64 Dr. Ziegler & Partner Zahnärzte",
+    "city": "Berlin",
+    "address": "Kurfürstendamm 64, 10707, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ku64-zahnarzt-berlin-mitte-dr-ziegler-partner-1409139964",
+    "name": "KU64 Zahnarzt Berlin Mitte - Dr. Ziegler & Partner",
+    "city": "Berlin",
+    "address": "Hausvogteiplatz 14, 10117, Berlin",
+    "spec": "implant"
+   },
+   {
+    "slug": "lieblings-zahnarzt-1414862901",
+    "name": "Lieblings-Zahnarzt",
+    "city": "Berlin",
+    "address": "Revaler Straße 28, 10245, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "lipp-lutz-zahnarzte-3859397155",
+    "name": "Lipp Lutz – Zahnärzte",
+    "city": "Berlin",
+    "address": "Nollendorfplatz 8-9, 10777, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "loger-6187634244",
+    "name": "Löger",
+    "city": "Berlin",
+    "address": "Thaerstraße 30B, 10249, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "m-simsek-1012469245",
+    "name": "M. Simsek",
+    "city": "Berlin",
+    "address": "Hauptstraße 21, 10827, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "magda-doumit-7598149816",
+    "name": "Magda Doumit",
+    "city": "Berlin",
+    "address": "Bundesallee 67, 12161, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "marco-michael-7025879203",
+    "name": "Marco Michael",
+    "city": "Berlin",
+    "address": "Danziger Straße 141, 10407, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "marec-sturtz-6300989303",
+    "name": "Marec Stürtz",
+    "city": "Berlin",
+    "address": "Winsstraße 10, 10405, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "markus-kuhnke-4904825451",
+    "name": "Markus Kuhnke",
+    "city": "Berlin",
+    "address": "Hauptstraße 87, 12159, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "martin-schymanski-inselzahnarzt-4667811598",
+    "name": "Martin Schymanski Inselzahnarzt",
+    "city": "Berlin",
+    "address": "Inselstraße 1, 10179, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "massimo-micalef-6239959886",
+    "name": "Massimo Micalef",
+    "city": "Berlin",
+    "address": "Stargarder Straße 18, 10437, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "mechthild-jonczyk-hauke-lutz-schubert-8235472592",
+    "name": "Mechthild Jonczyk-Hauke, Lutz Schubert",
+    "city": "Berlin",
+    "address": "Corinthstraße 50, 10245, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "medcenter-360-9501046277",
+    "name": "MedCenter 360°",
+    "city": "Berlin",
+    "address": "Kieler Straße 1, 12163, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "meindentist-1208573924",
+    "name": "MeinDentist",
+    "city": "Berlin",
+    "address": "Anklamer Straße 26, 10115, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "meindentist-1229173694",
+    "name": "MeinDentist",
+    "city": "Berlin",
+    "address": "Franz-Ehrlich-Straße 9, 12489, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "meindentist-1212536586",
+    "name": "MEINDENTIST",
+    "city": "Berlin",
+    "address": "Karl-Marx-Straße 188, 12043, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "meindentist-praxis-hellersdorf-9032836575",
+    "name": "MEINDENTIST-Praxis Hellersdorf",
+    "city": "Berlin",
+    "address": "Janusz-Korczak-Straße 17, 12627, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "moritz-inga-strehle-2776721737",
+    "name": "Moritz & Inga Strehle",
+    "city": "Berlin",
+    "address": "Schöneberger Straße 16, 12163, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "mundpropaganda-6088929411",
+    "name": "Mundpropaganda",
+    "city": "Berlin",
+    "address": "Christburger Straße 37, 10405, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "mvz-medeco-berlin-dahlem-94445292",
+    "name": "MVZ Medeco Berlin Dahlem",
+    "city": "Berlin",
+    "address": null,
+    "spec": "general"
+   },
+   {
+    "slug": "mvz-volksdent-747816979",
+    "name": "MVZ Volksdent",
+    "city": "Berlin",
+    "address": "Prenzlauer Allee 176, 10409, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "my-teeth-bliss-7438355333",
+    "name": "My Teeth Bliss",
+    "city": "Berlin",
+    "address": "Blissestraße 33, 10713, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "ole-storch-2755857692",
+    "name": "Ole Storch",
+    "city": "Berlin",
+    "address": "Prenzlauer Allee 209, 10405, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "opensmile-4839187421",
+    "name": "opensmile",
+    "city": "Berlin",
+    "address": "Karl-Marx-Straße 84-86, 12043, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "oralchirurgie-7620604045",
+    "name": "Oralchirurgie",
+    "city": "Berlin",
+    "address": "Lauterstraße 16, 12159, Berlin",
+    "spec": "surgery"
+   },
+   {
+    "slug": "peter-volkel-9883516253",
+    "name": "Peter Völkel",
+    "city": "Berlin",
+    "address": "Karl-Marx-Straße 156, 12043, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "peter-zahl-2844659327",
+    "name": "Peter Zahl",
+    "city": "Berlin",
+    "address": "Klutstraße 9, 12587, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "praxis-am-viktoriapark-4714897790",
+    "name": "Praxis am Viktoriapark",
+    "city": "Berlin",
+    "address": "Katzbachstraße 21, 10965, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "praxis-fuer-kieferorthopaedie-4081733586",
+    "name": "Praxis fuer Kieferorthopaedie",
+    "city": "Berlin",
+    "address": "Dörpfeldstraße 11, 12489, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "praxis-fur-mund-kiefer-gesichtschirurgie-4083545028",
+    "name": "Praxis für Mund-, Kiefer-, Gesichtschirurgie",
+    "city": "Berlin",
+    "address": "Dörpfeldstraße 11, 12489, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "praxis-fur-zahnerhaltung-berlin-2849057624",
+    "name": "Praxis für Zahnerhaltung.Berlin",
+    "city": "Berlin",
+    "address": "Carmerstraße 2, 10623, Berlin",
+    "spec": "general"
+   },
+   {
+    "slug": "praxis-fur-zahnheilkunde-und-kieferorthopadie-1507945428",
+    "name": "Praxis für Zahnheilkunde und Kieferorthopädie",
+    "city": "Berlin",
+    "address": "Germaniapromenade 28, 12347, Berlin",
+    "spec": "ortho"
+   },
+   {
+    "slug": "praxis-fur-zahnmedizin-9786588756",
+    "name": "Praxis für Zahnmedizin",
+    "city": "Berlin",
+    "address": "Wildenbruchstraße 14, 12045, Berlin",
+    "spec": "general"
+   }
+  ]
+ }
+]
