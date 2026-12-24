@@ -53,7 +53,7 @@ var T = {
     searchPh: 'ابحث عن دولة أو مدينة أو منشأة', mapNote: 'المواقع من ويكي بيانات وخرائط OpenStreetMap، وقد تحتاج تدقيقًا.', locating: 'جارٍ تحديد موقعك...',
     following: 'الخريطة تتبع موقعك.', denied: 'لم يتم تحديد موقعك، فالخريطة تعرض كل الدول. يمكنك البحث بالاسم.', recenter: 'ارجع لموقعي', nearT: 'الأقرب إليك',
     cityT: 'منشآت في', approxKm: 'تقريبًا', noMatch: 'لا نتائج', kCountry: 'دولة', kCity: 'مدينة', kFac: 'منشأة', facHere: 'منشأة هنا',
-    sourceL: 'المصدر', checked: 'آخر تحديث للبيانات', srcOff: 'مصدر رسمي', srcOpen: 'دليل مفتوح', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
+    sourceL: 'المصدر', checked: 'آخر تحديث للبيانات', srcbOff: 'مصدر رسمي', srcbOpen: 'دليل مفتوح', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
     sampleWarn: 'هذه العيادات نماذج وهمية للعرض فقط وليست حقيقية.', corr: 'طلب تصحيح أو إزالة', nfac: function (n) { return n + ' منشأة'; },
     catAll: 'الكل',
     catHospital: 'المستشفيات',
@@ -89,7 +89,7 @@ var T = {
     searchPh: 'Search a country, city or facility', mapNote: 'Locations come from Wikidata and OpenStreetMap maps and may need checking.', locating: 'Finding your location...',
     following: 'The map follows your location.', denied: 'Your location is not available, so the map shows all countries. You can search by name.', recenter: 'Back to my location', nearT: 'Closest to you',
     cityT: 'Facilities in', approxKm: 'approx.', noMatch: 'No matches', kCountry: 'Country', kCity: 'City', kFac: 'Facility', facHere: 'facilities here',
-    sourceL: 'Source', checked: 'Data last updated', srcOff: 'Official source', srcOpen: 'Open directory', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
+    sourceL: 'Source', checked: 'Data last updated', srcbOff: 'Official source', srcbOpen: 'Open directory', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
     catAll: 'All',
     catHospital: 'Hospitals',
@@ -529,7 +529,7 @@ Object.assign(P.ar, { specL: 'التخصص', hoursL: 'المواعيد', priceL:
 Object.assign(P.en, { specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices', specNa: 'Not published', updL: 'Data last updated' });
 function realSheet(d, c, cc) {
   /* وسم المصدر: الرسمي مختلف عن الدليل المفتوح — الفرق ده هو اللي بيبني الثقة */
-  var badge = c.official ? '<span class="srcb ok">' + t('srcOff') + '</span>' : '<span class="srcb">' + t('srcOpen') + '</span>';
+  var badge = c.official ? '<span class="srcb ok">' + t('srcbOff') + '</span>' : '<span class="srcb">' + t('srcbOpen') + '</span>';
   var src = badge + ' <a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.official ? c.source.replace(/^https?:\/\//, '') : 'Wikidata ' + c.slug.toUpperCase()) + '</bdi></a>';
   var rows = [];
   if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
