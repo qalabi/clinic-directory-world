@@ -525,6 +525,8 @@ document.addEventListener('click', function (e) {
   }
 });
 
+Object.assign(P.ar, { specL: 'التخصص', hoursL: 'المواعيد', priceL: 'الأسعار' });
+Object.assign(P.en, { specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices' });
 function realSheet(d, c, cc) {
   var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
     : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
@@ -532,6 +534,9 @@ function realSheet(d, c, cc) {
   if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
   if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
   if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
+  if (c.specialty) rows.push([t('specL'), '<bdi>' + esc(loc(c.specialty)) + '</bdi>']);
+  if (c.hours) rows.push([t('hoursL'), '<bdi>' + esc(c.hours) + '</bdi>']);
+  if (c.prices) rows.push([t('priceL'), '<bdi>' + esc(c.prices) + '</bdi>']);
   if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
   rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
