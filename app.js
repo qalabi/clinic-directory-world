@@ -53,7 +53,7 @@ var T = {
     searchPh: 'ابحث عن دولة أو مدينة أو منشأة', mapNote: 'المواقع من ويكي بيانات وخرائط OpenStreetMap، وقد تحتاج تدقيقًا.', locating: 'جارٍ تحديد موقعك...',
     following: 'الخريطة تتبع موقعك.', denied: 'لم يتم تحديد موقعك، فالخريطة تعرض كل الدول. يمكنك البحث بالاسم.', recenter: 'ارجع لموقعي', nearT: 'الأقرب إليك',
     cityT: 'منشآت في', approxKm: 'تقريبًا', noMatch: 'لا نتائج', kCountry: 'دولة', kCity: 'مدينة', kFac: 'منشأة', facHere: 'منشأة هنا',
-    sourceL: 'المصدر الرسمي', checked: 'تم الاطلاع', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
+    sourceL: 'المصدر', checked: 'آخر تحديث للبيانات', srcOff: 'مصدر رسمي', srcOpen: 'دليل مفتوح', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
     sampleWarn: 'هذه العيادات نماذج وهمية للعرض فقط وليست حقيقية.', corr: 'طلب تصحيح أو إزالة', nfac: function (n) { return n + ' منشأة'; },
     catAll: 'الكل',
     catHospital: 'المستشفيات',
@@ -61,8 +61,8 @@ var T = {
     catLab: 'المعامل والتحاليل',
     catPharm: 'الصيدليات',
     catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.',
-    hoursNa: 'ساعات العمل: مش موجودة في المصدر',
-    priceNa: 'سعر الكشف: مش موجود في المصدر',
+    hoursNa: 'غير منشورة',
+    priceNa: 'غير منشور',
     bookHow: 'الحجز: اتصل بالمنشأة أو ابعت طلب من هنا',
     fSpec: 'التخصص (مثال: أسنان، باطنية، أطفال)',
     fHours: 'ساعات العمل (مثال: يوميًا ١٠ص–٨م، الجمعة مغلق)',
@@ -89,7 +89,7 @@ var T = {
     searchPh: 'Search a country, city or facility', mapNote: 'Locations come from Wikidata and OpenStreetMap maps and may need checking.', locating: 'Finding your location...',
     following: 'The map follows your location.', denied: 'Your location is not available, so the map shows all countries. You can search by name.', recenter: 'Back to my location', nearT: 'Closest to you',
     cityT: 'Facilities in', approxKm: 'approx.', noMatch: 'No matches', kCountry: 'Country', kCity: 'City', kFac: 'Facility', facHere: 'facilities here',
-    sourceL: 'Official source', checked: 'Checked', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
+    sourceL: 'Source', checked: 'Data last updated', srcOff: 'Official source', srcOpen: 'Open directory', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
     catAll: 'All',
     catHospital: 'Hospitals',
@@ -97,8 +97,8 @@ var T = {
     catLab: 'Labs & diagnostics',
     catPharm: 'Pharmacies',
     catEmpty: 'No data for this category yet. List your facility and it appears here after review.',
-    hoursNa: 'Opening hours: not in the source',
-    priceNa: 'Consultation price: not in the source',
+    hoursNa: 'Not published',
+    priceNa: 'Not published',
     bookHow: 'Booking: call the facility or send a request from here',
     fSpec: 'Specialty (e.g. dental, internal, pediatrics)',
     fHours: 'Opening hours (e.g. daily 10–20, closed Friday)',
@@ -525,20 +525,23 @@ document.addEventListener('click', function (e) {
   }
 });
 
-Object.assign(P.ar, { specL: 'التخصص', hoursL: 'المواعيد', priceL: 'الأسعار' });
-Object.assign(P.en, { specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices' });
+Object.assign(P.ar, { specL: 'التخصص', hoursL: 'المواعيد', priceL: 'الأسعار', specNa: 'غير منشور', updL: 'آخر تحديث للبيانات' });
+Object.assign(P.en, { specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices', specNa: 'Not published', updL: 'Data last updated' });
 function realSheet(d, c, cc) {
-  var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
-    : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
+  /* وسم المصدر: الرسمي مختلف عن الدليل المفتوح — الفرق ده هو اللي بيبني الثقة */
+  var badge = c.official ? '<span class="srcb ok">' + t('srcOff') + '</span>' : '<span class="srcb">' + t('srcOpen') + '</span>';
+  var src = badge + ' <a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.official ? c.source.replace(/^https?:\/\//, '') : 'Wikidata ' + c.slug.toUpperCase()) + '</bdi></a>';
   var rows = [];
   if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
   if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
   if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
-  if (c.specialty) rows.push([t('specL'), '<bdi>' + esc(loc(c.specialty)) + '</bdi>']);
-  if (c.hours) rows.push([t('hoursL'), '<bdi>' + esc(c.hours) + '</bdi>']);
-  if (c.prices) rows.push([t('priceL'), '<bdi>' + esc(c.prices) + '</bdi>']);
+  /* الحقل الناقص بيتقال صريح «غير منشور» بدل ما يختفي — القارئ يعرف الفرق بين مش موجود ومش متحقق */
+  var na = function (k) { return '<span class="na">' + t(k) + '</span>'; };
+  rows.push([t('specL'), c.specialty ? '<bdi>' + esc(loc(c.specialty)) + '</bdi>' : na('specNa')]);
+  rows.push([t('hoursL'), c.hours ? '<bdi>' + esc(c.hours) + '</bdi>' : na('hoursNa')]);
+  rows.push([t('priceL'), c.prices ? '<bdi>' + esc(c.prices) + '</bdi>' : na('priceNa')]);
   if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
-  rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
+  rows.push([t('sourceL'), src]); rows.push([t('updL'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
   /* مشاركة العيادة: نفس فكرة Practo/Vezeeta — لكل منشأة لينك تقدر تبعته لحد */
   var shareUrl = location.origin + location.pathname + '#/c/' + (cc || d.code || '').toLowerCase() + '/' + c.slug;
