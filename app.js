@@ -53,7 +53,7 @@ var T = {
     searchPh: 'ابحث عن دولة أو مدينة أو منشأة', mapNote: 'المواقع من ويكي بيانات وخرائط OpenStreetMap، وقد تحتاج تدقيقًا.', locating: 'جارٍ تحديد موقعك...',
     following: 'الخريطة تتبع موقعك.', denied: 'لم يتم تحديد موقعك، فالخريطة تعرض كل الدول. يمكنك البحث بالاسم.', recenter: 'ارجع لموقعي', nearT: 'الأقرب إليك',
     cityT: 'منشآت في', approxKm: 'تقريبًا', noMatch: 'لا نتائج', kCountry: 'دولة', kCity: 'مدينة', kFac: 'منشأة', facHere: 'منشأة هنا',
-    sourceL: 'المصدر', checked: 'آخر تحديث للبيانات', srcbOff: 'مصدر رسمي', srcbOpen: 'دليل مفتوح', real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
+real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبية (وهمية)',
     sampleWarn: 'هذه العيادات نماذج وهمية للعرض فقط وليست حقيقية.', corr: 'طلب تصحيح أو إزالة', nfac: function (n) { return n + ' منشأة'; },
     catAll: 'الكل',
     catHospital: 'المستشفيات',
@@ -61,9 +61,6 @@ var T = {
     catLab: 'المعامل والتحاليل',
     catPharm: 'الصيدليات',
     catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.',
-    specL: 'التخصص', hoursL: 'المواعيد', priceL: 'الأسعار', specNa: 'غير منشور', updL: 'آخر تحديث للبيانات',
-    hoursNa: 'غير منشورة',
-    priceNa: 'غير منشور',
     bookHow: 'الحجز: اتصل بالمنشأة أو ابعت طلب من هنا',
     fSpec: 'التخصص (مثال: أسنان، باطنية، أطفال)',
     fHours: 'ساعات العمل (مثال: يوميًا ١٠ص–٨م، الجمعة مغلق)',
@@ -129,6 +126,12 @@ var state = { area: 0, seg: 'list' };
 var cache = {};
 var countries = null;
 
+/* مصدر النصوص الموحّد: strings.js فوق app.js. مفاتيح صفحة المنشأة بتتضاف هناك مرة واحدة. */
+if (typeof window !== 'undefined' && window.CLN_STRINGS) {
+  var _S = window.CLN_STRINGS;
+  T.ar = Object.assign(T.ar || {}, _S.ar || {});
+  T.en = Object.assign(T.en || {}, _S.en || {});
+}
 function t(k) { return T[lang][k]; }
 function loc(o) { return o && typeof o === 'object' ? o[lang] : o; }
 function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }

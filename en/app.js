@@ -77,7 +77,7 @@ var T = {
     searchPh: 'Search a country, city or facility', mapNote: 'Locations come from Wikidata and OpenStreetMap maps and may need checking.', locating: 'Finding your location...',
     following: 'The map follows your location.', denied: 'Your location is not available, so the map shows all countries. You can search by name.', recenter: 'Back to my location', nearT: 'Closest to you',
     cityT: 'Facilities in', approxKm: 'approx.', noMatch: 'No matches', kCountry: 'Country', kCity: 'City', kFac: 'Facility', facHere: 'facilities here',
-    sourceL: 'Source', checked: 'Data last updated', srcbOff: 'Official source', srcbOpen: 'Open directory', specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices', specNa: 'Not published', hoursNa: 'Not published', priceNa: 'Not published', updL: 'Data last updated', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
+real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
     joinT: 'List your clinic for free', joinLede: 'Fill in your clinic details and they reach us directly. Nothing is shown before we review it and confirm with you.',
     fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Area and neighbourhood (e.g. Khartoum, Arkoit, square 63)', fServ: 'Services (separate with commas)', fRegion: 'Region', regGov: 'Governorates', regArea: 'Metro areas', regPick: 'Choose a region', regionL: 'Region', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
@@ -99,6 +99,12 @@ var state = { area: 0, seg: 'list' };
 var cache = {};
 var countries = null;
 
+/* مصدر النصوص الموحّد: strings.js فوق app.js. مفاتيح صفحة المنشأة بتتضاف هناك مرة واحدة. */
+if (typeof window !== 'undefined' && window.CLN_STRINGS) {
+  var _S = window.CLN_STRINGS;
+  T.ar = Object.assign(T.ar || {}, _S.ar || {});
+  T.en = Object.assign(T.en || {}, _S.en || {});
+}
 function t(k) { return T[lang][k]; }
 function loc(o) { return o && typeof o === 'object' ? o[lang] : o; }
 function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
