@@ -77,7 +77,7 @@ var T = {
     searchPh: 'Search a country, city or facility', mapNote: 'Locations come from Wikidata and OpenStreetMap maps and may need checking.', locating: 'Finding your location...',
     following: 'The map follows your location.', denied: 'Your location is not available, so the map shows all countries. You can search by name.', recenter: 'Back to my location', nearT: 'Closest to you',
     cityT: 'Facilities in', approxKm: 'approx.', noMatch: 'No matches', kCountry: 'Country', kCity: 'City', kFac: 'Facility', facHere: 'facilities here',
-    sourceL: 'Official source', checked: 'Checked', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
+    sourceL: 'Source', checked: 'Data last updated', srcbOff: 'Official source', srcbOpen: 'Open directory', specL: 'Specialty', hoursL: 'Hours', priceL: 'Prices', specNa: 'Not published', hoursNa: 'Not published', priceNa: 'Not published', updL: 'Data last updated', real: 'facilities', realH: 'Facilities', sampleH: 'Sample clinics (invented)',
     sampleWarn: 'These clinics are invented samples for demonstration. They are not real.', corr: 'Request a correction or removal', nfac: function (n) { return n + (n === 1 ? ' facility' : ' facilities'); },
     joinT: 'List your clinic for free', joinLede: 'Fill in your clinic details and they reach us directly. Nothing is shown before we review it and confirm with you.',
     fName: 'Clinic name', fType: 'Type', fCountry: 'Country', fCity: 'City', fHood: 'Area and neighbourhood (e.g. Khartoum, Arkoit, square 63)', fServ: 'Services (separate with commas)', fRegion: 'Region', regGov: 'Governorates', regArea: 'Metro areas', regPick: 'Choose a region', regionL: 'Region', fAddr: 'Address', fPhone: 'Phone', fEmail: 'Email',
@@ -207,14 +207,18 @@ function bookingBox(c) {
     '<a class="btn act-wa" id="bk-send" target="_blank" rel="noopener" href="#">' + t('bkSend') + '</a></form><p class="foot">' + t('bkFoot') + '</p>';
 }
 function realSheet(d, c) {
-  var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
-    : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
+  var badge = c.official ? '<span class="srcb ok">' + t('srcbOff') + '</span>' : '<span class="srcb">' + t('srcbOpen') + '</span>';
+  var src = badge + ' <a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.official ? c.source.replace(/^https?:\/\//, '') : 'Wikidata ' + c.slug.toUpperCase()) + '</bdi></a>';
   var rows = [];
   if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
   if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
   if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
+  var na = function (k) { return '<span class="na">' + t(k) + '</span>'; };
+  rows.push([t('specL'), c.specialty ? '<bdi>' + esc(loc(c.specialty)) + '</bdi>' : na('specNa')]);
+  rows.push([t('hoursL'), c.hours ? '<bdi>' + esc(c.hours) + '</bdi>' : na('hoursNa')]);
+  rows.push([t('priceL'), c.prices ? '<bdi>' + esc(c.prices) + '</bdi>' : na('priceNa')]);
   if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
-  rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
+  rows.push([t('sourceL'), src]); rows.push([t('updL'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
   return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + ', ' + esc(loc(d.name)) + '</p>' +
     actionBtns(c.name, c.phone) + kv(rows) + bookingBox(c) + geo +
@@ -662,14 +666,18 @@ function nearBtn() {
 document.addEventListener('click', function (e) { if (e.target.closest('#near-btn')) nearBtn(); });
 
 function realSheet(d, c) {
-  var src = c.official ? '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.source.replace(/^https?:\/\//, '')) + '</bdi></a>'
-    : '<a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>Wikidata ' + esc(c.slug.toUpperCase()) + '</bdi></a>';
+  var badge = c.official ? '<span class="srcb ok">' + t('srcbOff') + '</span>' : '<span class="srcb">' + t('srcbOpen') + '</span>';
+  var src = badge + ' <a href="' + esc(c.source) + '" rel="noopener" target="_blank"><bdi>' + esc(c.official ? c.source.replace(/^https?:\/\//, '') : 'Wikidata ' + c.slug.toUpperCase()) + '</bdi></a>';
   var rows = [];
   if (c.region) rows.push([t('regionL'), esc(loc(c.region) + (c.district ? ' \u00b7 ' + loc(c.district) : ''))]);
   if (c.address) rows.push([t('addr'), '<bdi>' + esc(c.address) + '</bdi>']);
   if (c.phone) rows.push([t('phone'), '<bdi>' + esc(c.phone) + '</bdi>']);
+  var na = function (k) { return '<span class="na">' + t(k) + '</span>'; };
+  rows.push([t('specL'), c.specialty ? '<bdi>' + esc(loc(c.specialty)) + '</bdi>' : na('specNa')]);
+  rows.push([t('hoursL'), c.hours ? '<bdi>' + esc(c.hours) + '</bdi>' : na('hoursNa')]);
+  rows.push([t('priceL'), c.prices ? '<bdi>' + esc(c.prices) + '</bdi>' : na('priceNa')]);
   if (c.website) rows.push([t('web'), '<a href="' + esc(c.website) + '" rel="noopener" target="_blank"><bdi>' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></a>']);
-  rows.push([t('sourceL'), src]); rows.push([t('checked'), '<bdi>' + esc(c.verified) + '</bdi>']);
+  rows.push([t('sourceL'), src]); rows.push([t('updL'), '<bdi>' + esc(c.verified) + '</bdi>']);
   var geo = c.geo ? '<a class="btn tinted" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.geo.lat + '&mlon=' + c.geo.lon + '#map=17/' + c.geo.lat + '/' + c.geo.lon + '">' + t('openMap') + '</a>' : '';
   return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</p>' +
     actionBtns(c.name, c.phone) + kv(rows) + bookingBox(c) + geo +
