@@ -109,7 +109,7 @@ def _lookup(chunk, table):
                 else:
                     rx += re.escape(seg)
             m = re.match('^' + rx + '$', key)
-            if m:
+            if m and all(re.search(r'[0-9\u0660-\u0669\u06F0-\u06F9]', g or '') for g in m.groups()):
                 vals = list(m.groups())
                 out = tv
                 for i, val in enumerate(vals):
