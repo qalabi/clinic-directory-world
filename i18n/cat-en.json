@@ -191,5 +191,6 @@
  "اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "anything not published is marked “not published” instead of a guess.",
  "— مفيش منشأة مكتوبة من غير مصدر.": "— no facility is described without a source.",
  "منشآت اتراجعت من صفحتها، واللي عليها رقم هاتف": "Facilities checked on their own page, with a phone number",
- "{0} صف": "{0} rows"
+ "{0} صف": "{0} rows",
+ "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Every row has a link to its source and the date of its last check — no facility is described without a source."
 }

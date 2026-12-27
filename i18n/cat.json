@@ -205,7 +205,7 @@
   "{0} رقم هاتف": "{0} numéros de téléphone",
   "{0} منشأة في {1} دولة": "{0} établissements dans {1} pays",
   "{0} منشأة في {1} دولة على نفس الصفحة، والفلتر بيشتغل عليهم كلهم.": "{0} établissements dans {1} pays sur la même page, et le filtre agit sur tous.",
-  "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Chaque ligne a un lien source et une date de dernière vérification — aucun établissement n'est décrit sans source.",
+  "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Chaque ligne a un lien vers sa source et la date de sa dernière vérification — aucun établissement n'est décrit sans source.",
   "الدولة": "Pays",
   "المحافظة": "Région",
   "المنطقة": "Zone",
