@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://qalabi.github.io/clinic-directory-world/sitemap.xml
-Sitemap: https://qalabi.github.io/clinic-directory-world/dental/sitemap.xml
