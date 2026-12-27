@@ -60,13 +60,32 @@ def link_target(name, lang):
 TAG = re.compile(r'<[^>]*>')
 
 
-PREFIX = [
-    ('مستشفى · ', 'Hôpital · '), ('عيادة · ', 'Clinique · '), ('مركز · ', 'Centre · '),
-    ('مختبر · ', 'Laboratoire · '), ('صيدلية · ', 'Pharmacie · '),
-]
+PREFIX_BY_LANG = {
+    'fr': [('مستشفى · ', 'Hôpital · '), ('عيادة · ', 'Clinique · '), ('مركز · ', 'Centre · '),
+           ('مختبر · ', 'Laboratoire · '), ('صيدلية · ', 'Pharmacie · ')],
+    'en': [('مستشفى · ', 'Hospital · '), ('عيادة · ', 'Clinic · '), ('مركز · ', 'Centre · '),
+           ('مختبر · ', 'Laboratory · '), ('صيدلية · ', 'Pharmacy · ')],
+    'es': [('مستشفى · ', 'Hospital · '), ('عيادة · ', 'Consulta · '), ('مركز · ', 'Centro · '),
+           ('مختبر · ', 'Laboratorio · '), ('صيدلية · ', 'Farmacia · ')],
+    'de': [('مستشفى · ', 'Krankenhaus · '), ('عيادة · ', 'Praxis · '), ('مركز · ', 'Zentrum · '),
+           ('مختبر · ', 'Labor · '), ('صيدلية · ', 'Apotheke · ')],
+    'pt': [('مستشفى · ', 'Hospital · '), ('عيادة · ', 'Clínica · '), ('مركز · ', 'Centro · '),
+           ('مختبر · ', 'Laboratório · '), ('صيدلية · ', 'Farmácia · ')],
+    'ru': [('مستشفى · ', 'Больница · '), ('عيادة · ', 'Клиника · '), ('مركز · ', 'Центр · '),
+           ('مختبر · ', 'Лаборатория · '), ('صيدلية · ', 'Аптека · ')],
+    'zh': [('مستشفى · ', '医院 · '), ('عيادة · ', '诊所 · '), ('مركز · ', '中心 · '),
+           ('مختبر · ', '实验室 · '), ('صيدلية · ', '药房 · ')],
+    'hi': [('مستشفى · ', 'अस्पताल · '), ('عيادة · ', 'क्लिनिक · '), ('مركز · ', 'केंद्र · '),
+           ('مختبر · ', 'प्रयोगशाला · '), ('صيدلية · ', 'फ़ार्मेसी · ')],
+    'id': [('مستشفى · ', 'Rumah sakit · '), ('عيادة · ', 'Klinik · '), ('مركز · ', 'Pusat · '),
+           ('مختبر · ', 'Laboratorium · '), ('صيدلية · ', 'Apotek · ')],
+    'tr': [('مستشفى · ', 'Hastane · '), ('عيادة · ', 'Klinik · '), ('مركز · ', 'Merkez · '),
+           ('مختبر · ', 'Laboratuvar · '), ('صيدلية · ', 'Eczane · ')],
+}
+PREFIX = PREFIX_BY_LANG['fr']
 
 
-def _lookup(chunk, table):
+def _lookup(chunk, table, lang=None):
     """يترجم نص عقدة كاملة (بعد توحيد المسافات) — مش استبدال جزئي جوه الكلمة."""
     raw = chunk
     if not raw or not re.search(r'[\u0600-\u06FF]', raw):
@@ -82,10 +101,10 @@ def _lookup(chunk, table):
             _p = table.get(_cc.group(1).strip())
             if _p:
                 return lead + _p + ' (' + _cc.group(2) + ')' + trail
-        for _pre, _rep in PREFIX:
+        for _pre, _rep in PREFIX_BY_LANG.get(lang or 'fr', PREFIX):
             if key.startswith(_pre):
                 rest = key[len(_pre):]
-                rest2 = _lookup(rest, table).strip()
+                rest2 = _lookup(rest, table, lang).strip()
                 if rest2 == rest and re.search(r'[\u0600-\u06FF]', rest):
                     return raw  # المدينة عربية ومش مترجمة → السطر يفضل عربي كامل (مفيش خلط)
                 return lead + _rep + rest2 + trail
@@ -124,14 +143,14 @@ def _lookup(chunk, table):
     return lead + v + trail
 
 
-def translate(html, table):
+def translate(html, table, lang=None):
     out = []
     pos = 0
     skip_until = None
     for m in TAG.finditer(html):
         text = html[pos:m.start()]
         if skip_until is None:
-            out.append(_lookup(text, table))
+            out.append(_lookup(text, table, lang))
         else:
             out.append(text)
         tag = m.group(0)
@@ -149,7 +168,7 @@ def translate(html, table):
             return mm.group(0)
         out.append(re.sub(r'([a-zA-Z-]+)="([^"]*)"', attr_sub, tag))
         pos = m.end()
-    out.append(_lookup(html[pos:], table))
+    out.append(_lookup(html[pos:], table, lang))
     return ''.join(out)
 
 
@@ -229,9 +248,9 @@ def main():
             if lang == 'ar':
                 html = ar
             elif lang == 'en':
-                html = translate(ar, cat['en'])
+                html = translate(ar, cat['en'], 'en')
             else:
-                html = translate(ar, cat[lang])
+                html = translate(ar, cat[lang], lang)
             html = fix_head(html, page, lang)
             html = fix_links(html, lang)
             if lang not in ('ar', 'en') or (lang == 'en' and page in RUNTIME_EN):
