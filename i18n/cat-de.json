@@ -361,5 +361,6 @@
  "مثال: السبت–الخميس ٩:٠٠–٢١:٠٠": "Beispiel: Sa–Do 9:00–21:00",
  "مثال: قلب أطفال، عيادة أسنان": "Beispiel: Kinderkardiologie, Zahnarztpraxis",
  "مستخرج من اسم المنشأة": "Aus dem Namen der Einrichtung",
- "— ({0})": "Nicht angegeben ({0})"
+ "— ({0})": "Nicht angegeben ({0})",
+ "غير محدد ({0})": "Nicht angegeben ({0})"
 }
