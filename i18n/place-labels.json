@@ -9002,16 +9002,16 @@
  },
  "القاهرة الجديدة": {
   "en": "New Cairo",
-  "fr": "Le Caire-Nouvelle Ville",
-  "es": "Nueva El Cairo",
+  "fr": "Nouveau Caire",
+  "es": "Nuevo Cairo",
   "de": "Neu-Kairo",
-  "pt": "Nova Cairo",
+  "pt": "Novo Cairo",
   "ru": "Новый Каир",
   "zh": "新开罗",
-  "hi": "न्यू काहिरा",
   "id": "Kairo Baru",
   "tr": "Yeni Kahire",
-  "ur": "نیو قاہرہ"
+  "ur": "جدید قاہرہ",
+  "hi": "New Cairo"
  },
  "الجيزة": {
   "en": "Giza"
