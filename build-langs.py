@@ -74,6 +74,12 @@ def _lookup(chunk, table):
                 if rest2 == rest and re.search(r'[\u0600-\u06FF]', rest):
                     return raw  # المدينة عربية ومش مترجمة → السطر يفضل عربي كامل (مفيش خلط)
                 return lead + _rep + rest2 + trail
+        # عنوان · اسم دولة  →  نترجم اسم الدولة بس (العنوان نفسه يفضل زي ما هو)
+        ADDR_SUFFIX = re.match(r'^(.+?) · ([\u0600-\u06FF][^·]*)$', key)
+        if ADDR_SUFFIX:
+            _c = table.get(ADDR_SUFFIX.group(2).strip())
+            if _c:
+                return lead + ADDR_SUFFIX.group(1) + ' · ' + _c + trail
     if v is None:
         # قوالب فيها أرقام: «{0} منشأة» ← «{0} établissements»
         for tk, tv in sorted(table.items(), key=lambda kv: -len(kv[0])):
