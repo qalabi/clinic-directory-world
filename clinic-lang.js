@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var L = window.CLN_FIXED_LANG, D = window.CLN_DICT || {};
-  if (!L || L === 'ar' || L === 'en') return;
+  if (!L || L === 'ar') return;
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1 };
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }

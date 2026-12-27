@@ -34,6 +34,7 @@ try:
             cat.setdefault(_lg2, {}).setdefault(_ar, _v[_lg2])
 except Exception:
     pass
+RUNTIME_EN = {'index'}  # صفحات إنجليزي بتاخد طبقة الترجمة وقت التشغيل (إثبات)
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
 
 
@@ -185,7 +186,7 @@ def fix_head(html, page, lang):
 def runtime(html, page, lang):
     data = json.dumps(cat[lang], ensure_ascii=False).replace('</', '<\\/')
     boot = ('<script>window.CLN_FIXED_LANG=%s;window.CLN_DICT=%s;</script>'
-            '<script src="%s/clinic-lang.js?v=19" defer></script>') % (json.dumps(lang), data, BASE)
+            '<script src="%s/clinic-lang.js?v=20" defer></script>') % (json.dumps(lang), data, BASE)
     redirect = ("<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);"
                 "if(m&&m[1]!=='%s'){var p=location.pathname.split('/').pop()||'index.html';"
                 "var b='%s/';location.replace(b+(m[1]==='ar'?'':(m[1]==='en'?p.replace(/\\.html$/,'-en.html'):m[1]+'/'+p))+location.hash);}})();</script>") % (lang, BASE)
@@ -233,7 +234,7 @@ def main():
                 html = translate(ar, cat[lang])
             html = fix_head(html, page, lang)
             html = fix_links(html, lang)
-            if lang not in ('ar', 'en'):
+            if lang not in ('ar', 'en') or (lang == 'en' and page in RUNTIME_EN):
                 html = runtime(html, page, lang)
             if lang == 'ar':
                 out = os.path.join(DIST, 'index.html' if page == 'index' else page + '.html')

@@ -164,3 +164,6 @@ td.src .dim{font-size:10.5px}
   .tblwrap table.dt td:nth-child(6)::before { content: "المصدر"; }
   .tblwrap table.dt td:nth-child(7)::before { content: "إجراءات"; }
 }
+
+/* الشريط تحت الأرقام: يظهر على كل الكروت أو على مفيش — حاليًا على مفيش */
+.kpi .bar{display:none}
