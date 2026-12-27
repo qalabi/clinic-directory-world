@@ -7874,7 +7874,17 @@
   "en": "Kano"
  },
  "ولاية ريفرز": {
-  "en": "Rivers State"
+  "en": "Rivers State",
+  "fr": "État de Rivers",
+  "es": "Estado de Rivers",
+  "de": "Rivers",
+  "pt": "Rivers State",
+  "ru": "Риверс (штат)",
+  "zh": "河流州",
+  "hi": "रिवर्ज़ राज्य",
+  "id": "Rivers",
+  "tr": "Rivers (eyalet)",
+  "ur": "ریورز ریاست"
  },
  "أسابا": {
   "en": "Asaba"
@@ -8199,7 +8209,17 @@
   "en": "Cotabato City"
  },
  "دافاو": {
-  "en": "Davao City"
+  "en": "Davao City",
+  "fr": "Davao",
+  "es": "Dávao",
+  "de": "Davao City",
+  "pt": "Cidade Davao",
+  "ru": "Давао",
+  "zh": "达沃市",
+  "hi": "डेवाओ शहर",
+  "id": "Kota Davao",
+  "tr": "Davao City",
+  "ur": "داوائو شہر"
  },
  "دابيتان": {
   "en": "Dapitan"
@@ -8329,7 +8349,8 @@
   "en": "Aguié"
  },
  "أرليت": {
-  "en": "Arlit"
+  "en": "Arlit",
+  "de": "Arlit"
  },
  "باجاروا": {
   "en": "Bagaroua"
@@ -8450,7 +8471,16 @@
   "tr": "Japonya'daki Budist tapınakları"
  },
  "زندر": {
-  "en": "Zinder"
+  "en": "Zinder",
+  "fr": "Zinder",
+  "es": "Zinder",
+  "de": "Zinder",
+  "pt": "Zinder (cidade)",
+  "ru": "Зиндер (город)",
+  "zh": "津德尔",
+  "id": "Zinder",
+  "tr": "Zinder",
+  "ur": "زندر"
  },
  "موري باي برن": {
   "en": "Muri bei Bern"
@@ -8472,7 +8502,16 @@
   "en": "Schinznach-Bad"
  },
  "بادن": {
-  "en": "Bellikon"
+  "en": "Bellikon",
+  "fr": "Pays de Bade",
+  "es": "Baden (estado)",
+  "de": "Baden (Land)",
+  "pt": "Baden",
+  "ru": "Баден",
+  "zh": "巴登",
+  "hi": "बाडन",
+  "id": "Baden",
+  "ur": "بادن"
  },
  "سارنين": {
   "en": "Sarnen"
@@ -8590,7 +8629,17 @@
   "en": "Kreuzlingen"
  },
  "باطوم": {
-  "en": "Batumi"
+  "en": "Batumi",
+  "fr": "Batoumi",
+  "es": "Batumi",
+  "de": "Batumi",
+  "pt": "Batúmi",
+  "ru": "Батуми",
+  "zh": "巴统",
+  "hi": "बटुमी",
+  "id": "Batumi",
+  "tr": "Batum",
+  "ur": "باتومی"
  },
  "غوري": {
   "en": "Gori"
@@ -8874,7 +8923,17 @@
   "en": "Bat Yam"
  },
  "أشدود": {
-  "en": "Ashdod"
+  "en": "Ashdod",
+  "fr": "Ashdod",
+  "es": "Asdod",
+  "de": "Aschdod",
+  "pt": "Asdode",
+  "ru": "Ашдод",
+  "zh": "阿什杜德",
+  "hi": "अशदोद",
+  "id": "Ashdod",
+  "tr": "Aşdod",
+  "ur": "اشدود"
  },
  "ريشون لتسيون": {
   "en": "Rishon LeZion",
@@ -8899,7 +8958,16 @@
   "en": "Rehovot"
  },
  "نتانيا": {
-  "en": "Netanya"
+  "en": "Netanya",
+  "fr": "Netanya",
+  "es": "Netanya",
+  "de": "Netanja",
+  "pt": "Netanya",
+  "ru": "Нетания",
+  "zh": "内坦亚",
+  "id": "Netanya",
+  "tr": "Netanya",
+  "ur": "نتنیا"
  },
  "رعنانا": {
   "en": "Ra'anana"
@@ -9089,7 +9157,9 @@
   "en": "Edogawa"
  },
  "تايتو": {
-  "en": "Taitō-ku"
+  "en": "Taitō-ku",
+  "fr": "Taito",
+  "es": "Taito"
  },
  "إزومي": {
   "en": "Izumi"
@@ -9104,19 +9174,42 @@
   "en": "Otsuchi"
  },
  "شيبويا": {
-  "en": "Shibuya"
+  "en": "Shibuya",
+  "fr": "Shibuya (homonymie)",
+  "de": "Shibuya (Begriffsklärung)",
+  "ru": "Сибуя",
+  "zh": "澀谷 (消歧義)",
+  "id": "Shibuya"
  },
  "ماسودا، شيمانه": {
   "en": "Masuda"
  },
  "نيريما": {
-  "en": "Nerima"
+  "en": "Nerima",
+  "fr": "Nerima",
+  "es": "Nerima (Tokio)",
+  "de": "Nerima",
+  "pt": "Nerima",
+  "ru": "Нэрима",
+  "zh": "練馬區",
+  "id": "Nerima",
+  "tr": "Nerima",
+  "ur": "نیریما، ٹوکیو"
  },
  "كامايشي، إيواته": {
   "en": "Kamaishi"
  },
  "كاتسوشيكا": {
-  "en": "Katsushika"
+  "en": "Katsushika",
+  "fr": "Katsushika",
+  "es": "Katsushika (Tokio)",
+  "de": "Katsushika",
+  "pt": "Katsushika",
+  "ru": "Кацусика",
+  "zh": "葛飾區",
+  "id": "Katsushika, Tokyo",
+  "tr": "Katsushika",
+  "ur": "کاتسوشیکا، ٹوکیو"
  },
  "كوتو": {
   "en": "Kōtō"
@@ -9134,10 +9227,28 @@
   "en": "Musashino"
  },
  "شيناغاوا": {
-  "en": "Shinagawa"
+  "en": "Shinagawa",
+  "fr": "Shinagawa",
+  "es": "Shinagawa (Tokio)",
+  "de": "Shinagawa",
+  "pt": "Shinagawa",
+  "ru": "Синагава",
+  "zh": "品川區",
+  "id": "Shinagawa, Tokyo",
+  "tr": "Shinagawa",
+  "ur": "شیناگاوا، ٹوکیو"
  },
  "ناكانو": {
-  "en": "Nakano"
+  "en": "Nakano",
+  "fr": "Nakano",
+  "es": "Nakano (Tokio)",
+  "de": "Nakano",
+  "pt": "Nakano (Tóquio)",
+  "ru": "Накано (специальный район)",
+  "zh": "中野區",
+  "id": "Nakano, Tokyo",
+  "tr": "Nakano, Tokyo",
+  "ur": "ناکانو، ٹوکیو"
  },
  "تاتشيكاوا": {
   "en": "Tachikawa",
@@ -9252,7 +9363,13 @@
   "en": "Nakameguro 2-chome"
  },
  "كيتا": {
-  "en": "Kita"
+  "en": "Kita",
+  "fr": "Groenland-Occidental",
+  "es": "Kitaa",
+  "de": "Kitaa",
+  "pt": "Kitaa",
+  "ru": "Китаа",
+  "tr": "Kitaa"
  },
  "كاموغاوا": {
   "en": "Kamogawa"
@@ -9917,7 +10034,12 @@
   "en": "South 24 Parganas district"
  },
  "أتر برديش": {
-  "en": "Uttar Pradesh"
+  "en": "Uttar Pradesh",
+  "fr": "Uttar Pradesh",
+  "es": "Uttar Pradesh",
+  "de": "Uttar Pradesh",
+  "hi": "उत्तर प्रदेश",
+  "id": "Uttar Pradesh"
  },
  "شَنديغار": {
   "en": "Chandigarh"
@@ -9966,7 +10088,17 @@
   "en": "Madurai district"
  },
  "ناغبور": {
-  "en": "Nagpur"
+  "en": "Nagpur",
+  "fr": "Nagpur",
+  "es": "Nagpur",
+  "de": "Nagpur",
+  "pt": "Nagpur",
+  "ru": "Нагпур",
+  "zh": "那格浦尔",
+  "hi": "नागपुर",
+  "id": "Nagpur",
+  "tr": "Nagpur",
+  "ur": "ناگپور"
  },
  "منطقة ربرلي": {
   "en": "Raebareli district"
@@ -10006,7 +10138,17 @@
   "en": "Kozhikode"
  },
  "تاميل نادو": {
-  "en": "Tamil Nadu"
+  "en": "Tamil Nadu",
+  "fr": "Tamil Nadu",
+  "es": "Tamil Nadu",
+  "de": "Tamil Nadu",
+  "pt": "Tâmil Nadu",
+  "ru": "Тамилнад",
+  "zh": "泰米尔纳德邦",
+  "hi": "तमिल नाडु",
+  "id": "Tamil Nadu",
+  "tr": "Tamil Nadu",
+  "ur": "تمل ناڈو"
  },
  "منطقة بانكورا": {
   "en": "Bankura district"
@@ -10025,7 +10167,17 @@
   "en": "Karnal"
  },
  "بوبال": {
-  "en": "Bhopal"
+  "en": "Bhopal",
+  "fr": "Bhopal",
+  "es": "Bhopal",
+  "de": "Bhopal",
+  "pt": "Bopal",
+  "ru": "Бхопал",
+  "zh": "博帕尔",
+  "hi": "भोपाल",
+  "id": "Bhopal",
+  "tr": "Bhopal",
+  "ur": "بھوپال"
  },
  "جاركند": {
   "en": "Jharkhand"
@@ -10385,7 +10537,16 @@
   "ur": "مانریسا"
  },
  "شريش": {
-  "en": "Jerez de la Frontera"
+  "en": "Jerez de la Frontera",
+  "fr": "Jerez de la Frontera",
+  "es": "Jerez de la Frontera",
+  "de": "Jerez de la Frontera",
+  "pt": "Jerez de la Frontera",
+  "ru": "Херес-де-ла-Фронтера",
+  "zh": "赫雷斯-德拉弗龙特拉",
+  "id": "Jerez de la Frontera",
+  "tr": "Jerez de la Frontera",
+  "ur": "شریش (ہسپانیہ)"
  },
  "غرناطة": {
   "en": "Granada",
@@ -10403,7 +10564,16 @@
   "en": "Castellón de la Plana"
  },
  "سان سبستيان": {
-  "en": "San Sebastián"
+  "en": "San Sebastián",
+  "fr": "Saint-Sébastien (Espagne)",
+  "es": "San Sebastián",
+  "de": "Donostia / San Sebastián",
+  "pt": "São Sebastião (País Basco)",
+  "ru": "Сан-Себастьян",
+  "zh": "圣塞瓦斯蒂安",
+  "id": "San Sebastián",
+  "tr": "San Sebastián",
+  "ur": "سان سیباسچان"
  },
  "لا سو دورجيل": {
   "en": "La Seu d'Urgell"
@@ -10676,7 +10846,12 @@
   "en": "Leganés"
  },
  "سانتا كروث دي تنريفه": {
-  "en": "Santa Cruz de Tenerife"
+  "en": "Santa Cruz de Tenerife",
+  "fr": "Santa Cruz de Tenerife",
+  "es": "Santa Cruz de Tenerife",
+  "de": "Santa Cruz de Tenerife",
+  "hi": "सान्ता क्रूस दे तेनरीफ़",
+  "id": "Santa Cruz de Tenerife"
  },
  "القلعة الحجارة": {
   "en": "Alcalá de Henares"
@@ -10806,13 +10981,17 @@
   "en": "Brunete"
  },
  "بويغثيردا": {
-  "en": "Puigcerdà"
+  "en": "Puigcerdà",
+  "fr": "Puigcerdà",
+  "es": "Puigcerdá",
+  "de": "Puigcerdà",
+  "pt": "Puigcerdà",
+  "ru": "Пучсерда",
+  "zh": "普奇塞达",
+  "ur": "پوجسیرڈا"
  },
  "غورليز": {
   "en": "Gorliz"
- },
- "ليون": {
-  "en": "León"
  },
  "بالاموس": {
   "en": "Palamós i Sant Joan"
@@ -10901,7 +11080,16 @@
   "en": "Sant Andreu de Palomar"
  },
  "فيغيراس": {
-  "en": "Figueres"
+  "en": "Figueres",
+  "fr": "Figueras",
+  "es": "Figueras",
+  "de": "Figueres",
+  "pt": "Figueres",
+  "ru": "Фигерас",
+  "zh": "菲格拉斯",
+  "id": "Figueres",
+  "tr": "Figueres",
+  "ur": "فیگوئریس"
  },
  "كورنيلا دي يوبريغات": {
   "en": "Cornellà de Llobregat"
@@ -10916,7 +11104,17 @@
   "en": "Cali"
  },
  "بارانكيا": {
-  "en": "Barranquilla"
+  "en": "Barranquilla",
+  "fr": "Barranquilla",
+  "es": "Barranquilla",
+  "de": "Barranquilla",
+  "pt": "Barranquilla",
+  "ru": "Барранкилья",
+  "zh": "巴兰基亚",
+  "hi": "बैरेंक्विला",
+  "id": "Barranquilla",
+  "tr": "Barranquilla",
+  "ur": "بارانکیلا"
  },
  "فلورنسيا": {
   "en": "Florencia"
@@ -11004,7 +11202,16 @@
   "en": "Břeclav"
  },
  "يابلونتس ناد نيسو": {
-  "en": "Jablonec nad Nisou"
+  "en": "Jablonec nad Nisou",
+  "fr": "Jablonec nad Nisou",
+  "es": "Jablonec nad Nisou",
+  "de": "Jablonec nad Nisou",
+  "pt": "Jablonec nad Nisou",
+  "ru": "Яблонец-над-Нисоу",
+  "zh": "尼斯河畔亚布洛内茨",
+  "id": "Jablonec nad Nisou",
+  "tr": "Jablonec nad Nisou",
+  "ur": "یابلونتس ناد نیسوؤ"
  },
  "يندريخوف هرادتس": {
   "en": "Jindřichův Hradec"
@@ -11732,7 +11939,16 @@
   "ur": "بیڈ گیسٹین"
  },
  "ليينز": {
-  "en": "Lienz"
+  "en": "Lienz",
+  "fr": "Lienz",
+  "es": "Lienz",
+  "de": "Lienz",
+  "pt": "Lienz",
+  "ru": "Лиенц",
+  "zh": "利恩茨",
+  "id": "Lienz",
+  "tr": "Lienz",
+  "ur": "لینز"
  },
  "هوونامس": {
   "en": "Hohenems"
@@ -11756,7 +11972,16 @@
   "en": "Rosenberg"
  },
  "فيلاخ": {
-  "en": "Villach"
+  "en": "Villach",
+  "fr": "Villach",
+  "es": "Villach",
+  "de": "Villach",
+  "pt": "Villach",
+  "ru": "Филлах",
+  "zh": "菲拉赫",
+  "id": "Villach",
+  "tr": "Villach",
+  "ur": "فیلاخ"
  },
  "تسيل أم زيه": {
   "en": "Zell am See"
@@ -11834,13 +12059,30 @@
   "en": "Ararat"
  },
  "مقاطعة العاصمة الأسترالية": {
-  "en": "Australian Capital Territory"
+  "en": "Australian Capital Territory",
+  "fr": "Territoire de la capitale australienne",
+  "es": "Territorio de la Capital Australiana",
+  "de": "Australian Capital Territory",
+  "pt": "Território da Capital Australiana",
+  "ru": "Австралийская столичная территория",
+  "hi": "ऑस्ट्रेलियाई राजधानी क्षेत्र",
+  "id": "Wilayah Ibu Kota Australia"
  },
  "أثرتون": {
   "en": "Atherton"
  },
  "أديلايد": {
-  "en": "Adelaide"
+  "en": "Adelaide",
+  "fr": "Adélaïde (Australie)",
+  "es": "Adelaida (Australia)",
+  "de": "Adelaide",
+  "pt": "Adelaide (Austrália)",
+  "ru": "Аделаида",
+  "zh": "阿德莱德",
+  "hi": "एडिलेड",
+  "id": "Adelaide",
+  "tr": "Adelaide",
+  "ur": "ایڈیلیڈ"
  },
  "هوبرت": {
   "en": "Hobart"
@@ -12352,7 +12594,16 @@
   "en": "Sokcho"
  },
  "وونجو": {
-  "en": "Wonju"
+  "en": "Wonju",
+  "fr": "Wonju",
+  "es": "Wonju",
+  "de": "Wonju",
+  "pt": "Wonju",
+  "ru": "Вонджу",
+  "zh": "原州市",
+  "id": "Wonju",
+  "tr": "Wonju",
+  "ur": "وونجو"
  },
  "محافظة يونغوول": {
   "en": "Yeongwol County"
@@ -12419,7 +12670,16 @@
   "en": "Namyangju"
  },
  "بتشون": {
-  "en": "Bucheon"
+  "en": "Bucheon",
+  "fr": "Bucheon",
+  "es": "Bucheon",
+  "de": "Bucheon",
+  "pt": "Bucheon",
+  "ru": "Пучхон",
+  "zh": "富川市",
+  "id": "Bucheon",
+  "tr": "Bucheon",
+  "ur": "بوچیئون"
  },
  "منطقة يونجسان": {
   "en": "Yongsan District"
@@ -12446,7 +12706,16 @@
   "en": "Seongbuk District"
  },
  "مقاطعة فضولي": {
-  "en": "Fuzuli District"
+  "en": "Fuzuli District",
+  "fr": "Fizouli (raion)",
+  "es": "Raión de Fuzuli",
+  "de": "Füzuli (Rayon)",
+  "pt": "Fuzuli (Azerbaijão)",
+  "ru": "Физулинский район",
+  "zh": "菲祖利區",
+  "id": "Fizuli",
+  "tr": "Füzuli (rayon)",
+  "ur": "فضولی ضلع"
  },
  "كنجه": {
   "en": "Ganja"
@@ -12562,7 +12831,16 @@
   "en": "San Lorenzo Canton"
  },
  "ولاية مكسيكو": {
-  "en": "State of Mexico"
+  "en": "State of Mexico",
+  "fr": "État de Mexico",
+  "es": "Estado de México",
+  "de": "México (Bundesstaat)",
+  "pt": "México (estado)",
+  "ru": "Мехико (штат)",
+  "zh": "墨西哥州",
+  "id": "Negara Bagian Meksiko",
+  "tr": "Meksika (eyalet)",
+  "ur": "ریاست میکسیکو"
  },
  "بويبلا، بويبلا": {
   "en": "Puebla Municipality"
@@ -12639,7 +12917,16 @@
   "en": "Campeche"
  },
  "تاباسكو": {
-  "en": "Tenosique Municipality"
+  "en": "Tenosique Municipality",
+  "fr": "Tabasco (État)",
+  "es": "Tabasco",
+  "de": "Tabasco (Bundesstaat)",
+  "pt": "Tabasco",
+  "ru": "Табаско",
+  "zh": "塔巴斯科州",
+  "id": "Tabasco",
+  "tr": "Tabasco",
+  "ur": "تاباسکو"
  },
  "كواويلا": {
   "en": "Coahuila"
@@ -12688,7 +12975,17 @@
   "en": "Iskandar Puteri"
  },
  "جوهر بهرو": {
-  "en": "Johor Bahru"
+  "en": "Johor Bahru",
+  "fr": "Johor Bahru",
+  "es": "Johor Bahru",
+  "de": "Johor Bahru",
+  "pt": "Jor Baru",
+  "ru": "Джохор-Бару",
+  "zh": "新山",
+  "hi": "जोहोर बाहरू",
+  "id": "Johor Bahru",
+  "tr": "Johor Bahru",
+  "ur": "جوھر بھرو"
  },
  "صباح": {
   "en": "Sabah"
@@ -12895,7 +13192,16 @@
   "en": "Almada"
  },
  "أفيرو": {
-  "en": "Aveiro"
+  "en": "Aveiro",
+  "fr": "Aveiro",
+  "es": "Aveiro",
+  "de": "Aveiro (Portugal)",
+  "pt": "Aveiro",
+  "ru": "Авейру",
+  "zh": "阿威罗",
+  "id": "Aveiro",
+  "tr": "Aveiro",
+  "ur": "آواریو، پرتگال"
  },
  "فالونغو": {
   "en": "Valongo"
@@ -13101,7 +13407,17 @@
   "en": "Lilongwe"
  },
  "بلانتاير": {
-  "en": "Blantyre"
+  "en": "Blantyre",
+  "fr": "Blantyre (Malawi)",
+  "es": "Blantire",
+  "de": "Blantyre (Malawi)",
+  "pt": "Blantire",
+  "ru": "Блантайр",
+  "zh": "布兰太尔 (马拉维)",
+  "hi": "ब्लैंटायर",
+  "id": "Blantyre",
+  "tr": "Blantyre, Malavi",
+  "ur": "بلانتیئر"
  },
  "مقاطعة مزيمبا": {
   "en": "Mzimba District"
@@ -13125,7 +13441,17 @@
   "en": "Biratnagar"
  },
  "بوخارا": {
-  "en": "Pokhara"
+  "en": "Pokhara",
+  "fr": "Pokhara",
+  "es": "Pokhara",
+  "de": "Pokhara",
+  "pt": "Pokhara",
+  "ru": "Покхара",
+  "zh": "博卡拉",
+  "hi": "पोखरा",
+  "id": "Pokhara",
+  "tr": "Pokhara",
+  "ur": "پوکھرا"
  },
  "مقاطعة سورخيت": {
   "en": "Surkhet District"
@@ -13496,7 +13822,16 @@
   "en": "Legnano"
  },
  "نوورو": {
-  "en": "Nuoro"
+  "en": "Nuoro",
+  "fr": "Nuoro",
+  "es": "Nuoro",
+  "de": "Nuoro",
+  "pt": "Nuoro",
+  "ru": "Нуоро",
+  "zh": "努奥罗",
+  "id": "Nuoro",
+  "tr": "Nuoro",
+  "ur": "نوورو"
  },
  "ألساندريا": {
   "en": "Alessandria",
@@ -13555,7 +13890,15 @@
   "en": "Olbia"
  },
  "ليمبياتي": {
-  "en": "Limbiate"
+  "en": "Limbiate",
+  "fr": "Limbiate",
+  "es": "Limbiate",
+  "de": "Limbiate",
+  "pt": "Limbiate",
+  "ru": "Лимбьяте",
+  "zh": "林比亚泰",
+  "id": "Limbiate",
+  "tr": "Limbiate"
  },
  "مونتاجنانا": {
   "en": "Montagnana"
@@ -13628,7 +13971,15 @@
   "en": "Ray"
  },
  "كازرون": {
-  "en": "Kazerun7kj"
+  "en": "Kazerun7kj",
+  "fr": "Kazeroun",
+  "de": "Kazerun",
+  "ru": "Казерун",
+  "zh": "卡澤倫",
+  "hi": "काज़ेरूं",
+  "id": "Kazerun",
+  "tr": "Kazerun",
+  "ur": "کازرون"
  },
  "مقاطعة لارستان": {
   "en": "Larestan County"
@@ -13656,7 +14007,17 @@
   "en": "Firuzabad"
  },
  "رشت": {
-  "en": "Rasht"
+  "en": "Rasht",
+  "fr": "Racht",
+  "es": "Rasht",
+  "de": "Rascht",
+  "pt": "Resht",
+  "ru": "Решт",
+  "zh": "拉什特",
+  "hi": "रश्त",
+  "id": "Rasht",
+  "tr": "Reşt",
+  "ur": "رشت"
  },
  "جهرم": {
   "en": "Jahrom"
@@ -13677,7 +14038,16 @@
   "en": "Gerash"
  },
  "بوشهر": {
-  "en": "Bushehr"
+  "en": "Bushehr",
+  "fr": "Bouchehr",
+  "es": "Bushehr",
+  "de": "Buschehr",
+  "ru": "Бушир",
+  "zh": "布什尔",
+  "hi": "बूशहर",
+  "id": "Bushehr",
+  "tr": "Buşehr",
+  "ur": "بوشہر"
  },
  "كردكوي": {
   "en": "Kordkuy"
@@ -13745,7 +14115,14 @@
   "en": "Parsian"
  },
  "فسا": {
-  "en": "Fasa"
+  "en": "Fasa",
+  "fr": "Fasa",
+  "es": "Fasá",
+  "de": "Fasa (Stadt)",
+  "ru": "Феса",
+  "hi": "फसा",
+  "tr": "Fesa",
+  "ur": "فسا"
  },
  "بندر لنجة": {
   "en": "Bandar Lengeh"
@@ -14060,7 +14437,10 @@
   "ur": "قصر ہلال"
  },
  "المرسى": {
-  "en": "La Marsa"
+  "en": "La Marsa",
+  "fr": "El Marsa",
+  "es": "El Marsa",
+  "ru": "Эль-Марса"
  },
  "أريانة": {
   "en": "Ariana, Tunisia",
@@ -14207,7 +14587,17 @@
   "en": "Sliač"
  },
  "ديلي": {
-  "en": "Dili"
+  "en": "Dili",
+  "fr": "Dili",
+  "es": "Dili",
+  "de": "Dili",
+  "pt": "Díli",
+  "ru": "Дили",
+  "zh": "帝力",
+  "hi": "दिली",
+  "id": "Dili",
+  "tr": "Dili",
+  "ur": "دیلی"
  },
  "مابوتو": {
   "en": "Maputo",
@@ -14558,7 +14948,16 @@
   "id": "Vinnytsia"
  },
  "سيفاستوبول": {
-  "en": "Sevastopol"
+  "en": "Sevastopol",
+  "fr": "Sébastopol",
+  "es": "Sebastopol",
+  "de": "Sewastopol",
+  "pt": "Sebastopol",
+  "ru": "Севастополь",
+  "zh": "塞瓦斯托波爾",
+  "id": "Sevastopol",
+  "tr": "Sivastopol",
+  "ur": "سواستوپول"
  },
  "دنبرة": {
   "en": "Dnipro"
@@ -15365,7 +15764,16 @@
   "en": "Kokkola"
  },
  "إسبو": {
-  "en": "Espoo"
+  "en": "Espoo",
+  "fr": "Espoo",
+  "es": "Espoo",
+  "de": "Espoo",
+  "pt": "Espoo",
+  "ru": "Эспоо",
+  "zh": "埃斯波",
+  "id": "Espoo",
+  "tr": "Espoo",
+  "ur": "ایسپو"
  },
  "يوفاسكولا": {
   "en": "Jyväskylä"
@@ -15480,13 +15888,36 @@
   "en": "Tolyatti"
  },
  "أرخانغلسك": {
-  "en": "Arkhangelsk"
+  "en": "Arkhangelsk",
+  "fr": "Arkhangelsk",
+  "es": "Arcángel (Rusia)",
+  "de": "Archangelsk",
+  "pt": "Arcangel",
+  "ru": "Архангельск",
+  "zh": "阿尔汉格尔斯克",
+  "id": "Arkhangelsk",
+  "tr": "Arhangelsk",
+  "ur": "آرخانگلسک"
  },
  "أومسك": {
-  "en": "Omsk"
+  "en": "Omsk",
+  "fr": "Omsk",
+  "es": "Omsk",
+  "de": "Omsk",
+  "id": "Omsk"
  },
  "تشيليابنسك": {
-  "en": "Chelyabinsk"
+  "en": "Chelyabinsk",
+  "fr": "Tcheliabinsk",
+  "es": "Cheliábinsk",
+  "de": "Tscheljabinsk",
+  "pt": "Tcheliabinsk",
+  "ru": "Челябинск",
+  "zh": "車里雅賓斯克",
+  "hi": "चेल्याबिंस्क",
+  "id": "Chelyabinsk",
+  "tr": "Çelyabinsk",
+  "ur": "چیلیابنسک"
  },
  "يكاترينبورغ": {
   "en": "Yekaterinburg"
@@ -15504,7 +15935,16 @@
   "en": "Kursk"
  },
  "إيفانوفو": {
-  "en": "Ivanovo"
+  "en": "Ivanovo",
+  "fr": "Ivanovo",
+  "es": "Ivánovo",
+  "de": "Iwanowo",
+  "pt": "Ivanovo",
+  "ru": "Иваново",
+  "zh": "伊万诺沃",
+  "id": "Ivanovo",
+  "tr": "İvanovo",
+  "ur": "ایوانوو"
  },
  "مورمانسك": {
   "en": "Murmansk"
@@ -15516,7 +15956,16 @@
   "en": "Krasnodar"
  },
  "بارناول": {
-  "en": "Barnaul"
+  "en": "Barnaul",
+  "fr": "Barnaoul",
+  "es": "Barnaúl",
+  "de": "Barnaul",
+  "pt": "Barnaul",
+  "ru": "Барнаул",
+  "zh": "巴尔瑙尔",
+  "id": "Barnaul",
+  "tr": "Barnaul",
+  "ur": "بارناول"
  },
  "كورغان": {
   "en": "Kurgan"
@@ -15570,7 +16019,12 @@
   "de": "Nowotscherkassk"
  },
  "كالينينغراد": {
-  "en": "Kaliningrad"
+  "en": "Kaliningrad",
+  "fr": "Kaliningrad",
+  "es": "Kaliningrado",
+  "de": "Kaliningrad",
+  "hi": "कैलिनिनग्राद",
+  "id": "Kaliningrad"
  },
  "نوجينسك": {
   "en": "Noginsk",
@@ -15608,7 +16062,17 @@
   "en": "Jiangjunlu Subdistrict"
  },
  "ووهان": {
-  "en": "Wuhan"
+  "en": "Wuhan",
+  "fr": "Wuhan",
+  "es": "Wuhan",
+  "de": "Wuhan",
+  "pt": "Wuhan",
+  "ru": "Ухань",
+  "zh": "武汉市",
+  "hi": "वूहान",
+  "id": "Wuhan",
+  "tr": "Vuhan",
+  "ur": "ووہان"
  },
  "المقاطعة الشرقية، هونغ كونغ": {
   "en": "Eastern District"
@@ -16018,7 +16482,16 @@
   "en": "Vesoul"
  },
  "نويي-سور-سين": {
-  "en": "Neuilly-sur-Seine"
+  "en": "Neuilly-sur-Seine",
+  "fr": "Neuilly-sur-Seine",
+  "es": "Neuilly-sur-Seine",
+  "de": "Neuilly-sur-Seine",
+  "pt": "Neuilly-sur-Seine",
+  "ru": "Нёйи-сюр-Сен",
+  "zh": "塞纳河畔讷伊",
+  "id": "Neuilly-sur-Seine",
+  "tr": "Neuilly-sur-Seine",
+  "ur": "نوئی سور سین"
  },
  "بوبيني": {
   "en": "Bobigny"
@@ -16193,7 +16666,16 @@
   "en": "Nevers"
  },
  "بورغ أون بريس": {
-  "en": "Bourg-en-Bresse"
+  "en": "Bourg-en-Bresse",
+  "fr": "Bourg-en-Bresse",
+  "es": "Bourg-en-Bresse",
+  "de": "Bourg-en-Bresse",
+  "pt": "Bourg-en-Bresse",
+  "ru": "Бурк-ан-Брес",
+  "zh": "布雷斯地区布尔格",
+  "id": "Bourg-en-Bresse",
+  "tr": "Bourg-en-Bresse",
+  "ur": "بوغ-اں-بغیس"
  },
  "بوردو": {
   "en": "Bordeaux",
@@ -16261,10 +16743,27 @@
   "en": "Beaune"
  },
  "أوكسار": {
-  "en": "Auxerre"
+  "en": "Auxerre",
+  "fr": "Auxerre",
+  "es": "Auxerre",
+  "de": "Auxerre",
+  "pt": "Auxerre",
+  "ru": "Осер",
+  "zh": "欧塞尔",
+  "id": "Auxerre",
+  "tr": "Auxerre",
+  "ur": "اگزر"
  },
  "نيويلي سور مارني": {
-  "en": "Neuilly-sur-Marne"
+  "en": "Neuilly-sur-Marne",
+  "fr": "Neuilly-sur-Marne",
+  "es": "Neuilly-sur-Marne",
+  "de": "Neuilly-sur-Marne",
+  "pt": "Neuilly-sur-Marne",
+  "ru": "Нёйи-сюр-Марн",
+  "zh": "马恩河畔讷伊",
+  "id": "Neuilly-sur-Marne",
+  "tr": "Neuilly-sur-Marne"
  },
  "مورلي": {
   "en": "Morlaix"
@@ -16374,7 +16873,15 @@
   "en": "Brest"
  },
  "متز": {
-  "en": "Metz"
+  "en": "Metz",
+  "fr": "Metz",
+  "es": "Metz",
+  "de": "Metz",
+  "pt": "Metz",
+  "ru": "Мец",
+  "id": "Metz",
+  "tr": "Metz",
+  "ur": "میتز"
  },
  "شارتر": {
   "en": "Chartres"
@@ -16479,7 +16986,16 @@
   "en": "Saint-Pierre"
  },
  "مشكون": {
-  "en": "Mâcon"
+  "en": "Mâcon",
+  "fr": "Mâcon",
+  "es": "Mâcon",
+  "de": "Mâcon",
+  "pt": "Mâcon",
+  "ru": "Макон",
+  "zh": "马孔",
+  "id": "Macon",
+  "tr": "Mâcon",
+  "ur": "میکون"
  },
  "الدائرة الثامنة في باريس": {
   "en": "8th arrondissement of Paris"
@@ -16700,7 +17216,17 @@
   "en": "Bandırma"
  },
  "ولاية بالي قصر": {
-  "en": "Balıkesir Province"
+  "en": "Balıkesir Province",
+  "fr": "Balıkesir (province)",
+  "es": "Provincia de Balıkesir",
+  "de": "Balıkesir (Provinz)",
+  "pt": "Balequessir (província)",
+  "ru": "Балыкесир (ил)",
+  "zh": "巴勒克埃西尔省",
+  "hi": "बालिकेसिर प्रांत",
+  "id": "Provinsi Balıkesir",
+  "tr": "Balıkesir (il)",
+  "ur": "صوبہ بالق اسیر"
  },
  "بابرت": {
   "en": "Bayburt"
@@ -16751,7 +17277,16 @@
   "en": "Yenimahalle district"
  },
  "عين تاب": {
-  "en": "Gaziantep"
+  "en": "Gaziantep",
+  "fr": "Gaziantep",
+  "es": "Gaziantep",
+  "de": "Gaziantep",
+  "pt": "Gaziantepe",
+  "ru": "Газиантеп",
+  "zh": "加濟安泰普",
+  "id": "Gaziantep",
+  "tr": "Gaziantep",
+  "ur": "غازی انتیپ"
  },
  "كونان (بالي قصر)": {
   "en": "Gönen"
@@ -16786,7 +17321,17 @@
   "en": "Isparta"
  },
  "إزمير": {
-  "en": "İzmir"
+  "en": "İzmir",
+  "fr": "Izmir",
+  "es": "Esmirna",
+  "de": "Izmir",
+  "pt": "Esmirna",
+  "ru": "Измир",
+  "zh": "伊兹密尔",
+  "hi": "इज़मिर",
+  "id": "İzmir",
+  "tr": "İzmir",
+  "ur": "ازمیر"
  },
  "قيصرية": {
   "en": "Kayseri"
@@ -16934,7 +17479,12 @@
   "en": "Maltepe"
  },
  "ولاية أنطالية": {
-  "en": "Antalya Province"
+  "en": "Antalya Province",
+  "fr": "Antalya (province)",
+  "es": "Provincia de Antalya",
+  "de": "Antalya (Provinz)",
+  "hi": "अन्ताल्या",
+  "id": "Provinsi Antalya"
  },
  "ولاية سمسون": {
   "en": "Samsun Province"
@@ -17317,7 +17867,17 @@
   "en": "Herne"
  },
  "درسدن": {
-  "en": "Dresden"
+  "en": "Dresden",
+  "fr": "Dresde",
+  "es": "Dresde",
+  "de": "Dresden",
+  "pt": "Dresden",
+  "ru": "Дрезден",
+  "zh": "德累斯顿",
+  "hi": "ड्रेसडेन",
+  "id": "Dresden",
+  "tr": "Dresden",
+  "ur": "ڈریسڈن"
  },
  "فرايبورغ": {
   "en": "Freiburg im Breisgau"
@@ -17469,7 +18029,11 @@
   "en": "Bad Mergentheim"
  },
  "أونا": {
-  "en": "Unna"
+  "en": "Unna",
+  "fr": "Groupe ONA",
+  "es": "Groupe ONA",
+  "de": "ONA Group",
+  "ur": "او این اے گروپ"
  },
  "غوبينغن": {
   "en": "Göppingen"
@@ -17506,7 +18070,17 @@
   "en": "Marburg"
  },
  "لايبزيغ": {
-  "en": "Leipzig"
+  "en": "Leipzig",
+  "fr": "Leipzig",
+  "es": "Leipzig",
+  "de": "Leipzig",
+  "pt": "Leipzig",
+  "ru": "Лейпциг",
+  "zh": "莱比锡",
+  "hi": "लाइपत्सिग",
+  "id": "Leipzig",
+  "tr": "Leipzig",
+  "ur": "لائپزش"
  },
  "تورجاو": {
   "en": "Torgau"
@@ -18295,7 +18869,17 @@
   "en": "Amathole District Municipality"
  },
  "مبومالانجا": {
-  "en": "Mpumalanga"
+  "en": "Mpumalanga",
+  "fr": "Mpumalanga",
+  "es": "Provincia de Mpumalanga",
+  "de": "Mpumalanga",
+  "pt": "Mepumalanga",
+  "ru": "Мпумаланга",
+  "zh": "姆普马兰加省",
+  "hi": "अमपूमलांगा प्रान्त",
+  "id": "Mpumalanga",
+  "tr": "Mpumalanga",
+  "ur": "امپومالانگا"
  },
  "بيترماريتزبرغ": {
   "en": "Pietermaritzburg"
@@ -18307,7 +18891,17 @@
   "en": "City of Tshwane Metropolitan Municipality"
  },
  "كوازولو ناتال": {
-  "en": "Zululand District Municipality"
+  "en": "KwaZulu-Natal",
+  "fr": "KwaZulu-Natal",
+  "es": "KwaZulu-Natal",
+  "de": "KwaZulu-Natal",
+  "pt": "Cuazulo-Natal",
+  "ru": "Квазулу-Натал",
+  "zh": "夸祖魯-納塔爾省",
+  "hi": "क्वाज़ूलू-नताल",
+  "id": "KwaZulu-Natal",
+  "tr": "KwaZulu-Natal",
+  "ur": "کوازولو ناتال"
  },
  "جرميستون": {
   "en": "Germiston"
