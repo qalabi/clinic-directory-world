@@ -142,7 +142,7 @@ def fix_head(html, page, lang):
 def runtime(html, page, lang):
     data = json.dumps(cat[lang], ensure_ascii=False).replace('</', '<\\/')
     boot = ('<script>window.CLN_FIXED_LANG=%s;window.CLN_DICT=%s;</script>'
-            '<script src="%s/clinic-lang.js?v=18" defer></script>') % (json.dumps(lang), data, BASE)
+            '<script src="%s/clinic-lang.js?v=19" defer></script>') % (json.dumps(lang), data, BASE)
     redirect = ("<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);"
                 "if(m&&m[1]!=='%s'){var p=location.pathname.split('/').pop()||'index.html';"
                 "var b='%s/';location.replace(b+(m[1]==='ar'?'':(m[1]==='en'?p.replace(/\\.html$/,'-en.html'):m[1]+'/'+p))+location.hash);}})();</script>") % (lang, BASE)

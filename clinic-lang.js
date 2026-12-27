@@ -28,6 +28,10 @@
     if (d > 3) return t;  /* حاجز ضد أي عودية لا نهائية */
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
+    /* سطر ساعات العمل المركّب: بيفضل فيه «بتاريخ» وسط نص فرنسي */
+    if (/بتاريخ\s+\d{4}-\d{2}-\d{2}/.test(k) && /(Horaires|Page de l)/.test(k)) {
+      return lead + k.replace(/بتاريخ\s+(\d{4}-\d{2}-\d{2})/g, 'daté du $1') + trail;
+    }
     if (v !== undefined) return lead + v.replace(/^1 établissements/, '1 établissement') + trail;
     /* شرطة في الأول: «— الهوية وكلمات المرور» (جزء تاني من سطر مركّب) */
     var leadDash = /^([—–])\s*(.+)$/.exec(k);

@@ -186,6 +186,25 @@
   "مفيش تقييمات منشورة. التقييم بيتبعت وبيتراجع قبل النشر، وبننشر بس اللي نقدر نتأكد إنه من مريض حقيقي. مفيش نجوم ولا أرقام مخترعة.": "Aucun avis publié. Les avis sont envoyés puis relus avant publication, et nous ne publions que ce dont nous pouvons vérifier qu'il vient d'un vrai patient. Pas d'étoiles ni de chiffres inventés.",
   "بتاريخ": "daté du",
   "من": "de",
-  "حسب": "selon"
+  "حسب": "selon",
+  "عيادة": "Clinique",
+  "مختبر": "Laboratoire",
+  "مركز": "Centre",
+  "أورام": "Oncologie",
+  "صحة نفسية": "Santé mentale",
+  "تقويم الأسنان": "Orthodontie",
+  "غير مصنّف": "Non classé",
+  "الكل": "Tout",
+  "المدينة": "Ville",
+  "كل المدن": "Toutes les villes",
+  "مختبرات متحقق منها": "Laboratoires vérifiés",
+  "دولة فيها بيانات": "pays avec données",
+  "التغطية، بالمكشوف": "La couverture, en clair",
+  "مفيش سعر ولا تقييم مخترع:": "Aucun prix ni note inventés :",
+  "{0} إحداثيات": "{0} coordonnées",
+  "{0} رقم هاتف": "{0} numéros de téléphone",
+  "{0} منشأة في {1} دولة": "{0} établissements dans {1} pays",
+  "{0} منشأة في {1} دولة على نفس الصفحة، والفلتر بيشتغل عليهم كلهم.": "{0} établissements dans {1} pays sur la même page, et le filtre agit sur tous.",
+  "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Chaque ligne a un lien source et une date de dernière vérification — aucun établissement n'est décrit sans source."
  }
 }
