@@ -28,7 +28,7 @@
     if (d > 3) return t;  /* حاجز ضد أي عودية لا نهائية */
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
-    if (v !== undefined) return lead + v + trail;
+    if (v !== undefined) return lead + v.replace(/^1 établissements/, '1 établissement') + trail;
     /* شرطة في الأول: «— الهوية وكلمات المرور» (جزء تاني من سطر مركّب) */
     var leadDash = /^([—–])\s*(.+)$/.exec(k);
     if (leadDash) {

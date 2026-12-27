@@ -52,7 +52,31 @@ def _lookup(chunk, table):
     key = ' '.join(raw.split())
     v = table.get(key)
     if v is None:
+        # قوالب فيها أرقام: «{0} منشأة» ← «{0} établissements»
+        for tk, tv in table.items():
+            if '{' not in tk:
+                continue
+            segs = re.split(r'(\{\d+\})', tk)
+            rx = ''
+            names = []
+            for seg in segs:
+                if re.match(r'^\{\d+\}$', seg):
+                    rx += r'([\d,.\u0660-\u0669]+)'
+                    names.append(int(seg[1:-1]))
+                else:
+                    rx += re.escape(seg)
+            m = re.match('^' + rx + '$', key)
+            if m:
+                vals = list(m.groups())
+                out = tv
+                for i, val in enumerate(vals):
+                    out = out.replace('{%d}' % names[i], val)
+                if out.startswith('1 établissements'):
+                    out = out.replace('1 établissements', '1 établissement', 1)
+                return lead + out + trail
         return raw
+    if v.startswith('1 établissements'):
+        v = v.replace('1 établissements', '1 établissement', 1)
     return lead + v + trail
 
 
@@ -118,7 +142,7 @@ def fix_head(html, page, lang):
 def runtime(html, page, lang):
     data = json.dumps(cat[lang], ensure_ascii=False).replace('</', '<\\/')
     boot = ('<script>window.CLN_FIXED_LANG=%s;window.CLN_DICT=%s;</script>'
-            '<script src="%s/clinic-lang.js?v=17" defer></script>') % (json.dumps(lang), data, BASE)
+            '<script src="%s/clinic-lang.js?v=18" defer></script>') % (json.dumps(lang), data, BASE)
     redirect = ("<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);"
                 "if(m&&m[1]!=='%s'){var p=location.pathname.split('/').pop()||'index.html';"
                 "var b='%s/';location.replace(b+(m[1]==='ar'?'':(m[1]==='en'?p.replace(/\\.html$/,'-en.html'):m[1]+'/'+p))+location.hash);}})();</script>") % (lang, BASE)
