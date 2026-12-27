@@ -105,8 +105,7 @@ def _lookup(chunk, table, lang=None):
             if key.startswith(_pre):
                 rest = key[len(_pre):]
                 rest2 = _lookup(rest, table, lang).strip()
-                if rest2 == rest and re.search(r'[\u0600-\u06FF]', rest):
-                    return raw  # المدينة عربية ومش مترجمة → السطر يفضل عربي كامل (مفيش خلط)
+                # النوع بيترجم دايمًا حتى لو باقي السطر لسه عربي — الاتساق أهم من الجمال
                 return lead + _rep + rest2 + trail
         # عنوان · اسم دولة  →  نترجم اسم الدولة بس (العنوان نفسه يفضل زي ما هو)
         ADDR_SUFFIX = re.match(r'^(.+?) · ([\u0600-\u06FF][^·]*)$', key)
