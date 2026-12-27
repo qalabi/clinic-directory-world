@@ -182,5 +182,12 @@
  "{0} رقم هاتف": "{0} phone numbers",
  "{0} منشأة في {1} دولة": "{0} facilities in {1} countries",
  "المحافظة": "Region",
- "التخصص": "Specialty"
+ "التخصص": "Specialty",
+ "{0} رقم هاتف جاهز للاتصال بضغطة من الموبايل.": "{0} phone numbers, ready to call in one tap from a phone.",
+ "مفيش سعر ولا تقييم مخترع: اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "No invented price or rating: anything not published is marked “not published” instead of a guess.",
+ "من بيانات مفتوحة (Wikidata CC0)": "from open data (Wikidata CC0)",
+ "على نفس الصفحة، والفلتر بيشتغل عليهم كلهم.": "on the same page, and the filter works on all of them.",
+ "جاهز للاتصال بضغطة من الموبايل.": "ready to call in one tap from a phone.",
+ "اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "anything not published is marked “not published” instead of a guess.",
+ "— مفيش منشأة مكتوبة من غير مصدر.": "— no facility is described without a source."
 }

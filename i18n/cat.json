@@ -209,6 +209,13 @@
   "الدولة": "Pays",
   "المحافظة": "Région",
   "المنطقة": "Zone",
-  "التخصص": "Spécialité"
+  "التخصص": "Spécialité",
+  "{0} رقم هاتف جاهز للاتصال بضغطة من الموبايل.": "{0} numéros de téléphone, prêts à appeler en un geste depuis le mobile.",
+  "مفيش سعر ولا تقييم مخترع: اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "Aucun prix ni note inventés : ce qui n'est pas publié porte la mention « non publiée » au lieu d'une supposition.",
+  "من بيانات مفتوحة (Wikidata CC0)": "à partir de données ouvertes (Wikidata CC0)",
+  "على نفس الصفحة، والفلتر بيشتغل عليهم كلهم.": "sur la même page, et le filtre agit sur tous.",
+  "جاهز للاتصال بضغطة من الموبايل.": "prêts à appeler en un geste depuis le mobile.",
+  "اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "ce qui n'est pas publié porte la mention « non publiée » au lieu d'une supposition.",
+  "— مفيش منشأة مكتوبة من غير مصدر.": "— aucun établissement n'est décrit sans source."
  }
 }

@@ -51,6 +51,12 @@ def link_target(name, lang):
 TAG = re.compile(r'<[^>]*>')
 
 
+PREFIX = [
+    ('مستشفى · ', 'Hôpital · '), ('عيادة · ', 'Clinique · '), ('مركز · ', 'Centre · '),
+    ('مختبر · ', 'Laboratoire · '), ('صيدلية · ', 'Pharmacie · '),
+]
+
+
 def _lookup(chunk, table):
     """يترجم نص عقدة كاملة (بعد توحيد المسافات) — مش استبدال جزئي جوه الكلمة."""
     raw = chunk
@@ -61,8 +67,16 @@ def _lookup(chunk, table):
     key = ' '.join(raw.split())
     v = table.get(key)
     if v is None:
+        for _pre, _rep in PREFIX:
+            if key.startswith(_pre):
+                rest = key[len(_pre):]
+                rest2 = _lookup(rest, table).strip()
+                if rest2 == rest and re.search(r'[\u0600-\u06FF]', rest):
+                    return raw  # المدينة عربية ومش مترجمة → السطر يفضل عربي كامل (مفيش خلط)
+                return lead + _rep + rest2 + trail
+    if v is None:
         # قوالب فيها أرقام: «{0} منشأة» ← «{0} établissements»
-        for tk, tv in table.items():
+        for tk, tv in sorted(table.items(), key=lambda kv: -len(kv[0])):
             if '{' not in tk:
                 continue
             segs = re.split(r'(\{\d+\})', tk)
@@ -70,7 +84,7 @@ def _lookup(chunk, table):
             names = []
             for seg in segs:
                 if re.match(r'^\{\d+\}$', seg):
-                    rx += r'([\d,.\u0660-\u0669]+)'
+                    rx += r'(.+?)'
                     names.append(int(seg[1:-1]))
                 else:
                     rx += re.escape(seg)
