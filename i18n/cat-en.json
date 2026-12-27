@@ -402,5 +402,11 @@
  "طبقة": "Tabaqa",
  "الصفحة دي مش موجودة": "This page does not exist",
  "يمكن الرابط اتغيّر أو فيه خطأ في الكتابة.": "The link may have changed, or there is a typing error.",
- "الرجوع للعيادات": "Back to the clinics"
+ "الرجوع للعيادات": "Back to the clinics",
+ "مريض أو زائر": "Patient or visitor",
+ "غير ذلك": "Other",
+ "تصحيح بيانات": "Correct data",
+ "إضافة ساعات العمل": "Add opening hours",
+ "إضافة تخصصات وأسعار من عندنا": "Add specialties and prices supplied by us",
+ "إزالة الملف": "Remove the listing"
 }
