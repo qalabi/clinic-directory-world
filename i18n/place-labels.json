@@ -1,0 +1,2770 @@
+{
+"إنديانا": {
+"en": "Indiana",
+"fr": "Indiana"
+},
+"نيوساوث ويلز": {
+"en": "New South Wales",
+"fr": "Nouvelle-Galles du Sud"
+},
+"مدينة مكسيكو": {
+"en": "Mexico City",
+"fr": "Mexico"
+},
+"فيينا": {
+"en": "Vienna",
+"fr": "Vienne (Autriche)"
+},
+"كوينزلاند": {
+"en": "Queensland",
+"fr": "Queensland"
+},
+"بوينس آيرس": {
+"en": "Buenos Aires",
+"fr": "Province de Buenos Aires"
+},
+"دبلن": {
+"en": "Dublin",
+"fr": "Dublin"
+},
+"إسطنبول": {
+"en": "Istanbul",
+"fr": "Istanbul"
+},
+"ولاية أبيا": {
+"en": "Abia State",
+"fr": "Abia"
+},
+"ليمبوبو": {
+"en": "Limpopo",
+"fr": "Limpopo (province)"
+},
+"تورنتو": {
+"en": "Toronto",
+"fr": "Toronto"
+},
+"سول": {
+"en": "Seoul",
+"fr": "Séoul"
+},
+"هلسنكي": {
+"en": "Helsinki",
+"fr": "Helsinki"
+},
+"أنقرة": {
+"en": "Ankara",
+"fr": "Ankara"
+},
+"سانت بطرسبرغ": {
+"en": "Saint Petersburg",
+"fr": "Saint-Pétersbourg"
+},
+"ساو باولو": {
+"en": "São Paulo",
+"fr": "São Paulo"
+},
+"بلدية أثينا": {
+"en": "Athens Municipality",
+"fr": "Athènes"
+},
+"الولاية الحرة": {
+"en": "Free State",
+"fr": "État libre"
+},
+"دكا": {
+"en": "Dhaka",
+"fr": "Dacca"
+},
+"روما": {
+"en": "Rome",
+"fr": "Rome"
+},
+"فكتوريا": {
+"en": "Victoria",
+"fr": "Victoria"
+},
+"مدريد": {
+"en": "Madrid",
+"fr": "Madrid"
+},
+"موسكو": {
+"en": "Moscow",
+"fr": "Moscou"
+},
+"إقليم البلاتو": {
+"en": "Plateaux Region",
+"fr": "Plateaux Region"
+},
+"صوفيا": {
+"en": "Sofia",
+"fr": "Sofia"
+},
+"أبوجا": {
+"en": "Abuja",
+"fr": "Abuja"
+},
+"مدينة هو تشي منه": {
+"en": "Ho Chi Minh City",
+"fr": "Hô Chi Minh-Ville"
+},
+"ميلانو": {
+"en": "Milan",
+"fr": "Milan"
+},
+"إقليم أوكلاند": {
+"en": "Auckland Region",
+"fr": "Auckland (région)"
+},
+"بوخارست": {
+"en": "Bucharest",
+"fr": "Bucarest"
+},
+"الشمالية الغربية": {
+"en": "North West",
+"fr": "Northwest"
+},
+"غوانزو": {
+"en": "Guangzhou",
+"fr": "Canton (Chine)"
+},
+"بلدية كوبنهاغن": {
+"en": "Copenhagen Municipality",
+"fr": "Commune de Copenhague"
+},
+"سورابايا": {
+"en": "Surabaya",
+"fr": "Surabaya"
+},
+"بنغالور": {
+"en": "Bengaluru",
+"fr": "Bangalore"
+},
+"ريو دي جانيرو": {
+"en": "Rio de Janeiro",
+"fr": "Rio de Janeiro"
+},
+"ألبرتا": {
+"en": "Alberta",
+"fr": "Alberta"
+},
+"كراجي": {
+"en": "Karachi",
+"fr": "Karachi"
+},
+"وارسو": {
+"en": "Warsaw",
+"fr": "Varsovie"
+},
+"بانكوك": {
+"en": "Bangkok",
+"fr": "Bangkok"
+},
+"لاهور": {
+"en": "Lahore",
+"fr": "Lahore"
+},
+"هانوي": {
+"en": "Hanoi",
+"fr": "Hanoï"
+},
+"ملبورن": {
+"en": "Melbourne",
+"fr": "Melbourne"
+},
+"طهران": {
+"en": "Tehran",
+"fr": "Téhéran"
+},
+"سالفادور": {
+"en": "Salvador",
+"fr": "Salvador (homonymie)"
+},
+"مونتريال": {
+"en": "Montreal",
+"fr": "Montréal"
+},
+"أونتاريو": {
+"en": "Ontario",
+"fr": "Ontario"
+},
+"القدس": {
+"en": "Jerusalem",
+"fr": "Jérusalem"
+},
+"بلدية أوسلو": {
+"en": "Oslo Municipality",
+"fr": "Oslo"
+},
+"SWIS Region": {
+"en": "SWIS Region",
+"fr": "SWIS Region"
+},
+"بكين": {
+"en": "Beijing",
+"fr": "Pékin"
+},
+"تل أبيب": {
+"en": "Tel Aviv",
+"fr": "Tel Aviv-Jaffa"
+},
+"أمستردام": {
+"en": "Amsterdam",
+"fr": "Amsterdam"
+},
+"بلدية ستوكهولم": {
+"en": "Stockholm Municipality",
+"fr": "Stockholm (commune)"
+},
+"برشلونة": {
+"en": "Barcelona",
+"fr": "Barcelone"
+},
+"وسط جاكرتا": {
+"en": "Central Jakarta",
+"fr": "Jakarta-Centre"
+},
+"تشيناي": {
+"en": "Chennai",
+"fr": "Madras"
+},
+"لاغوس": {
+"en": "Lagos",
+"fr": "Lagos"
+},
+"أترخت": {
+"en": "Utrecht",
+"fr": "Utrecht"
+},
+"Golfe 4": {
+"en": "Golfe 4",
+"fr": "Golfe 4"
+},
+"Golfe 1": {
+"en": "Golfe 1",
+"fr": "Golfe 1"
+},
+"تونس": {
+"en": "Tunis",
+"fr": "Tunisia"
+},
+"بيلو هوريزونتي": {
+"en": "Belo Horizonte",
+"fr": "Belo Horizonte"
+},
+"فورتاليزا": {
+"en": "Fortaleza",
+"fr": "Fortaleza"
+},
+"القاهرة": {
+"en": "Cairo",
+"fr": "Le Caire"
+},
+"بندة آجة": {
+"en": "Banda Aceh",
+"fr": "Banda Aceh"
+},
+"الإقليم البحري": {
+"en": "Maritime",
+"fr": "Maritime"
+},
+"Agoé-Nyivé 1": {
+"en": "Agoé-Nyivé 1",
+"fr": "Agoé-Nyivé 1"
+},
+"أستراليا الغربية": {
+"en": "Western Australia",
+"fr": "Australie-Occidentale"
+},
+"نوفا سكوشا": {
+"en": "Nova Scotia",
+"fr": "Nouvelle-Écosse"
+},
+"الإسكندرية": {
+"en": "Alexandria",
+"fr": "Alexandrie"
+},
+"كلكتا": {
+"en": "Kolkata",
+"fr": "Calcutta"
+},
+"نيو دلهي": {
+"en": "New Delhi",
+"fr": "New Delhi"
+},
+"مومباي": {
+"en": "Mumbai",
+"fr": "Bombay"
+},
+"ريغا": {
+"en": "Riga",
+"fr": "Riga"
+},
+"بيدغوشتش": {
+"en": "Bydgoszcz",
+"fr": "Bydgoszcz"
+},
+"بلغراد": {
+"en": "Belgrade",
+"fr": "Belgrade"
+},
+"الإقليم الأوسط": {
+"en": "Centrale Region",
+"fr": "Région Centre (homonymie)"
+},
+"Golfe 5": {
+"en": "Golfe 5",
+"fr": "Golfe 5"
+},
+"برن": {
+"en": "Bern",
+"fr": "Berne"
+},
+"كووبيو": {
+"en": "Kuopio",
+"fr": "Kuopio"
+},
+"كادونا": {
+"en": "Kaduna",
+"fr": "Kaduna"
+},
+"ولاية كادونا": {
+"en": "Kaduna State",
+"fr": "État de Kaduna"
+},
+"روتردام": {
+"en": "Rotterdam",
+"fr": "Rotterdam"
+},
+"كتمندو": {
+"en": "Kathmandu",
+"fr": "Katmandou"
+},
+"كيزون": {
+"en": "Quezon City",
+"fr": "Quezon City"
+},
+"الرياض": {
+"en": "Riyadh",
+"fr": "Riyad"
+},
+"إقليم السافانا": {
+"en": "Savanes Region",
+"fr": "Savanes Region"
+},
+"Kozah 1": {
+"en": "Kozah 1",
+"fr": "Kozah 1"
+},
+"غراتس": {
+"en": "Graz",
+"fr": "Graz"
+},
+"بريزبان": {
+"en": "Brisbane",
+"fr": "Brisbane"
+},
+"أنتويرب": {
+"en": "Antwerp",
+"fr": "Anvers"
+},
+"مدينة بروكسل": {
+"en": "Brussels",
+"fr": "Région de Bruxelles-Capitale"
+},
+"مانيتوبا": {
+"en": "Manitoba",
+"fr": "Manitoba"
+},
+"غواياكيل": {
+"en": "Guayaquil",
+"fr": "Guayaquil"
+},
+"باريس": {
+"en": "Paris",
+"fr": "Paris"
+},
+"Accra Metropolitan District": {
+"en": "Accra Metropolitan District",
+"fr": "District métropolitain d'Accra"
+},
+"حيفا": {
+"en": "Haifa",
+"fr": "Haïfa"
+},
+"District 6": {
+"en": "District 6",
+"fr": "District 6"
+},
+"نابولي": {
+"en": "Naples",
+"fr": "Naples"
+},
+"تورينو": {
+"en": "Turin",
+"fr": "Turin"
+},
+"يانغون": {
+"en": "Yangon",
+"fr": "Rangoun"
+},
+"جورج تاون": {
+"en": "George Town",
+"fr": "Georgetown"
+},
+"نيامي": {
+"en": "Niamey",
+"fr": "Niamey"
+},
+"كراكوف": {
+"en": "Kraków",
+"fr": "Cracovie"
+},
+"دمشق": {
+"en": "Damascus",
+"fr": "Damas"
+},
+"Golfe 3": {
+"en": "Golfe 3",
+"fr": "Golfe 3"
+},
+"روساريو": {
+"en": "Rosario",
+"fr": "Rosario"
+},
+"لينتس": {
+"en": "Linz",
+"fr": "Linz"
+},
+"جنوب أستراليا": {
+"en": "South Australia",
+"fr": "Australie-Méridionale"
+},
+"غابورون": {
+"en": "Gaborone",
+"fr": "Gaborone"
+},
+"هانغتشو": {
+"en": "Hangzhou",
+"fr": "Hangzhou"
+},
+"سان خوسيه": {
+"en": "San José",
+"fr": "San José"
+},
+"محافظة القاهرة": {
+"en": "Cairo Governorate",
+"fr": "Gouvernorat du Caire"
+},
+"ميورقة": {
+"en": "Palma",
+"fr": "Palma (homonymie)"
+},
+"أولو": {
+"en": "Oulu",
+"fr": "Oulu"
+},
+"توركو": {
+"en": "Turku",
+"fr": "Turku"
+},
+"Thessaloniki Municipality": {
+"en": "Thessaloniki Municipality",
+"fr": "Dème de Thessalonique"
+},
+"لوكسوماوي": {
+"en": "Lhokseumawe",
+"fr": "Lhokseumawe"
+},
+"جنوب جاكرتا": {
+"en": "South Jakarta",
+"fr": "Jakarta-Sud"
+},
+"ساماريندا": {
+"en": "Samarinda",
+"fr": "Samarinda"
+},
+"البندقية": {
+"en": "Venice",
+"fr": "Venise"
+},
+"عَمَّان": {
+"en": "Amman",
+"fr": "Amman"
+},
+"بوسان": {
+"en": "Busan",
+"fr": "Pusan"
+},
+"بيروت": {
+"en": "Beirut",
+"fr": "Beyrouth"
+},
+"ولاية آدماوة": {
+"en": "Adamawa State",
+"fr": "État d'Adamawa"
+},
+"مدينة كرايستشيرش": {
+"en": "Christchurch City",
+"fr": "Christchurch"
+},
+"ليما": {
+"en": "Lima",
+"fr": "Lima"
+},
+"جدة": {
+"en": "Jeddah",
+"fr": "Djeddah"
+},
+"Tchaoudjo 1": {
+"en": "Tchaoudjo 1",
+"fr": "Tchaoudjo 1"
+},
+"Golfe 7": {
+"en": "Golfe 7",
+"fr": "Golfe 7"
+},
+"قوناق": {
+"en": "Konak",
+"fr": "Konak"
+},
+"كامبالا": {
+"en": "Kampala",
+"fr": "Kampala"
+},
+"مونتفيدو": {
+"en": "Montevideo",
+"fr": "Montevideo"
+},
+"دبي": {
+"en": "Dubai",
+"fr": "Dubaï (ville)"
+},
+"بورتو أليغري": {
+"en": "Porto Alegre",
+"fr": "Porto Alegre"
+},
+"أوتاوا": {
+"en": "Ottawa",
+"fr": "Ottawa"
+},
+"كالغاري": {
+"en": "Calgary",
+"fr": "Calgary"
+},
+"إدمونتون": {
+"en": "Edmonton",
+"fr": "Edmonton"
+},
+"هاميلتون": {
+"en": "Hamilton",
+"fr": "Hamilton"
+},
+"تشنغتشو": {
+"en": "Zhengzhou",
+"fr": "Zhengzhou"
+},
+"هيدلبرغ": {
+"en": "Heidelberg",
+"fr": "Heidelberg"
+},
+"Aarhus Municipality": {
+"en": "Aarhus Municipality",
+"fr": "Aarhus (commune)"
+},
+"مالقة": {
+"en": "Málaga",
+"fr": "Malaga"
+},
+"بلنسية": {
+"en": "Valencia",
+"fr": "Valence (Espagne)"
+},
+"تولوز": {
+"en": "Toulouse",
+"fr": "Toulouse"
+},
+"برمنغهام": {
+"en": "Birmingham",
+"fr": "Birmingham"
+},
+"إقليم أكرا الكبرى": {
+"en": "Greater Accra Region",
+"fr": "Région du Grand Accra"
+},
+"كوماسي": {
+"en": "Kumasi",
+"fr": "Kumasi"
+},
+"أكرا": {
+"en": "Accra",
+"fr": "Accra"
+},
+"مالانغ": {
+"en": "Malang",
+"fr": "Malang"
+},
+"كورك": {
+"en": "Cork",
+"fr": "Cork (homonymie)"
+},
+"شيراز": {
+"en": "Shiraz",
+"fr": "Chiraz"
+},
+"فوكوكا": {
+"en": "Fukuoka",
+"fr": "Fukuoka"
+},
+"كوالالمبور": {
+"en": "Kuala Lumpur",
+"fr": "Kuala Lumpur"
+},
+"ولاية دلتا": {
+"en": "Delta State",
+"fr": "État du Delta"
+},
+"ولاية إيمو": {
+"en": "Imo State",
+"fr": "État d'Imo"
+},
+"فروتسواف": {
+"en": "Wrocław",
+"fr": "Wrocław"
+},
+"بوزنان": {
+"en": "Poznań",
+"fr": "Poznań"
+},
+"نيجني نوفغورود": {
+"en": "Nizhny Novgorod",
+"fr": "Nijni Novgorod"
+},
+"Golfe 6": {
+"en": "Golfe 6",
+"fr": "Golfe 6"
+},
+"الفاتح": {
+"en": "Fatih",
+"fr": "Fatih (district)"
+},
+"أبو ظبي": {
+"en": "Abu Dhabi",
+"fr": "Abou Dabi (ville)"
+},
+"خنت": {
+"en": "Ghent",
+"fr": "Gand"
+},
+"لييج": {
+"en": "Liège",
+"fr": "Liège"
+},
+"بوجومبورا": {
+"en": "Bujumbura",
+"fr": "Bujumbura"
+},
+"المقاطعة المركزية": {
+"en": "Central District",
+"fr": "District central"
+},
+"مينسك": {
+"en": "Minsk",
+"fr": "Minsk"
+},
+"نيو برانزويك": {
+"en": "New Brunswick",
+"fr": "Nouveau-Brunswick"
+},
+"بروفيدنسيا": {
+"en": "Providencia",
+"fr": "Providencia"
+},
+"هونغ كونغ": {
+"en": "Hong Kong",
+"fr": "Hong Kong"
+},
+"تشونغتشينغ": {
+"en": "Chongqing",
+"fr": "Chongqing"
+},
+"فوزهو": {
+"en": "Fuzhou",
+"fr": "Fuzhou"
+},
+"بوغوتا": {
+"en": "Bogotá",
+"fr": "Bogota"
+},
+"براغ": {
+"en": "Prague",
+"fr": "Prague"
+},
+"بورسعيد": {
+"en": "Port Said",
+"fr": "Port-Saïd"
+},
+"أديس أبابا": {
+"en": "Addis Ababa",
+"fr": "Addis-Abeba"
+},
+"Budapest District XII": {
+"en": "Budapest District XII",
+"fr": "Budapest District XII"
+},
+"حيدر آباد": {
+"en": "Hyderabad",
+"fr": "Hyderabad"
+},
+"بونه": {
+"en": "Pune",
+"fr": "Pune"
+},
+"District 1": {
+"en": "District 1",
+"fr": "District 1"
+},
+"فلورنسا": {
+"en": "Florence",
+"fr": "Florence"
+},
+"بولونيا": {
+"en": "Bologna",
+"fr": "Bologne"
+},
+"ميناتو": {
+"en": "Minato",
+"fr": "Minato"
+},
+"أوتا": {
+"en": "Ota",
+"fr": "Ota"
+},
+"ناغويا": {
+"en": "Nagoya",
+"fr": "Nagoya"
+},
+"نيروبي": {
+"en": "Nairobi",
+"fr": "Nairobi"
+},
+"بنوم بنه": {
+"en": "Phnom Penh",
+"fr": "Phnom Penh"
+},
+"ايكاتيبيك دي موريلوس": {
+"en": "Ecatepec de Morelos Municipality",
+"fr": "Ecatepec de Morelos"
+},
+"ماستريخت": {
+"en": "Maastricht",
+"fr": "Maastricht"
+},
+"البنجاب": {
+"en": "Punjab",
+"fr": "Pendjab"
+},
+"نابلس": {
+"en": "Nablus",
+"fr": "Naplouse"
+},
+"Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória": {
+"en": "Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória",
+"fr": "Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória"
+},
+"تيميشوارا": {
+"en": "Timișoara",
+"fr": "Timișoara"
+},
+"نوفوسيبيرسك": {
+"en": "Novosibirsk",
+"fr": "Novossibirsk"
+},
+"سامارا": {
+"en": "Samara",
+"fr": "Samara"
+},
+"باراماريبو": {
+"en": "Paramaribo",
+"fr": "Paramaribo"
+},
+"Nai Mueang": {
+"en": "Nai Mueang",
+"fr": "Nai Mueang"
+},
+"أسكدار": {
+"en": "Üsküdar",
+"fr": "Üsküdar"
+},
+"بريتوريا": {
+"en": "Pretoria",
+"fr": "Pretoria"
+},
+"ديربان": {
+"en": "Durban",
+"fr": "Durban"
+},
+"يريفان": {
+"en": "Yerevan",
+"fr": "Erevan"
+},
+"سالزبورغ": {
+"en": "Salzburg",
+"fr": "Salzbourg"
+},
+"كورتريك": {
+"en": "Kortrijk",
+"fr": "Courtrai"
+},
+"بروج": {
+"en": "Bruges",
+"fr": "Bruges"
+},
+"المقاطعة الجنوب شرقية": {
+"en": "South-East District",
+"fr": "South-East District"
+},
+"فانكوفر": {
+"en": "Vancouver",
+"fr": "Vancouver"
+},
+"لندن": {
+"en": "London",
+"fr": "Londres"
+},
+"كبك": {
+"en": "Quebec",
+"fr": "Québec"
+},
+"بازل": {
+"en": "Basel",
+"fr": "Bâle"
+},
+"كانتون غراوبوندن": {
+"en": "Canton of the Grisons",
+"fr": "Canton des Grisons"
+},
+"Independencia": {
+"en": "Independencia",
+"fr": "Independencia"
+},
+"شانغهاي": {
+"en": "Shanghai",
+"fr": "Shanghai"
+},
+"هايكو": {
+"en": "Haikou",
+"fr": "Haikou"
+},
+"بوتسدام": {
+"en": "Potsdam",
+"fr": "Potsdam"
+},
+"فرانكفورت": {
+"en": "Frankfurt",
+"fr": "Francfort-sur-le-Main"
+},
+"نورنبرغ": {
+"en": "Nuremberg",
+"fr": "Nuremberg"
+},
+"تامبيري": {
+"en": "Tampere",
+"fr": "Tampere"
+},
+"فآسا": {
+"en": "Vaasa",
+"fr": "Vaasa"
+},
+"الدائرة الرابعة عشرة في باريس": {
+"en": "14th arrondissement of Paris",
+"fr": "14e arrondissement de Paris"
+},
+"Amarusio Municipality": {
+"en": "Amarusio Municipality",
+"fr": "Amarusio Municipality"
+},
+"زغرب": {
+"en": "Zagreb",
+"fr": "Zagreb"
+},
+"ميدان": {
+"en": "Medan",
+"fr": "Medan"
+},
+"باندونغ": {
+"en": "Bandung",
+"fr": "Bandung"
+},
+"بادنغ": {
+"en": "Padang",
+"fr": "Padang"
+},
+"شرق جاكرتا": {
+"en": "East Jakarta",
+"fr": "Jakarta-Est"
+},
+"باليكبابان": {
+"en": "Balikpapan",
+"fr": "Balikpapan"
+},
+"بنغال الغربية": {
+"en": "West Bengal",
+"fr": "Bengale-Occidental"
+},
+"بغداد": {
+"en": "Baghdad",
+"fr": "Bagdad"
+},
+"جنوة": {
+"en": "Genoa",
+"fr": "Gênes"
+},
+"بيونغيانغ": {
+"en": "Pyongyang",
+"fr": "Pyongyang"
+},
+"كولمبو": {
+"en": "Colombo",
+"fr": "Colombo"
+},
+"فيرق": {
+"en": "Perak",
+"fr": "Perak"
+},
+"ولاية كوجي": {
+"en": "Kogi State",
+"fr": "État de Kogi"
+},
+"خرونينغن": {
+"en": "Groningen",
+"fr": "Groningue (ville)"
+},
+"مدينة بنما": {
+"en": "Panama City",
+"fr": "Panama (ville)"
+},
+"مانيلا": {
+"en": "Manila",
+"fr": "Manille"
+},
+"ملتان": {
+"en": "Multan",
+"fr": "Multan"
+},
+"كاتوفيتسه": {
+"en": "Katowice",
+"fr": "Katowice"
+},
+"قلمرية": {
+"en": "Coimbra",
+"fr": "Coimbra"
+},
+"لشبونة": {
+"en": "Lisbon",
+"fr": "Lisbonne"
+},
+"قازان": {
+"en": "Kazan",
+"fr": "Kazan"
+},
+"Golfe 2": {
+"en": "Golfe 2",
+"fr": "Golfe 2"
+},
+"المنطقة الوسطى": {
+"en": "Central Region",
+"fr": "Région Centre (homonymie)"
+},
+"مانهاتن": {
+"en": "Manhattan",
+"fr": "Manhattan"
+},
+"كراكاس": {
+"en": "Caracas",
+"fr": "Caracas"
+},
+"كيب تاون": {
+"en": "Cape Town",
+"fr": "Le Cap"
+},
+"جوهانسبرغ": {
+"en": "Johannesburg",
+"fr": "Johannesbourg"
+},
+"فورارلبرغ": {
+"en": "Vorarlberg",
+"fr": "Vorarlberg"
+},
+"كلوسترنوبرغ": {
+"en": "Klosterneuburg",
+"fr": "Klosterneuburg"
+},
+"المنامة": {
+"en": "Manama",
+"fr": "Manama"
+},
+"بليم": {
+"en": "Belém",
+"fr": "Belém"
+},
+"كامبيناس": {
+"en": "Campinas",
+"fr": "Campinas"
+},
+"كوريتيبا": {
+"en": "Curitiba",
+"fr": "Curitiba"
+},
+"برازيليا": {
+"en": "Brasília",
+"fr": "Brasilia"
+},
+"المقاطعة الجنوبية": {
+"en": "Southern District",
+"fr": "Southern District"
+},
+"كولومبيا البريطانية": {
+"en": "British Columbia",
+"fr": "Colombie-Britannique"
+},
+"مدينة كبك": {
+"en": "Quebec City",
+"fr": "Québec (ville)"
+},
+"Regional Municipality of Durham": {
+"en": "Regional Municipality of Durham",
+"fr": "Municipalité régionale de Durham"
+},
+"زيورخ": {
+"en": "Zurich",
+"fr": "Zurich"
+},
+"كانتون زيورخ": {
+"en": "Canton of Zurich",
+"fr": "Canton de Zurich"
+},
+"خفي": {
+"en": "Hefei",
+"fr": "Hefei"
+},
+"تشانغتشون": {
+"en": "Changchun",
+"fr": "Changchun"
+},
+"داليان": {
+"en": "Dalian",
+"fr": "Dalian"
+},
+"هافانا": {
+"en": "Havana",
+"fr": "La Havane"
+},
+"كوتنكة": {
+"en": "Göttingen",
+"fr": "Göttingen"
+},
+"ميونخ": {
+"en": "Munich",
+"fr": "Munich"
+},
+"ميته": {
+"en": "Bezirk Mitte",
+"fr": "Arrondissement de Mitte"
+},
+"مربلة": {
+"en": "Marbella",
+"fr": "Marbella"
+},
+"سرقسطة": {
+"en": "Zaragoza",
+"fr": "Saragosse"
+},
+"إشبيلية": {
+"en": "Seville",
+"fr": "Séville"
+},
+"طليطلة": {
+"en": "Toledo",
+"fr": "Toledo"
+},
+"Aberdeen City": {
+"en": "Aberdeen City",
+"fr": "Aberdeen"
+},
+"Tamale Metropolitan District": {
+"en": "Tamale Metropolitan District",
+"fr": "District métropolitain de Tamale"
+},
+"مقاطعة كوماسي الحضرية": {
+"en": "Kumasi Metropolitan District",
+"fr": "Assemblée métropolitaine de Kumasi"
+},
+"Tema Metropolitan District": {
+"en": "Tema Metropolitan District",
+"fr": "District métropolitain de Tema"
+},
+"Municipality of Patras": {
+"en": "Municipality of Patras",
+"fr": "Municipality of Patras"
+},
+"بودابست": {
+"en": "Budapest",
+"fr": "Budapest"
+},
+"غرب جاكرتا": {
+"en": "West Jakarta",
+"fr": "Jakarta-Ouest"
+},
+"Bireuen": {
+"en": "Bireuen",
+"fr": "Bireuen"
+},
+"Jombang": {
+"en": "Jombang",
+"fr": "Jombang"
+},
+"ليمريك": {
+"en": "Limerick",
+"fr": "Limerick"
+},
+"بتاح تكفا": {
+"en": "Petah Tikva",
+"fr": "Petah Tikva"
+},
+"أريسة": {
+"en": "Odisha",
+"fr": "Odisha"
+},
+"أحمد آباد": {
+"en": "Ahmedabad",
+"fr": "Ahmedabad"
+},
+"بندر عباس": {
+"en": "Bandar Abbas",
+"fr": "Bandar Abbas"
+},
+"لودي": {
+"en": "Lodi",
+"fr": "Lodi (homonymie)"
+},
+"بيزا": {
+"en": "Pisa",
+"fr": "Pise"
+},
+"تشيودا": {
+"en": "Chiyoda",
+"fr": "Chiyoda (homonymie)"
+},
+"فوناباشي": {
+"en": "Funabashi",
+"fr": "Funabashi"
+},
+"فوكوي، فوكوي": {
+"en": "Fukui",
+"fr": "Fukui (homonymie)"
+},
+"مقاطعة نايروبي": {
+"en": "Nairobi City County",
+"fr": "Comté de Nairobi"
+},
+"مدينة الكويت": {
+"en": "Kuwait City",
+"fr": "Koweït (ville)"
+},
+"مدينة لوكسمبورغ": {
+"en": "Luxembourg",
+"fr": "Luxembourg"
+},
+"مراكش": {
+"en": "Marrakech",
+"fr": "Marrakech"
+},
+"أولان باتور": {
+"en": "Ulaanbaatar",
+"fr": "Oulan-Bator"
+},
+"ولاية لاغوس": {
+"en": "Lagos State",
+"fr": "État de Lagos"
+},
+"بنين": {
+"en": "Benin City",
+"fr": "Bénin"
+},
+"Ikeja": {
+"en": "Ikeja",
+"fr": "Ikeja"
+},
+"أوسوغبو": {
+"en": "Osogbo",
+"fr": "Osogbo"
+},
+"ايفي": {
+"en": "Ile Ife",
+"fr": "Ife"
+},
+"ليدن": {
+"en": "Leiden",
+"fr": "Leyde"
+},
+"Breda": {
+"en": "Breda",
+"fr": "Bréda"
+},
+"Dunedin City": {
+"en": "Dunedin City",
+"fr": "Dunedin"
+},
+"مديرية ليما": {
+"en": "Lima",
+"fr": "Lima"
+},
+"مدينة سيبو": {
+"en": "Cebu City",
+"fr": "Cebu (ville)"
+},
+"بيشاور": {
+"en": "Peshawar",
+"fr": "Peshawar"
+},
+"راولبندي": {
+"en": "Rawalpindi",
+"fr": "Rawalpindi"
+},
+"تورون": {
+"en": "Toruń",
+"fr": "Toruń"
+},
+"بياويستوك": {
+"en": "Białystok",
+"fr": "Białystok"
+},
+"غزة": {
+"en": "Gaza City",
+"fr": "Gaza"
+},
+"كلوج نابوكا": {
+"en": "Cluj-Napoca",
+"fr": "Cluj-Napoca"
+},
+"Gasabo District": {
+"en": "Gasabo District",
+"fr": "District de Gasabo"
+},
+"دكار": {
+"en": "Dakar",
+"fr": "Dakar"
+},
+"انجمينا": {
+"en": "N'Djamena",
+"fr": "N'Djaména"
+},
+"Kloto 1": {
+"en": "Kloto 1",
+"fr": "Kloto 1"
+},
+"Golfe Prefecture": {
+"en": "Golfe Prefecture",
+"fr": "Préfecture du Golfe"
+},
+"Agoé-Nyivé 4": {
+"en": "Agoé-Nyivé 4",
+"fr": "Agoé-Nyivé 4"
+},
+"الشيشية": {
+"en": "Şişli",
+"fr": "Şişli"
+},
+"تاويون": {
+"en": "Taoyuan District",
+"fr": "District de Taoyuan"
+},
+"Taitung City": {
+"en": "Taitung City",
+"fr": "Taitung"
+},
+"Zhongzheng District": {
+"en": "Zhongzheng District",
+"fr": "District de Zhongzheng"
+},
+"دار السلام": {
+"en": "Dar es Salaam",
+"fr": "Dar es Salam"
+},
+"كييف": {
+"en": "Kyiv",
+"fr": "Kiev"
+},
+"ترنوبل": {
+"en": "Ternopil",
+"fr": "Ternopil"
+},
+"مدينة كيب تاون": {
+"en": "City of Cape Town",
+"fr": "Métropole du Cap"
+},
+"بولاوايو": {
+"en": "Bulawayo",
+"fr": "Bulawayo"
+},
+"تيرانا": {
+"en": "Tirana",
+"fr": "Tirana"
+},
+"قرطبة": {
+"en": "Córdoba",
+"fr": "Córdoba"
+},
+"إنسبروك": {
+"en": "Innsbruck",
+"fr": "Innsbruck"
+},
+"ألسرغروند": {
+"en": "Alsergrund",
+"fr": "Alsergrund"
+},
+"الإقليم الشمالي": {
+"en": "Northern Territory",
+"fr": "Territoire du Nord"
+},
+"مقاطعة كويننغ": {
+"en": "Kweneng District",
+"fr": "District de Kweneng"
+},
+"Regional Municipality of Peel": {
+"en": "Regional Municipality of Peel",
+"fr": "Municipalité régionale de Peel"
+},
+"وينيبيغ": {
+"en": "Winnipeg",
+"fr": "Winnipeg"
+},
+"كينشاسا": {
+"en": "Kinshasa",
+"fr": "Kinshasa"
+},
+"كانتون أرجاو": {
+"en": "Canton of Aargau",
+"fr": "Canton d'Argovie"
+},
+"فريبورغ": {
+"en": "Fribourg",
+"fr": "Fribourg (ville suisse)"
+},
+"كانتون برن": {
+"en": "Canton of Berne",
+"fr": "Canton de Berne"
+},
+"ياوندي": {
+"en": "Yaoundé",
+"fr": "Yaoundé"
+},
+"تشانغشا": {
+"en": "Changsha",
+"fr": "Changsha"
+},
+"تشنغدو": {
+"en": "Chengdu",
+"fr": "Chengdu"
+},
+"هاربن": {
+"en": "Harbin",
+"fr": "Harbin"
+},
+"شيجياتشوانغ": {
+"en": "Shijiazhuang",
+"fr": "Shijiazhuang"
+},
+"لانتشو": {
+"en": "Lanzhou",
+"fr": "Lanzhou"
+},
+"نيقوسيا": {
+"en": "Nicosia",
+"fr": "Nicosie"
+},
+"برنو": {
+"en": "Brno",
+"fr": "Brno"
+},
+"بالاتينات العليا": {
+"en": "Upper Palatinate",
+"fr": "District du Haut-Palatinat"
+},
+"برلين": {
+"en": "Berlin",
+"fr": "Berlin"
+},
+"آوغسبورغ": {
+"en": "Augsburg",
+"fr": "Augsbourg"
+},
+"الجزائر العاصمة": {
+"en": "Algiers",
+"fr": "Alger"
+},
+"أسوان": {
+"en": "Aswan",
+"fr": "Assouan"
+},
+"لوسبيتاليت دي يوبريغات": {
+"en": "L'Hospitalet de Llobregat",
+"fr": "L'Hospitalet de Llobregat"
+},
+"جرندة": {
+"en": "Girona",
+"fr": "Gérone"
+},
+"سافونلينا": {
+"en": "Savonlinna",
+"fr": "Savonlinna"
+},
+"الدائرة الثالثة عشرة في باريس": {
+"en": "13th arrondissement of Paris",
+"fr": "13e arrondissement de Paris"
+},
+"مرسيليا": {
+"en": "Marseille",
+"fr": "Marseille"
+},
+"بريستول": {
+"en": "City of Bristol",
+"fr": "Bristol (Royaume-Uni)"
+},
+"برستل": {
+"en": "Bristol",
+"fr": "Bristol (Royaume-Uni)"
+},
+"تبليسي": {
+"en": "Tbilisi",
+"fr": "Tbilissi"
+},
+"منطقة أشانتي": {
+"en": "Ashanti Region",
+"fr": "Région Ashanti"
+},
+"Ga East Municipal District": {
+"en": "Ga East Municipal District",
+"fr": "District municipal de Ga est"
+},
+"Sekondi Takoradi Metropolitan District": {
+"en": "Sekondi Takoradi Metropolitan District",
+"fr": "Sekondi Takoradi Metropolitan District"
+},
+"Larissa Municipality": {
+"en": "Larissa Municipality",
+"fr": "Larissa Municipality"
+},
+"Heraklion Municipality": {
+"en": "Heraklion Municipality",
+"fr": "Heraklion Municipality"
+},
+"Piraeus Municipality": {
+"en": "Piraeus Municipality",
+"fr": "Piraeus Municipality"
+},
+"Budapest District VIII": {
+"en": "Budapest District VIII",
+"fr": "Budapest District VIII"
+},
+"Budapest District IX": {
+"en": "Budapest District IX",
+"fr": "Budapest District IX"
+},
+"Budapest district XIV": {
+"en": "Budapest district XIV",
+"fr": "Budapest district XIV"
+},
+"يوغياكارتا": {
+"en": "Yogyakarta",
+"fr": "Yogyakarta"
+},
+"أمبون": {
+"en": "Ambon",
+"fr": "Ambon"
+},
+"دنباسار": {
+"en": "Denpasar",
+"fr": "Denpasar"
+},
+"West Aceh": {
+"en": "West Aceh",
+"fr": "Kabupaten d'Aceh occidental"
+},
+"بنجرماسين": {
+"en": "Banjarmasin",
+"fr": "Banjarmasin"
+},
+"مقاطعة كورك": {
+"en": "County Cork",
+"fr": "Comté de Cork"
+},
+"رمات غان": {
+"en": "Ramat Gan",
+"fr": "Ramat Gan"
+},
+"هريانة": {
+"en": "Haryana",
+"fr": "Haryana"
+},
+"دلهي": {
+"en": "Delhi",
+"fr": "Delhi"
+},
+"نويدا": {
+"en": "Noida",
+"fr": "Noida"
+},
+"District 2": {
+"en": "District 2",
+"fr": "District 2"
+},
+"District 8": {
+"en": "District 8",
+"fr": "District 8"
+},
+"باليرمو": {
+"en": "Palermo",
+"fr": "Palerme"
+},
+"مُودِنة": {
+"en": "Modena",
+"fr": "Modène"
+},
+"فيرونا": {
+"en": "Verona",
+"fr": "Vérone"
+},
+"ماتسوياما": {
+"en": "Matsuyama",
+"fr": "Matsuyama (Ehime)"
+},
+"شينجوكو": {
+"en": "Shinjuku",
+"fr": "Shinjuku"
+},
+"سيتاغايا": {
+"en": "Setagaya",
+"fr": "Setagaya"
+},
+"بونكيو": {
+"en": "Bunkyō-ku",
+"fr": "Bunkyō"
+},
+"سوميدا": {
+"en": "Sumida",
+"fr": "Sumida"
+},
+"إيتاباشي": {
+"en": "Itabashi",
+"fr": "Itabashi"
+},
+"تشيبا": {
+"en": "Chiba",
+"fr": "Chiba (homonymie)"
+},
+"أساهيكاوا": {
+"en": "Asahikawa",
+"fr": "Asahikawa"
+},
+"غيفو": {
+"en": "Gifu",
+"fr": "Gifu (Gifu)"
+},
+"هاكوداته": {
+"en": "Hakodate",
+"fr": "Hakodate"
+},
+"إنتشون": {
+"en": "Incheon",
+"fr": "Incheon"
+},
+"غوانغجو": {
+"en": "Gwangju",
+"fr": "Gwangju"
+},
+"دايغو": {
+"en": "Daegu",
+"fr": "Daegu"
+},
+"غويانغ": {
+"en": "Goyang",
+"fr": "Goyang"
+},
+"فيلنيوس": {
+"en": "Vilnius",
+"fr": "Vilnius"
+},
+"إسكوبية": {
+"en": "Skopje",
+"fr": "Skopje"
+},
+"ولاية تلاكسكالا": {
+"en": "Tlaxcala",
+"fr": "Tlaxcala (État)"
+},
+"ولاية نويفو ليون": {
+"en": "Nuevo León",
+"fr": "Nuevo León"
+},
+"ولاية أوشون": {
+"en": "Osun State",
+"fr": "Osun"
+},
+"Bwari": {
+"en": "Bwari",
+"fr": "Bwari"
+},
+"أوفا": {
+"en": "Offa",
+"fr": "Offa (roi de Mercie)"
+},
+"إبادان": {
+"en": "Ibadan",
+"fr": "Ibadan"
+},
+"Abuja Municipal": {
+"en": "Abuja Municipal",
+"fr": "Abuja"
+},
+"ماناغوا": {
+"en": "Managua",
+"fr": "Managua"
+},
+"لاهاي": {
+"en": "The Hague",
+"fr": "La Haye"
+},
+"آلميره": {
+"en": "Almere",
+"fr": "Almere"
+},
+"تيلبورخ": {
+"en": "Tilburg",
+"fr": "Tilbourg"
+},
+"هارلم": {
+"en": "Haarlem",
+"fr": "Haarlem"
+},
+"Wellington City": {
+"en": "Wellington City",
+"fr": "Wellington"
+},
+"مدينة زامبوانجا": {
+"en": "Zamboanga",
+"fr": "Zamboanga"
+},
+"السند": {
+"en": "Sindh",
+"fr": "Sind"
+},
+"Śródmieście": {
+"en": "Śródmieście",
+"fr": "Śródmieście"
+},
+"وودج": {
+"en": "Łódź",
+"fr": "Łódź"
+},
+"طولكرم": {
+"en": "Tulkarm",
+"fr": "Tulkarem"
+},
+"إقليم ياش": {
+"en": "Iași County",
+"fr": "Județ de Iași"
+},
+"مقاطعة كلوج": {
+"en": "Cluj County",
+"fr": "Județ de Cluj"
+},
+"رُستوف على الدون": {
+"en": "Rostov-on-Don",
+"fr": "Rostov-sur-le-Don"
+},
+"فيبورغ": {
+"en": "Vyborg",
+"fr": "Vyborg"
+},
+"كيغالي": {
+"en": "Kigali",
+"fr": "Kigali"
+},
+"بلدية سولنا": {
+"en": "Solna Municipality",
+"fr": "Solna"
+},
+"Bukit Merah": {
+"en": "Bukit Merah",
+"fr": "Bukit Merah"
+},
+"Oti 1": {
+"en": "Oti 1",
+"fr": "Oti 1"
+},
+"Agoé-Nyivé 5": {
+"en": "Agoé-Nyivé 5",
+"fr": "Agoé-Nyivé 5"
+},
+"Agoé–Nyivé": {
+"en": "Agoé–Nyivé",
+"fr": "Agoé–Nyivé"
+},
+"Tône 1": {
+"en": "Tône 1",
+"fr": "Tône 1"
+},
+"Ogou 1": {
+"en": "Ogou 1",
+"fr": "Ogou 1"
+},
+"ديار بكر": {
+"en": "Diyarbakır",
+"fr": "Diyarbakır"
+},
+"Da'an District": {
+"en": "Da'an District",
+"fr": "Da'an District"
+},
+"هوالين": {
+"en": "Hualien City",
+"fr": "Hualien"
+},
+"Songshan District": {
+"en": "Songshan District",
+"fr": "Songshan District"
+},
+"مبارارا": {
+"en": "Mbarara City",
+"fr": "Mbarara"
+},
+"مقاطعة مونتغومري": {
+"en": "Montgomery County",
+"fr": "Comté de Montgomery"
+},
+"ماساتشوستس": {
+"en": "Massachusetts",
+"fr": "Massachusetts"
+},
+"فيلادلفيا": {
+"en": "Philadelphia",
+"fr": "Philadelphie"
+},
+"بورت إليزابيث": {
+"en": "Gqeberha",
+"fr": "Port Elizabeth"
+},
+"إيست لندن": {
+"en": "East London",
+"fr": "East London"
+},
+"كيب الشرقية": {
+"en": "Eastern Cape",
+"fr": "Cap-Oriental"
+},
+"خاوتينغ": {
+"en": "Gauteng",
+"fr": "Gauteng"
+},
+"العين": {
+"en": "Al Ain",
+"fr": "Al-Aïn"
+},
+"ميندوزا": {
+"en": "Mendoza",
+"fr": "Mendoza"
+},
+"كلاغنفورت": {
+"en": "Klagenfurt am Wörthersee",
+"fr": "Klagenfurt"
+},
+"اشتاير": {
+"en": "Steyr",
+"fr": "Steyr (ville)"
+},
+"Gratwein-Straßengel": {
+"en": "Gratwein-Straßengel",
+"fr": "Gratwein-Straßengel"
+},
+"City of Melbourne": {
+"en": "City of Melbourne",
+"fr": "Ville de Melbourne"
+},
+"تسمانية": {
+"en": "Tasmania",
+"fr": "Tasmanie"
+},
+"آقسو": {
+"en": "Aghsu",
+"fr": "Ağsu (ville)"
+},
+"لوفن": {
+"en": "Leuven",
+"fr": "Louvain"
+},
+"واغادوغو": {
+"en": "Ouagadougou",
+"fr": "Ouagadougou"
+},
+"ريسيفي": {
+"en": "Recife",
+"fr": "Recife"
+},
+"غوارولوس": {
+"en": "Guarulhos",
+"fr": "Guarulhos"
+},
+"لوباتس": {
+"en": "Lobatse",
+"fr": "Lobatse"
+},
+"مدينة بليز": {
+"en": "Belize City",
+"fr": "Belize City"
+},
+"فيل-ماري": {
+"en": "Ville-Marie",
+"fr": "Ville-Marie"
+},
+"Okanagan": {
+"en": "Okanagan",
+"fr": "Okanagan"
+},
+"Regional Municipality of York": {
+"en": "Regional Municipality of York",
+"fr": "Municipalité régionale d'York"
+},
+"ساسكاتون": {
+"en": "Saskatoon",
+"fr": "Saskatoon"
+},
+"كانتون ريف بازل": {
+"en": "Canton of Basel-Landschaft",
+"fr": "Canton de Bâle-Campagne"
+},
+"جنيف": {
+"en": "Geneva",
+"fr": "Genève"
+},
+"كانتون فو": {
+"en": "Canton of Vaud",
+"fr": "Canton de Vaud"
+},
+"فاليه": {
+"en": "Canton of Valais",
+"fr": "Canton du Valais"
+},
+"كانتون نوشاتيل": {
+"en": "Canton of Neuchâtel",
+"fr": "Canton de Neuchâtel"
+},
+"Santiago": {
+"en": "Santiago",
+"fr": "Santiago"
+},
+"لاس كونديس": {
+"en": "Las Condes",
+"fr": "Las Condes"
+},
+"شيان": {
+"en": "Xi'an",
+"fr": "Xi'an"
+},
+"مقاطعة وان تشاي": {
+"en": "Wan Chai District",
+"fr": "Wan Chai (district)"
+},
+"غوييانغ": {
+"en": "Guiyang",
+"fr": "Guiyang"
+},
+"نانتشانغ": {
+"en": "Nanchang",
+"fr": "Nanchang"
+},
+"شنيانغ": {
+"en": "Shenyang",
+"fr": "Shenyang"
+},
+"جينان": {
+"en": "Jinan",
+"fr": "Jinan"
+},
+"نانجينغ": {
+"en": "Nanjing",
+"fr": "Nankin"
+},
+"فوشان": {
+"en": "Foshan",
+"fr": "Foshan"
+},
+"بوكارامانغا": {
+"en": "Bucaramanga",
+"fr": "Bucaramanga"
+},
+"ميديلين": {
+"en": "Medellín",
+"fr": "Medellín"
+},
+"أوسترافا": {
+"en": "Ostrava",
+"fr": "Ostrava"
+},
+"ريغنسبورغ": {
+"en": "Regensburg",
+"fr": "Ratisbonne"
+},
+"ألطونة": {
+"en": "Altona",
+"fr": "Altona"
+},
+"Buchholz-Kleefeld": {
+"en": "Buchholz-Kleefeld",
+"fr": "Hanovre"
+},
+"دوسلدورف": {
+"en": "Düsseldorf",
+"fr": "Düsseldorf"
+},
+"Hamburg-Nord": {
+"en": "Hamburg-Nord",
+"fr": "Arrondissement de Hambourg-Nord"
+},
+"إسن": {
+"en": "Essen",
+"fr": "Essen"
+},
+"كوبلنز": {
+"en": "Koblenz",
+"fr": "Coblence"
+},
+"كارلسروه": {
+"en": "Karlsruhe",
+"fr": "Karlsruhe"
+},
+"Gentofte Municipality": {
+"en": "Gentofte Municipality",
+"fr": "Gentofte"
+},
+"Roskilde Municipality": {
+"en": "Roskilde Municipality",
+"fr": "Roskilde Municipality"
+},
+"سانتو دومينغو": {
+"en": "Santo Domingo",
+"fr": "Saint-Domingue (ville)"
+},
+"كيتو": {
+"en": "Quito",
+"fr": "Quito"
+},
+"محافظة الجيزة": {
+"en": "Giza Governorate",
+"fr": "Gouvernorat de Gizeh"
+},
+"الإسماعيلية": {
+"en": "Ismailia",
+"fr": "Ismaïlia"
+},
+"محافظة جنوب سيناء": {
+"en": "South Sinai Governorate",
+"fr": "Gouvernorat du Sinaï Sud"
+},
+"بلباو": {
+"en": "Bilbao",
+"fr": "Bilbao"
+},
+"ولبة": {
+"en": "Huelva",
+"fr": "Huelva"
+},
+"البسيط": {
+"en": "Albacete",
+"fr": "Albacete"
+},
+"إسبلوغيس دي يوبريغات": {
+"en": "Esplugues de Llobregat",
+"fr": "Esplugues de Llobregat"
+},
+"أندورا": {
+"en": "Andorra",
+"fr": "Andorre"
+},
+"الإمارات العربية المتحدة": {
+"en": "United Arab Emirates",
+"fr": "United Arab Emirates"
+},
+"أفغانستان": {
+"en": "Afghanistan",
+"fr": "Afghanistan"
+},
+"أنتيغوا وباربودا": {
+"en": "Antigua and Barbuda",
+"fr": "Antigua-et-Barbuda"
+},
+"ألبانيا": {
+"en": "Albania",
+"fr": "Albanie"
+},
+"أرمينيا": {
+"en": "Armenia",
+"fr": "Arménie"
+},
+"أنغولا": {
+"en": "Angola",
+"fr": "Angola"
+},
+"الأرجنتين": {
+"en": "Argentina",
+"fr": "Argentine"
+},
+"النمسا": {
+"en": "Austria",
+"fr": "Autriche"
+},
+"أستراليا": {
+"en": "Australia",
+"fr": "Australie"
+},
+"أذربيجان": {
+"en": "Azerbaijan",
+"fr": "Azerbaïdjan"
+},
+"البوسنة والهرسك": {
+"en": "Bosnia and Herzegovina",
+"fr": "Bosnie-Herzégovine"
+},
+"باربادوس": {
+"en": "Barbados",
+"fr": "Barbade"
+},
+"بنغلاديش": {
+"en": "Bangladesh",
+"fr": "Bangladesh"
+},
+"بلجيكا": {
+"en": "Belgium",
+"fr": "Belgique"
+},
+"بوركينا فاسو": {
+"en": "Burkina Faso",
+"fr": "Burkina Faso"
+},
+"بلغاريا": {
+"en": "Bulgaria",
+"fr": "Bulgarie"
+},
+"البحرين": {
+"en": "Bahrain",
+"fr": "Bahreïn"
+},
+"بوروندي": {
+"en": "Burundi",
+"fr": "Burundi"
+},
+"بروناي": {
+"en": "Brunei",
+"fr": "Brunei"
+},
+"بوليفيا": {
+"en": "Bolivia",
+"fr": "Bolivie"
+},
+"البرازيل": {
+"en": "Brazil",
+"fr": "Brésil"
+},
+"جزر البهاما": {
+"en": "The Bahamas",
+"fr": "The Bahamas"
+},
+"بوتان": {
+"en": "Bhutan",
+"fr": "Bhoutan"
+},
+"بوتسوانا": {
+"en": "Botswana",
+"fr": "Botswana"
+},
+"بيلاروس": {
+"en": "Belarus",
+"fr": "Biélorussie"
+},
+"بليز": {
+"en": "Belize",
+"fr": "Belize"
+},
+"كندا": {
+"en": "Canada",
+"fr": "Canada"
+},
+"جمهورية الكونغو الديمقراطية": {
+"en": "Democratic Republic of the Congo",
+"fr": "République démocratique du Congo"
+},
+"جمهورية إفريقيا الوسطى": {
+"en": "Central African Republic",
+"fr": "République centrafricaine"
+},
+"جمهورية الكونغو": {
+"en": "Republic of the Congo",
+"fr": "République du Congo"
+},
+"سويسرا": {
+"en": "Switzerland",
+"fr": "Switzerland"
+},
+"ساحل العاج": {
+"en": "Ivory Coast",
+"fr": "Côte d'Ivoire"
+},
+"تشيلي": {
+"en": "Chile",
+"fr": "Chili"
+},
+"الكاميرون": {
+"en": "Cameroon",
+"fr": "Cameroun"
+},
+"الصين": {
+"en": "People's Republic of China",
+"fr": "People's Republic of China"
+},
+"كولومبيا": {
+"en": "Colombia",
+"fr": "Colombie"
+},
+"كوستاريكا": {
+"en": "Costa Rica",
+"fr": "Costa Rica"
+},
+"كوبا": {
+"en": "Cuba",
+"fr": "Cuba"
+},
+"الرأس الأخضر": {
+"en": "Cape Verde",
+"fr": "Cap-Vert"
+},
+"قبرص": {
+"en": "Cyprus",
+"fr": "Chypre (pays)"
+},
+"جمهورية التشيك": {
+"en": "Czech Republic",
+"fr": "Tchéquie"
+},
+"ألمانيا": {
+"en": "Germany",
+"fr": "Allemagne"
+},
+"جيبوتي": {
+"en": "Djibouti",
+"fr": "Djibouti"
+},
+"الدنمارك": {
+"en": "Denmark",
+"fr": "Danemark (pays constitutif)"
+},
+"دومينيكا": {
+"en": "Dominica",
+"fr": "Dominique (pays)"
+},
+"جمهورية الدومينيكان": {
+"en": "Dominican Republic",
+"fr": "République dominicaine"
+},
+"الجزائر": {
+"en": "Algeria",
+"fr": "Algérie"
+},
+"الإكوادور": {
+"en": "Ecuador",
+"fr": "Équateur (pays)"
+},
+"إستونيا": {
+"en": "Estonia",
+"fr": "Estonie"
+},
+"مصر": {
+"en": "Egypt",
+"fr": "Égypte"
+},
+"إرتريا": {
+"en": "Eritrea",
+"fr": "Érythrée"
+},
+"إسبانيا": {
+"en": "Spain",
+"fr": "Spain"
+},
+"إثيوبيا": {
+"en": "Ethiopia",
+"fr": "Éthiopie"
+},
+"فنلندا": {
+"en": "Finland",
+"fr": "Finlande"
+},
+"فيجي": {
+"en": "Fiji",
+"fr": "Fidji"
+},
+"ولايات ميكرونيسيا المتحدة": {
+"en": "Federated States of Micronesia",
+"fr": "États fédérés de Micronésie"
+},
+"فرنسا": {
+"en": "France",
+"fr": "France"
+},
+"الغابون": {
+"en": "Gabon",
+"fr": "Gabon"
+},
+"المملكة المتحدة": {
+"en": "United Kingdom",
+"fr": "United Kingdom"
+},
+"غرنادة": {
+"en": "Grenada",
+"fr": "Grenade (pays)"
+},
+"جورجيا": {
+"en": "Georgia",
+"fr": "Georgia"
+},
+"غانا": {
+"en": "Ghana",
+"fr": "Ghana"
+},
+"غامبيا": {
+"en": "The Gambia",
+"fr": "The Gambia"
+},
+"غينيا": {
+"en": "Guinea",
+"fr": "Guinée"
+},
+"غينيا الاستوائية": {
+"en": "Equatorial Guinea",
+"fr": "Guinée équatoriale"
+},
+"اليونان": {
+"en": "Greece",
+"fr": "Grèce"
+},
+"غواتيمالا": {
+"en": "Guatemala",
+"fr": "Guatemala"
+},
+"غينيا بيساو": {
+"en": "Guinea-Bissau",
+"fr": "Guinée-Bissau"
+},
+"غيانا": {
+"en": "Guyana",
+"fr": "Guyana"
+},
+"هندوراس": {
+"en": "Honduras",
+"fr": "Honduras"
+},
+"كرواتيا": {
+"en": "Croatia",
+"fr": "Croatie"
+},
+"هايتي": {
+"en": "Haiti",
+"fr": "Haïti"
+},
+"المجر": {
+"en": "Hungary",
+"fr": "Hongrie"
+},
+"إندونيسيا": {
+"en": "Indonesia",
+"fr": "Indonésie"
+},
+"أيرلندا": {
+"en": "Ireland",
+"fr": "Irlande (île)"
+},
+"إسرائيل": {
+"en": "Israel",
+"fr": "Israël"
+},
+"الهند": {
+"en": "India",
+"fr": "Inde"
+},
+"العراق": {
+"en": "Iraq",
+"fr": "Irak"
+},
+"إيران": {
+"en": "Iran",
+"fr": "Iran"
+},
+"آيسلندا": {
+"en": "Iceland",
+"fr": "Islande"
+},
+"إيطاليا": {
+"en": "Italy",
+"fr": "Italie"
+},
+"جامايكا": {
+"en": "Jamaica",
+"fr": "Jamaïque"
+},
+"الأردن": {
+"en": "Jordan",
+"fr": "Jordanie"
+},
+"اليابان": {
+"en": "Japan",
+"fr": "Japon"
+},
+"كينيا": {
+"en": "Kenya",
+"fr": "Kenya"
+},
+"قرغيزستان": {
+"en": "Kyrgyzstan",
+"fr": "Kirghizistan"
+},
+"كمبوديا": {
+"en": "Cambodia",
+"fr": "Cambodge"
+},
+"كيريباتي": {
+"en": "Kiribati",
+"fr": "Kiribati"
+},
+"جزر القمر": {
+"en": "Comoros",
+"fr": "Comores (pays)"
+},
+"سانت كيتس ونيفيس": {
+"en": "Saint Kitts and Nevis",
+"fr": "Saint-Christophe-et-Niévès"
+},
+"كوريا الشمالية": {
+"en": "North Korea",
+"fr": "Corée du Nord"
+},
+"كوريا الجنوبية": {
+"en": "South Korea",
+"fr": "Corée du Sud"
+},
+"الكويت": {
+"en": "Kuwait",
+"fr": "Koweït"
+},
+"كازاخستان": {
+"en": "Kazakhstan",
+"fr": "Kazakhstan"
+},
+"لاوس": {
+"en": "Laos",
+"fr": "Laos"
+},
+"لبنان": {
+"en": "Lebanon",
+"fr": "Liban"
+},
+"سانت لوسيا": {
+"en": "Saint Lucia",
+"fr": "Sainte-Lucie"
+},
+"ليختنشتاين": {
+"en": "Liechtenstein",
+"fr": "Liechtenstein"
+},
+"سريلانكا": {
+"en": "Sri Lanka",
+"fr": "Sri Lanka"
+},
+"ليبيريا": {
+"en": "Liberia",
+"fr": "Liberia"
+},
+"ليسوتو": {
+"en": "Lesotho",
+"fr": "Lesotho"
+},
+"لتوانيا": {
+"en": "Lithuania",
+"fr": "Lituanie"
+},
+"لوكسمبورغ": {
+"en": "Luxembourg",
+"fr": "Luxembourg"
+},
+"لاتفيا": {
+"en": "Latvia",
+"fr": "Lettonie"
+},
+"ليبيا": {
+"en": "Libya",
+"fr": "Libye"
+},
+"المغرب": {
+"en": "Morocco",
+"fr": "Maroc"
+},
+"موناكو": {
+"en": "Monaco",
+"fr": "Monaco"
+},
+"مولدوفا": {
+"en": "Moldova",
+"fr": "Moldavie"
+},
+"الجبل الأسود": {
+"en": "Montenegro",
+"fr": "Monténégro"
+},
+"مدغشقر": {
+"en": "Madagascar",
+"fr": "Madagascar"
+},
+"جزر مارشال": {
+"en": "Marshall Islands",
+"fr": "Îles Marshall"
+},
+"مقدونيا الشمالية": {
+"en": "North Macedonia",
+"fr": "Macédoine du Nord"
+},
+"مالي": {
+"en": "Mali",
+"fr": "Mali"
+},
+"ميانمار": {
+"en": "Myanmar",
+"fr": "Birmanie"
+},
+"منغوليا": {
+"en": "Mongolia",
+"fr": "Mongolie"
+},
+"موريتانيا": {
+"en": "Mauritania",
+"fr": "Mauritanie"
+},
+"مالطا": {
+"en": "Malta",
+"fr": "Malte"
+},
+"موريشيوس": {
+"en": "Mauritius",
+"fr": "Maurice (pays)"
+},
+"المالديف": {
+"en": "Maldives",
+"fr": "Maldives"
+},
+"ملاوي": {
+"en": "Malawi",
+"fr": "Malawi"
+},
+"المكسيك": {
+"en": "Mexico",
+"fr": "Mexique"
+},
+"ماليزيا": {
+"en": "Malaysia",
+"fr": "Malaisie"
+},
+"موزمبيق": {
+"en": "Mozambique",
+"fr": "Mozambique"
+},
+"ناميبيا": {
+"en": "Namibia",
+"fr": "Namibie"
+},
+"النيجر": {
+"en": "Niger",
+"fr": "Niger"
+},
+"نيجيريا": {
+"en": "Nigeria",
+"fr": "Nigeria"
+},
+"نيكاراغوا": {
+"en": "Nicaragua",
+"fr": "Nicaragua"
+},
+"مملكة هولندا": {
+"en": "Kingdom of the Netherlands",
+"fr": "Pays-Bas"
+},
+"النرويج": {
+"en": "Norway",
+"fr": "Norvège"
+},
+"نيبال": {
+"en": "Nepal",
+"fr": "Népal"
+},
+"ناورو": {
+"en": "Nauru",
+"fr": "Nauru"
+},
+"نيوزيلندا": {
+"en": "New Zealand",
+"fr": "Nouvelle-Zélande"
+},
+"سلطنة عمان": {
+"en": "Oman",
+"fr": "Oman"
+},
+"بنما": {
+"en": "Panama",
+"fr": "Panama"
+},
+"بيرو": {
+"en": "Peru",
+"fr": "Pérou"
+},
+"بابوا غينيا الجديدة": {
+"en": "Papua New Guinea",
+"fr": "Papouasie-Nouvelle-Guinée"
+},
+"الفلبين": {
+"en": "Philippines",
+"fr": "Philippines"
+},
+"باكستان": {
+"en": "Pakistan",
+"fr": "Pakistan"
+},
+"بولندا": {
+"en": "Poland",
+"fr": "Pologne"
+},
+"دولة فلسطين": {
+"en": "Palestine",
+"fr": "Palestine (État)"
+},
+"البرتغال": {
+"en": "Portugal",
+"fr": "Portugal"
+},
+"بالاو": {
+"en": "Palau",
+"fr": "Palaos"
+},
+"باراغواي": {
+"en": "Paraguay",
+"fr": "Paraguay"
+},
+"قطر": {
+"en": "Qatar",
+"fr": "Qatar"
+},
+"رومانيا": {
+"en": "Romania",
+"fr": "Roumanie"
+},
+"صربيا": {
+"en": "Serbia",
+"fr": "Serbie"
+},
+"روسيا": {
+"en": "Russia",
+"fr": "Russie"
+},
+"رواندا": {
+"en": "Rwanda",
+"fr": "Rwanda"
+},
+"السعودية": {
+"en": "Saudi Arabia",
+"fr": "Arabie saoudite"
+},
+"جزر سليمان": {
+"en": "Solomon Islands",
+"fr": "Îles Salomon"
+},
+"سيشل": {
+"en": "Seychelles",
+"fr": "Seychelles"
+},
+"السودان": {
+"en": "Sudan",
+"fr": "Sudan"
+},
+"السويد": {
+"en": "Sweden",
+"fr": "Sweden"
+},
+"سنغافورة": {
+"en": "Singapore",
+"fr": "Singapour"
+},
+"سلوفينيا": {
+"en": "Slovenia",
+"fr": "Slovénie"
+},
+"سلوفاكيا": {
+"en": "Slovakia",
+"fr": "Slovaquie"
+},
+"سيراليون": {
+"en": "Sierra Leone",
+"fr": "Sierra Leone"
+},
+"سان مارينو": {
+"en": "San Marino",
+"fr": "Saint-Marin"
+},
+"السنغال": {
+"en": "Senegal",
+"fr": "Sénégal"
+},
+"الصومال": {
+"en": "Somalia",
+"fr": "Somalie"
+},
+"سورينام": {
+"en": "Suriname",
+"fr": "Suriname"
+},
+"جنوب السودان": {
+"en": "South Sudan",
+"fr": "South Sudan"
+},
+"ساو تومي وبرينسيب": {
+"en": "São Tomé and Príncipe",
+"fr": "São Tomé and Príncipe"
+},
+"السلفادور": {
+"en": "El Salvador",
+"fr": "Salvador"
+},
+"سوريا": {
+"en": "Syria",
+"fr": "Syria"
+},
+"إسواتيني": {
+"en": "Eswatini",
+"fr": "Eswatini"
+},
+"تشاد": {
+"en": "Chad",
+"fr": "Tchad"
+},
+"توغو": {
+"en": "Togo",
+"fr": "Togo"
+},
+"تايلاند": {
+"en": "Thailand",
+"fr": "Thailand"
+},
+"طاجيكستان": {
+"en": "Tajikistan",
+"fr": "Tajikistan"
+},
+"تيمور الشرقية": {
+"en": "Timor-Leste",
+"fr": "Timor-Leste"
+},
+"تركمانستان": {
+"en": "Turkmenistan",
+"fr": "Turkmenistan"
+},
+"تونغا": {
+"en": "Tonga",
+"fr": "Tonga"
+},
+"تركيا": {
+"en": "Turkey",
+"fr": "Turkey"
+},
+"ترينيداد وتوباغو": {
+"en": "Trinidad and Tobago",
+"fr": "Trinidad and Tobago"
+},
+"توفالو": {
+"en": "Tuvalu",
+"fr": "Tuvalu"
+},
+"تايوان": {
+"en": "Taiwan",
+"fr": "Taiwan"
+},
+"تنزانيا": {
+"en": "Tanzania",
+"fr": "Tanzania"
+},
+"أوكرانيا": {
+"en": "Ukraine",
+"fr": "Ukraine"
+},
+"أوغندا": {
+"en": "Uganda",
+"fr": "Uganda"
+},
+"الولايات المتحدة": {
+"en": "United States",
+"fr": "United States"
+},
+"الأوروغواي": {
+"en": "Uruguay",
+"fr": "Uruguay"
+},
+"أوزبكستان": {
+"en": "Uzbekistan",
+"fr": "Uzbekistan"
+},
+"الفاتيكان": {
+"en": "Vatican City",
+"fr": "Vatican City"
+},
+"سانت فينسنت والغرينادين": {
+"en": "Saint Vincent and the Grenadines",
+"fr": "Saint-Vincent-et-les-Grenadines"
+},
+"فنزويلا": {
+"en": "Venezuela",
+"fr": "Venezuela"
+},
+"فيتنام": {
+"en": "Vietnam",
+"fr": "Vietnam"
+},
+"فانواتو": {
+"en": "Vanuatu",
+"fr": "Vanuatu"
+},
+"ساموا": {
+"en": "Samoa",
+"fr": "Samoa"
+},
+"كوسوفو": {
+"en": "Kosovo",
+"fr": "Kosovo"
+},
+"اليمن": {
+"en": "Yemen",
+"fr": "Yemen"
+},
+"جنوب إفريقيا": {
+"en": "South Africa",
+"fr": "Afrique du Sud"
+},
+"زامبيا": {
+"en": "Zambia",
+"fr": "Zambia"
+},
+"زيمبابوي": {
+"en": "Zimbabwe",
+"fr": "Zimbabwe"
+}
+}

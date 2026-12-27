@@ -17,6 +17,15 @@ try:
     cat.setdefault('en', json.load(open(os.path.join(ROOT, 'i18n', 'cat-en.json'), encoding='utf-8')))
 except Exception:
     cat.setdefault('en', {})
+try:
+    _pl = json.load(open(os.path.join(ROOT, 'i18n', 'place-labels.json'), encoding='utf-8'))
+    for _ar, _v in _pl.items():
+        if _v.get('fr'):
+            cat.setdefault('fr', {}).setdefault(_ar, _v['fr'])
+        if _v.get('en'):
+            cat.setdefault('en', {}).setdefault(_ar, _v['en'])
+except Exception:
+    pass
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
 
 
