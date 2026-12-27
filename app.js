@@ -118,6 +118,9 @@ real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبي
 };
 
 var lang = (function () {
+  /* صفحات المسارات /fr/ …: اللغة مثبتة من المسار */
+  var f = window.CLN_FIXED_LANG;
+  if (f) return f;
   var q = /[?&]lang=(ar|en)/.exec(location.search);
   var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
   return q ? q[1] : (s === 'en' || s === 'ar') ? s : 'ar';
@@ -581,8 +584,9 @@ function pickSuggestion(i) {
 
 function route() {
   var app = document.getElementById('app');
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  var fx = window.CLN_FIXED_LANG;
+  document.documentElement.lang = fx || lang;
+  document.documentElement.dir = (fx ? (fx === 'ur' ? 'rtl' : 'ltr') : (lang === 'ar' ? 'rtl' : 'ltr'));
   document.title = t('title') + ' | ' + (lang === 'ar' ? 'العالم' : 'World');
   stopMap();
   var h = location.hash || '';
