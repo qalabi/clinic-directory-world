@@ -13,7 +13,10 @@ PAGES = ['index', 'app', 'c-ae', 'c-ca', 'c-de', 'c-eg', 'c-gb', 'c-sa', 'niches
 KEEP = {'.git', 'dist', 'i18n', 'node_modules'}
 
 cat = json.load(open(os.path.join(ROOT, 'i18n', 'cat.json'), encoding='utf-8'))
-cat.setdefault('en', {})  # الإنجليزية بتترجم من طبقة الموقع نفسها
+try:
+    cat.setdefault('en', json.load(open(os.path.join(ROOT, 'i18n', 'cat-en.json'), encoding='utf-8')))
+except Exception:
+    cat.setdefault('en', {})
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
 
 
