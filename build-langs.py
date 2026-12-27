@@ -13,17 +13,25 @@ PAGES = ['index', 'app', 'c-ae', 'c-ca', 'c-de', 'c-eg', 'c-gb', 'c-sa', 'niches
 KEEP = {'.git', 'dist', 'i18n', 'node_modules'}
 
 cat = json.load(open(os.path.join(ROOT, 'i18n', 'cat.json'), encoding='utf-8'))
-try:
-    cat.setdefault('en', json.load(open(os.path.join(ROOT, 'i18n', 'cat-en.json'), encoding='utf-8')))
-except Exception:
-    cat.setdefault('en', {})
+for _lg in LANGS:
+    if _lg in ('ar',):
+        continue
+    _p = os.path.join(ROOT, 'i18n', 'cat-%s.json' % _lg)
+    if os.path.exists(_p):
+        try:
+            cat[_lg] = json.load(open(_p, encoding='utf-8'))
+        except Exception:
+            pass
+cat.setdefault('en', {})
 try:
     _pl = json.load(open(os.path.join(ROOT, 'i18n', 'place-labels.json'), encoding='utf-8'))
     for _ar, _v in _pl.items():
         if _v.get('fr'):
             cat.setdefault('fr', {}).setdefault(_ar, _v['fr'])
-        if _v.get('en'):
-            cat.setdefault('en', {}).setdefault(_ar, _v['en'])
+        for _lg2 in LANGS:
+            if _lg2 in ('ar',) or not _v.get(_lg2):
+                continue
+            cat.setdefault(_lg2, {}).setdefault(_ar, _v[_lg2])
 except Exception:
     pass
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
