@@ -34,7 +34,7 @@ try:
             cat.setdefault(_lg2, {}).setdefault(_ar, _v[_lg2])
 except Exception:
     pass
-RUNTIME_EN = {'index'}  # صفحات إنجليزي بتاخد طبقة الترجمة وقت التشغيل (إثبات)
+RUNTIME_EN = set(PAGES)  # كل الصفحات الإنجليزية بتاخد طبقة الترجمة وقت التشغيل
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
 
 
