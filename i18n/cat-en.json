@@ -209,5 +209,8 @@
  "اختار دولة": "Choose a country",
  "افتح الصفحة": "Open the page",
  "{0} دولة فيها بيانات. اختار دولة من الشبكة تحت عشان تشوف جدول منشآتها كامل.": "{0} countries with data. Choose a country in the grid below to see the full table of its facilities.",
- "{0} دولة": "{0} countries"
+ "{0} دولة": "{0} countries",
+ "المصدر": "Source",
+ "إجراءات": "Actions",
+ "ساعات العمل": "Hours"
 }

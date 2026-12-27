@@ -236,6 +236,9 @@
   "اختار دولة": "Choisir un pays",
   "افتح الصفحة": "Ouvrir la page",
   "{0} دولة فيها بيانات. اختار دولة من الشبكة تحت عشان تشوف جدول منشآتها كامل.": "{0} pays avec données. Choisissez un pays dans la grille ci-dessous pour voir le tableau complet de ses établissements.",
-  "{0} دولة": "{0} pays"
+  "{0} دولة": "{0} pays",
+  "النوع": "Type",
+  "المصدر": "Source",
+  "إجراءات": "Actions"
  }
 }
