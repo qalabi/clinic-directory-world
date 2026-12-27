@@ -96,7 +96,10 @@ PREFIX = PREFIX_BY_LANG['fr']
 def _lookup(chunk, table, lang=None):
     """يترجم نص عقدة كاملة (بعد توحيد المسافات) — مش استبدال جزئي جوه الكلمة."""
     raw = chunk
-    if not raw or not re.search(r'[\u0600-\u06FF]', raw):
+    if not raw:
+        return raw
+    if not re.search(r'[\u0600-\u06FF]', raw) and ' '.join(raw.split()) not in table \
+            and not re.match(r'^[—–-]\s*\(\d', raw.strip()):
         return raw
     lead = raw[:len(raw) - len(raw.lstrip())]
     trail = raw[len(raw.rstrip()):]

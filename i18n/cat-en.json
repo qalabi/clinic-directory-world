@@ -427,5 +427,6 @@
  "عربي، إنجليزي": "Arabic, English",
  "مثال: السبت–الخميس ٩:٠٠–٢١:٠٠": "Example: Sat–Thu 9:00–21:00",
  "مثال: قلب أطفال، عيادة أسنان": "Example: paediatric cardiology, dental clinic",
- "مستخرج من اسم المنشأة": "Taken from the facility name"
+ "مستخرج من اسم المنشأة": "Taken from the facility name",
+ "— ({0})": "Unspecified ({0})"
 }
