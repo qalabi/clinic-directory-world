@@ -75,7 +75,7 @@
   "ساعات العمل:": "Horaires :",
   "ساعات منشورة": "Horaires publiés",
   "سجلات الترخيص الرسمية": "Registres de licence officiels",
-  "صفحة المنشأة": "Page de l'établissement",
+  "صفحة المنشأة": "la page de l'établissement",
   "طالب بالملف": "Demandeur du dossier",
   "طلب تصحيح أو مطالبة بالملف": "Demander une correction ou revendiquer la fiche",
   "طلبات وتسجيل": "Demandes et inscription",
@@ -183,6 +183,9 @@
   "اتصل بالمنشأة وأكّد العنوان والمواعيد. الدليل مش بديل عن استشارة طبية، والدبابيس ممكن تكون على مستوى المدينة.": "Appelez l'établissement pour confirmer l'adresse et les horaires. Ce répertoire ne remplace pas un avis médical, et les repères peuvent être à l'échelle de la ville.",
   "اتصل بالمنشأة وأكّد العنوان والمواعيد.": "Appelez l'établissement pour confirmer l'adresse et les horaires. Ce répertoire ne remplace pas un avis médical, et les repères peuvent être à l'échelle de la ville.",
   "مفيش تقييمات منشورة لحد الآن": "Aucun avis publié. Les avis sont envoyés puis relus avant publication, et nous ne publions que ce dont nous pouvons vérifier qu'il vient d'un vrai patient. Pas d'étoiles ni de chiffres inventés.",
-  "مفيش تقييمات منشورة. التقييم بيتبعت وبيتراجع قبل النشر، وبننشر بس اللي نقدر نتأكد إنه من مريض حقيقي. مفيش نجوم ولا أرقام مخترعة.": "Aucun avis publié. Les avis sont envoyés puis relus avant publication, et nous ne publions que ce dont nous pouvons vérifier qu'il vient d'un vrai patient. Pas d'étoiles ni de chiffres inventés."
+  "مفيش تقييمات منشورة. التقييم بيتبعت وبيتراجع قبل النشر، وبننشر بس اللي نقدر نتأكد إنه من مريض حقيقي. مفيش نجوم ولا أرقام مخترعة.": "Aucun avis publié. Les avis sont envoyés puis relus avant publication, et nous ne publions que ce dont nous pouvons vérifier qu'il vient d'un vrai patient. Pas d'étoiles ni de chiffres inventés.",
+  "بتاريخ": "daté du",
+  "من": "de",
+  "حسب": "selon"
  }
 }
