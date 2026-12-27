@@ -35,6 +35,14 @@ try:
 except Exception:
     pass
 RUNTIME_EN = set(PAGES)  # كل الصفحات الإنجليزية بتاخد طبقة الترجمة وقت التشغيل
+PLACE_KEYS = {}
+try:
+    _pl2 = json.load(open(os.path.join(ROOT, 'i18n', 'place-labels.json'), encoding='utf-8'))
+    for _lg3 in LANGS:
+        PLACE_KEYS[_lg3] = {k for k, v in _pl2.items() if isinstance(v, dict) and v.get(_lg3)}
+except Exception:
+    pass
+
 AVAIL = [l for l in LANGS if l in ('ar', 'en') or l in cat]  # بنعلن بس اللغات اللي اتبنت فعلًا
 
 
@@ -201,10 +209,31 @@ def fix_head(html, page, lang):
     return html.replace('</head>', head_block(page, lang) + '</head>', 1)
 
 
+
+def _split_places(lang):
+    """نص الواجهة يفضل مدمج؛ أسماء الأماكن تروح ملف منفصل يتحمّل مرة ويتخزن."""
+    full = cat[lang]
+    pl = PLACE_KEYS.get(lang, set())
+    ui = {k: v for k, v in full.items() if k not in pl}
+    places = {k: v for k, v in full.items() if k in pl}
+    return ui, places
+
+
+def write_places(lang):
+    ui, places = _split_places(lang)
+    d = os.path.join(DIST, 'i18n')
+    os.makedirs(d, exist_ok=True)
+    body = 'window.CLN_PLACES=' + json.dumps(places, ensure_ascii=False).replace('</', '<\\/') + ';'
+    open(os.path.join(d, 'places-%s.js' % lang), 'w', encoding='utf-8').write(body)
+    return len(places)
+
+
 def runtime(html, page, lang):
-    data = json.dumps(cat[lang], ensure_ascii=False).replace('</', '<\\/')
-    boot = ('<script>window.CLN_FIXED_LANG=%s;window.CLN_DICT=%s;</script>'
-            '<script src="%s/clinic-lang.js?v=20" defer></script>') % (json.dumps(lang), data, BASE)
+    ui, _places = _split_places(lang)
+    data = json.dumps(ui, ensure_ascii=False).replace('</', '<\\/')
+    boot = ('<script src="%s/i18n/places-%s.js" defer></script>'
+            '<script>window.CLN_FIXED_LANG=%s;window.CLN_DICT=%s;</script>'
+            '<script src="%s/clinic-lang.js?v=21" defer></script>') % (BASE, lang, json.dumps(lang), data, BASE)
     redirect = ("<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);"
                 "if(m&&m[1]!=='%s'){var p=location.pathname.split('/').pop()||'index.html';"
                 "var b='%s/';location.replace(b+(m[1]==='ar'?'':(m[1]==='en'?p.replace(/\\.html$/,'-en.html'):m[1]+'/'+p))+location.hash);}})();</script>") % (lang, BASE)
@@ -254,6 +283,8 @@ def main():
             html = fix_links(html, lang)
             if lang not in ('ar', 'en') or (lang == 'en' and page in RUNTIME_EN):
                 html = runtime(html, page, lang)
+                if page == 'index':
+                    write_places(lang)
             if lang == 'ar':
                 out = os.path.join(DIST, 'index.html' if page == 'index' else page + '.html')
             elif lang == 'en':

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var L = window.CLN_FIXED_LANG, D = window.CLN_DICT || {};
+  /* أسماء الأماكن في ملف منفصل؛ لو ماوصلش، الصفحة بتشتغل بنص الواجهة بس والأسماء تفضل عربي */
+  if (window.CLN_PLACES) { for (var _k in window.CLN_PLACES) { if (!( _k in D)) D[_k] = window.CLN_PLACES[_k]; } }
   if (!L || L === 'ar') return;
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1 };
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
