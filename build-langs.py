@@ -185,7 +185,7 @@ def main():
             if lang == 'ar':
                 html = ar
             elif lang == 'en':
-                html = en
+                html = translate(ar, cat['en'])
             else:
                 html = translate(ar, cat[lang])
             html = fix_head(html, page, lang)
