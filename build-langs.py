@@ -67,6 +67,12 @@ def _lookup(chunk, table):
     key = ' '.join(raw.split())
     v = table.get(key)
     if v is None:
+        # «اسم مكان (عدد)» → نترجم اسم المكان ونسيب العدد
+        _cc = re.match(r'^(.+?) \(([\d,]+)\)$', key)
+        if _cc:
+            _p = table.get(_cc.group(1).strip())
+            if _p:
+                return lead + _p + ' (' + _cc.group(2) + ')' + trail
         for _pre, _rep in PREFIX:
             if key.startswith(_pre):
                 rest = key[len(_pre):]

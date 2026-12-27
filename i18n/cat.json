@@ -218,6 +218,24 @@
   "اللي مش منشور مكتوب عليه «غير منشورة» بدل التخمين.": "ce qui n'est pas publié porte la mention « non publiée » au lieu d'une supposition.",
   "— مفيش منشأة مكتوبة من غير مصدر.": "— aucun établissement n'est décrit sans source.",
   "منشآت اتراجعت من صفحتها، واللي عليها رقم هاتف": "Établissements vérifiés sur leur propre page, avec un numéro de téléphone",
-  "{0} صف": "{0} lignes"
+  "{0} صف": "{0} lignes",
+  "كل صف له رابط مصدر وتاريخ آخر مراجعة": "Chaque ligne a un lien vers sa source et la date de sa dernière vérification",
+  "كل التخصصات": "Toutes les spécialités",
+  "صف": "ligne",
+  "الأقرب ليّا": "Les plus proches",
+  "من فين البيانات": "D'où viennent les données",
+  "العيادات: 1، والمختبرات: 0 — مش بنضيف حاجة قبل التحقق من صفحتها.": "Cliniques : 1, laboratoires : 0 — nous n'ajoutons rien avant d'avoir vérifié sa page.",
+  "كل صف فيه رابط المصدر وتاريخ آخر مراجعة.": "Chaque ligne contient le lien de sa source et la date de sa dernière vérification.",
+  "المنهجية والأرقام كاملة": "Méthodologie et chiffres complets",
+  "قبل ما تعتمد على أي صف": "Avant de vous fier à une ligne",
+  "الدبابيس على مستوى المدينة في كثير من الصفوف.": "Les repères sont à l'échelle de la ville dans beaucoup de lignes.",
+  "مفيش حجز مؤكد ولا تقييمات منشورة، والدليل مش بديل عن استشارة طبية.": "Aucune réservation confirmée ni avis publié, et le répertoire ne remplace pas un avis médical.",
+  "المطالبة بالملف طلب فقط، مش تأكيد إن الملف موثّق. بنراجع ونتواصل قبل أي تغيير.": "Revendiquer une fiche n'est qu'une demande, pas une confirmation que la fiche est vérifiée. Nous vérifions et vous contactons avant tout changement.",
+  "المطالبة أو تصحيح بيانات": "Revendiquer ou corriger des données",
+  "الدول": "Pays",
+  "اختار دولة": "Choisir un pays",
+  "افتح الصفحة": "Ouvrir la page",
+  "{0} دولة فيها بيانات. اختار دولة من الشبكة تحت عشان تشوف جدول منشآتها كامل.": "{0} pays avec données. Choisissez un pays dans la grille ci-dessous pour voir le tableau complet de ses établissements.",
+  "{0} دولة": "{0} pays"
  }
 }

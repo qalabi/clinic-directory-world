@@ -192,5 +192,22 @@
  "— مفيش منشأة مكتوبة من غير مصدر.": "— no facility is described without a source.",
  "منشآت اتراجعت من صفحتها، واللي عليها رقم هاتف": "Facilities checked on their own page, with a phone number",
  "{0} صف": "{0} rows",
- "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Every row has a link to its source and the date of its last check — no facility is described without a source."
+ "كل صف له رابط مصدر وتاريخ آخر مراجعة — مفيش منشأة مكتوبة من غير مصدر.": "Every row has a link to its source and the date of its last check — no facility is described without a source.",
+ "كل صف له رابط مصدر وتاريخ آخر مراجعة": "Every row has a link to its source and the date of its last check",
+ "كل التخصصات": "All specialties",
+ "صف": "row",
+ "الأقرب ليّا": "Nearest to me",
+ "من فين البيانات": "Where the data comes from",
+ "العيادات: 1، والمختبرات: 0 — مش بنضيف حاجة قبل التحقق من صفحتها.": "Clinics: 1, laboratories: 0 — we add nothing before checking its page.",
+ "كل صف فيه رابط المصدر وتاريخ آخر مراجعة.": "Every row carries the link to its source and the date of its last check.",
+ "المنهجية والأرقام كاملة": "Methodology and full figures",
+ "قبل ما تعتمد على أي صف": "Before you rely on a row",
+ "الدبابيس على مستوى المدينة في كثير من الصفوف.": "Pins are at city level in many rows.",
+ "مفيش حجز مؤكد ولا تقييمات منشورة، والدليل مش بديل عن استشارة طبية.": "No confirmed booking and no published reviews, and the directory is no substitute for medical advice.",
+ "المطالبة بالملف طلب فقط، مش تأكيد إن الملف موثّق. بنراجع ونتواصل قبل أي تغيير.": "Claiming a listing is only a request, not confirmation that the listing is verified. We check and get in touch before any change.",
+ "المطالبة أو تصحيح بيانات": "Claim or correct data",
+ "اختار دولة": "Choose a country",
+ "افتح الصفحة": "Open the page",
+ "{0} دولة فيها بيانات. اختار دولة من الشبكة تحت عشان تشوف جدول منشآتها كامل.": "{0} countries with data. Choose a country in the grid below to see the full table of its facilities.",
+ "{0} دولة": "{0} countries"
 }
