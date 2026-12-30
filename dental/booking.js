@@ -29,7 +29,7 @@
       hoursGeneric: 'Times are confirmed with the centre.',
       needName: 'Enter your name.', needPhone: 'Enter your WhatsApp number.', needHour: 'Pick a time.',
       noWa: 'No WhatsApp number for this facility — use the call button.',
-      general: 'Consultation visit', consult: 'Consultation',
+      general: 'Visit', consult: 'Consultation',
       msg: 'Appointment request', msgService: 'Service', msgDay: 'Day', msgHour: 'Time',
       msgName: 'Name', msgPhone: 'Phone', msgFacility: 'Facility', msgAddr: 'Address'
     }
