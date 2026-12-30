@@ -671,7 +671,7 @@ function fillHome(R) {
     '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a></nav>';
   var ctySel = '<select id="cty-pick" class="cty-pick" aria-label="' + esc(p('ctyPick')) + '"><option value="">' + esc(p('ctyAll')) + '</option>' +
     countries.filter(function(c){ return c.real > 0; }).sort(function(a,b){ return loc(a.name).localeCompare(loc(b.name)); }).map(function(c){
-      return '<option value="' + esc(c.code) + '"' + (detectedCountry === c.code ? ' selected' : '') + '>' + esc(loc(c.name)) + '</option>';
+      return '<option value="' + esc(c.code) + '">' + esc(loc(c.name)) + '</option>';
     }).join('') + '</select>';
   var toprow = '<div class="toprow">' + ctySel +
     '<div class="search big"><span class="search-ico"></span><input type="search" id="q" placeholder="' + esc(p('sp')) + '" autocomplete="off" autocorrect="off" aria-label="' + esc(p('sp')) + '"><ul id="sugg" class="sugg" hidden></ul></div>' +
