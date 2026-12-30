@@ -735,6 +735,8 @@ function listView(key, R) {
 
 
 /* ---------- v3b: countries only on the map and in search results ---------- */
+Object.assign(P.ar, { idxSearch: function (n) { return n.toLocaleString('ar') + ' في البحث العالمي'; }, idxMore: function (n) { return '+' + n.toLocaleString('ar') + ' منشأة رسمية في فرنسا والدنمارك'; }, bkCallH: 'اتصل للمركز' });
+Object.assign(P.en, { idxSearch: function (n) { return n.toLocaleString('en') + ' in the world search'; }, idxMore: function (n) { return '+' + n.toLocaleString('en') + ' official facilities in France and Denmark'; }, bkCallH: 'Call the centre' });
 Object.assign(P.ar, { attSrc: 'المصدر', attLic: 'الرخصة', attLicLink: 'رابط الرخصة', attPulled: 'تاريخ السحب' });
 Object.assign(P.en, { attSrc: 'Source', attLic: 'Licence', attLicLink: 'Licence link', attPulled: 'Retrieved' });
 Object.assign(P.ar, { mapT: 'الخريطة', mapSub: 'اضغط لفتح الخريطة، وابحث فيها عن دولة أو مدينة.', kCountry: 'دولة' });
