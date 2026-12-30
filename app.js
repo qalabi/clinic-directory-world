@@ -556,7 +556,7 @@ function realSheet(d, c, cc) {
   var share = '<div class="share-row"><button type="button" class="btn tinted" data-share="' + esc(shareUrl) + '" data-share-name="' + esc(loc(c.name)) + '">' + t('share') + '</button>' +
     '<a class="btn tinted" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(loc(c.name) + ' — ' + shareUrl) + '">' + t('shareWa') + '</a></div>';
   return { title: loc(c.name), html: '<p class="fact">' + esc(loc(c.type)) + (loc(c.city) ? ' \u00b7 ' + esc(loc(c.city)) : '') + '</p>' +
-    actionBtns(c.name, c.phone) + kv(rows) + bookingBox(c) + geo + share +
+    actionBtns(c.name, c.phone) + bookingBox(c) + kv(rows) + geo + share +
     '<a class="btn tinted" href="#/join">' + t('corr') + '</a><p class="foot">' + t('wdWarn') + '</p>' };
 }
 
