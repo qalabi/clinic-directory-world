@@ -489,6 +489,7 @@ function tile(r, km) {
     '<span class="fbadges">' + (r[9] ? '<i class="bd off">' + p('badgeOff') + '</i>' : '') + (r[8] ? '<i class="bd ph">' + p('badgePh') + '</i>' : '') + '</span></a>';
 }
 var ROWS = null;
+var TOTAL_FAC = 0;
 function buildRows(all) {
   if (ROWS) return ROWS;
   var byCity = {};
@@ -596,11 +597,30 @@ function route() {
     if (detectedCountry === null) detectedCountry = detectCountryCode(idx) || '';
     var fab = document.getElementById('fab-guide');
     if (fab) fab.style.display = h ? '' : 'none';   /* في الهوم الشريط موجود، فالزر العائم زيادة */
+    TOTAL_FAC = idx.reduce(function (n, c) { return n + (c.real || 0); }, 0);
     return load('data/all.json').then(function (all) {
       var R = buildRows(all);
       var view = lm ? 'l:' + lm[1] + ':' + lang : 'home:' + lang;
       if (h === '#/join' || fm || !lm) {
         if (app.getAttribute('data-view') !== 'home:' + lang) { app.innerHTML = homeView(); app.setAttribute('data-view', 'home:' + lang); fillHome(R); }
+      }
+      if (lm && /^country:/i.test(decodeURIComponent(lm[1]))) {
+        var ckey = decodeURIComponent(lm[1]), ccode = ckey.slice(8).toUpperCase();
+        return load('data/' + ccode.toLowerCase() + '.json').then(function (d) {
+          var crow = (d.real || []).map(function (x) {
+            var n = x.name || {}, ci = x.city || {}, g = x.geo || {};
+            return [ccode, x.slug, n.en || '', n.ar || '', ci.en || '', ci.ar || '', g.lat, g.lon, x.phone || '', x.official ? 1 : 0];
+          });
+          var R2 = { all: crow, official: crow.filter(function (r) { return r[9]; }), phone: crow.filter(function (r) { return r[8]; }), byCity: {}, cities: [] };
+          closeSheet(); app.innerHTML = listView(ckey, R2); app.setAttribute('data-view', 'l:' + ckey + ':' + lang);
+          var main = app.querySelector('main');
+          if (main && d.sources && d.sources[0]) {
+            var sc = d.sources[0];
+            main.insertAdjacentHTML('beforeend', '<p class="foot att">' + esc(p('attSrc')) + ': ' + esc(sc.name) + ' · ' + esc(p('attLic')) + ': ' + esc(sc.licence) + ' · <a href="' + esc(sc.licence_url) + '" rel="noopener" target="_blank">' + esc(p('attLicLink')) + '</a> · ' + esc(p('attPulled')) + ': ' + esc(sc.pulled) + '</p>');
+          }
+          fillGrid(crow, 'lg', 'lmore');
+          return;
+        });
       }
       if (lm) { closeSheet(); app.innerHTML = listView(decodeURIComponent(lm[1]), R); app.setAttribute('data-view', view); var gl = listRows(decodeURIComponent(lm[1]), R); fillGrid(gl.rows, 'lg', 'lmore'); return; }
       if (h === '#/join') { openSheet(joinSheet(), '#/'); return; }
@@ -640,6 +660,7 @@ function sectionBlock(id, title, sub, key, rows, extraCls) {
 }
 function fillHome(R) {
   var nPh = R.all.filter(function (r) { return r[8]; }).length;
+  var nTotal = TOTAL_FAC || R.all.length;
   /* الصف الأول: الدولة + البحث + الفئات في سطر واحد فوق الهيرو، عشان الزائر
      يختار فئة من أول لحظة بدل ما ينزل يدوّر عليها. الفئات هي نفس الأزرار
      اللي كانت تحت البانر — اتنقلت مش اتشالت. */
@@ -714,6 +735,8 @@ function listView(key, R) {
 
 
 /* ---------- v3b: countries only on the map and in search results ---------- */
+Object.assign(P.ar, { attSrc: 'المصدر', attLic: 'الرخصة', attLicLink: 'رابط الرخصة', attPulled: 'تاريخ السحب' });
+Object.assign(P.en, { attSrc: 'Source', attLic: 'Licence', attLicLink: 'Licence link', attPulled: 'Retrieved' });
 Object.assign(P.ar, { mapT: 'الخريطة', mapSub: 'اضغط لفتح الخريطة، وابحث فيها عن دولة أو مدينة.', kCountry: 'دولة' });
 Object.assign(P.en, { mapT: 'Map', mapSub: 'Tap to open the map, and search it for a country or city.', kCountry: 'Country' });
 function startLocate() { setStatus(''); }
