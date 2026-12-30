@@ -669,7 +669,7 @@ function fillHome(R) {
     '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:clinic') + '">' + esc(p('catClinic')) + ' <b>0</b></a>' +
     '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:lab') + '">' + esc(p('catLab')) + ' <b>0</b></a>' +
     '<a class="cat-chip dim" href="#/l/' + encodeURIComponent('cat:pharm') + '">' + esc(p('catPharm')) + ' <b>0</b></a></nav>';
-  var ctySel = '<select id="cty-pick" class="cty-pick" aria-label="' + esc(p('ctyPick')) + '"><option value="">' + esc(p('ctyAll')) + '</option>' +
+  var ctySel = '<select id="cty-pick" class="cty-pick" aria-label="' + esc(p('ctyPick') || (lang === 'ar' ? 'اختر الدولة' : 'Choose a country')) + '"><option value="">' + esc(p('ctyAll') || (lang === 'ar' ? 'كل الدول' : 'All countries')) + '</option>' +
     countries.filter(function(c){ return c.real > 0; }).sort(function(a,b){ return loc(a.name).localeCompare(loc(b.name)); }).map(function(c){
       return '<option value="' + esc(c.code) + '">' + esc(loc(c.name)) + '</option>';
     }).join('') + '</select>';
