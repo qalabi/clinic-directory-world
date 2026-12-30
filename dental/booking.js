@@ -67,7 +67,7 @@
       if (t && services.indexOf(t) === -1) services.push(t);
     }
   }
-  if (!services.length) services = [T.general, T.consult];
+  services = [T.general, T.consult].concat(services);
 
   var slots = [];
   var m = hours.match(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/);
@@ -98,10 +98,12 @@
 
   var svcOpts = services.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
   var dayOpts = '';
-  var fmt = new Intl.DateTimeFormat(L === 'ar' ? 'ar' : 'en-GB', { weekday: 'long', day: '2-digit', month: '2-digit', numberingSystem: 'latn' });
+  var wd = new Intl.DateTimeFormat(L === 'ar' ? 'ar' : 'en-GB', { weekday: 'long' });
+  var two = function (n) { return ('0' + n).slice(-2); };
   for (var d = 1; d <= 14; d++) {
     var dt = new Date(); dt.setDate(dt.getDate() + d);
-    dayOpts += '<option value="' + fmt.format(dt) + '">' + esc(fmt.format(dt)) + '</option>';
+    var lab = wd.format(dt) + ' ' + two(dt.getDate()) + '/' + two(dt.getMonth() + 1);
+    dayOpts += '<option value="' + esc(lab) + '">' + esc(lab) + '</option>';
   }
   var hourOpts = slots.map(function (s) { return '<option>' + s + '</option>'; }).join('');
 
