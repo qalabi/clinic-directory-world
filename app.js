@@ -60,7 +60,7 @@ real: 'منشآت', realH: 'المنشآت', sampleH: 'عيادات تجريبي
     catClinic: 'العيادات',
     catLab: 'المعامل والتحاليل',
     catPharm: 'الصيدليات',
-    catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.',
+    catEmpty: 'لا بيانات لهذه الفئة بعد. سجّل منشأتك وستظهر هنا بعد المراجعة.',
     bookHow: 'الحجز: اتصل بالمنشأة أو ابعت طلب من هنا',
     fSpec: 'التخصص (مثال: أسنان، باطنية، أطفال)',
     fHours: 'ساعات العمل (مثال: يوميًا ١٠ص–٨م، الجمعة مغلق)',
@@ -381,7 +381,7 @@ document.addEventListener('submit', function (e) {
     name: v('name'), type: v('type'), country: v('country'), city: v('city'), address: v('address'), neighborhood: v('neighborhood'), services: v('services'), phone: v('phone'), email: v('email'),
     website: v('website'), specialty: v('specialty'), hours: v('hours'), prices: v('prices'), consent: 'yes', page_language: lang, botcheck: f.elements.botcheck.checked ? 'on' : '' };
   /* الطلبات بتروح على Supabase: جدول clinic_join، إدخال بس بالمفتاح العام.
-     كل حاجة بتتنضف على العميل قبل الإرسال: قصّ الطول، وسيلة تواصل واحدة على الأقل، والموافقة. */
+     كل شيء يُنظَّف على العميل قبل الإرسال: قصّ الطول، وسيلة تواصل واحدة على الأقل، والموافقة. */
   var SB_URL = 'https://looepytttvyowhtenmnp.supabase.co';
   var SB_KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
   var SB_TABLE = 'clinic_join';
@@ -472,7 +472,7 @@ window.addEventListener('hashchange', function () { navDepth += 1; route(); wind
 /* ---------- Play-store style home (v2): rows + grids, no countries in the UI ---------- */
 var P = {
   ar: { official: 'من صفحاتها الرسمية', officialSub: 'منشآت أخذنا بياناتها من موقعها الرسمي', phone: 'يوجد رقم هاتف', phoneSub: 'اتصل بالمنشأة مباشرة', all: 'كل المنشآت', hospitalsIn: 'مستشفيات في ', seeAll: 'الكل',
-    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', ctryLbl: 'الدولة', allCtry: 'كل الدول', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لسه مفيش بيانات للفئة دي. سجّل منشأتك وهيظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
+    near: 'الأقرب إليك', nearAsk: 'اعرض الأقرب إليّ', nearWait: 'جارٍ تحديد موقعك...', nearDeny: 'لم نتمكن من تحديد موقعك.', nearSub: 'حسب موقعك الحالي', more: 'عرض المزيد', badgeOff: 'رسمي', badgePh: 'هاتف', count: function (n) { return n.toLocaleString('ar') + ' منشأة'; }, hospital: 'مستشفى', sp: 'ابحث عن مستشفى أو مدينة', back: 'رجوع', km: 'كم', empty: 'لا توجد نتائج.', catHosp: 'المستشفيات', ctryLbl: 'الدولة', allCtry: 'كل الدول', catClinic: 'العيادات', catLab: 'المعامل والتحاليل', catPharm: 'الصيدليات', catEmpty: 'لا بيانات لهذه الفئة بعد. سجّل منشأتك وستظهر هنا بعد المراجعة.', catEmptyBtn: 'سجّل منشأتك' },
   en: { official: 'From official pages', officialSub: 'Details taken from the facility\u2019s own website', phone: 'Has a phone number', phoneSub: 'Call the facility directly', all: 'All facilities', hospitalsIn: 'Hospitals in ', seeAll: 'See all',
     near: 'Near you', nearAsk: 'Show facilities near me', nearWait: 'Finding your location...', nearDeny: 'Could not get your location.', nearSub: 'Based on your current location', more: 'Show more', badgeOff: 'Official', badgePh: 'Phone', count: function (n) { return n.toLocaleString('en') + ' facilities'; }, hospital: 'Hospital', sp: 'Search a hospital or city', back: 'Back', km: 'km', empty: 'No results.', catHosp: 'Hospitals', ctryLbl: 'Country', allCtry: 'All countries', catClinic: 'Clinics', catLab: 'Labs & diagnostics', catPharm: 'Pharmacies', catEmpty: 'No data for this category yet. List your facility and it appears here after review.', catEmptyBtn: 'List your facility' }
 };

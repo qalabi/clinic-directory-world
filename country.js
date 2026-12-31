@@ -195,7 +195,7 @@
       '<label>التخصص<select id="cx-spec"><option value="">كل التخصصات</option>' +
       specOpts.filter(function (s) { return specs[s[0]]; }).map(function (s) { return '<option value="' + s[0] + '">' + s[1] + ' (' + specs[s[0]] + ')</option>'; }).join('') +
       '</select></label><span class="fcount"><b id="cx-n">' + fmt(n) + '</b> صف</span></div>' +
-      '<p class="fhint">الفلتر شغّال في المتصفح. التصنيف من نوع المنشأة في المصدر، والتخصص مستخرج من اسمها، مش تصنيف رسمي.</p></div>';
+      '<p class="fhint">الفلتر شغّال في المتصفح. التصنيف من نوع المنشأة في المصدر، والتخصص مستخرج من اسمها، لا تصنيف رسمي.</p></div>';
 
     html += '<div class="panel"><div class="panel-h">الخريطة <span class="m" id="cx-mapn"></span></div><div id="cx-map" dir="ltr"></div></div>';
 
@@ -216,9 +216,9 @@
       return s.kind === 'official' ? '<li>' + fmt(s.count) + ' من صفحات المنشآت الرسمية نفسها.</li>'
         : '<li>' + fmt(s.count) + ' من <a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.name) + '</a> (' + esc(s.license) + ')، تاريخ الجلب <bdi>' + esc(s.date) + '</bdi>.</li>';
     }).join('');
-    html += '<div class="cards3"><div class="sidecard"><h3>من فين بيانات ' + esc(name) + '</h3><ul>' + srcs +
+    html += '<div class="cards3"><div class="sidecard"><h3>من أين بيانات ' + esc(name) + '</h3><ul>' + srcs +
       (tot > n ? '<li>نعرض ' + fmt(n) + ' من ' + fmt(tot) + ' في المصدر.</li>' : '') + '<li>كل صف فيه رابط المصدر وتاريخ آخر مراجعة.</li></ul><p style="margin:10px 0 0"><a href="data-status.html">المنهجية والأرقام كاملة</a></p></div>' +
-      '<div class="sidecard"><h3>قبل ما تعتمد على أي صف</h3><ul><li>اتصل بالمنشأة وأكّد العنوان والمواعيد.</li><li>الدبابيس على مستوى المدينة في كثير من الصفوف.</li><li>مفيش حجز مؤكد ولا تقييمات منشورة، والدليل مش بديل عن استشارة طبية.</li></ul></div>' + owner + '</div>';
+      '<div class="sidecard"><h3>قبل ما تعتمد على أي صف</h3><ul><li>اتصل بالمنشأة وأكّد العنوان والمواعيد.</li><li>الدبابيس على مستوى المدينة في كثير من الصفوف.</li><li>لا حجز مؤكد ولا تقييمات منشورة، والدليل ليس بديلًا عن استشارة طبية.</li></ul></div>' + owner + '</div>';
 
     cx.innerHTML = html;
     apply();

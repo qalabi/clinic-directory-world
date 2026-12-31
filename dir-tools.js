@@ -1,5 +1,5 @@
 /* العيادات — أدوات الدليل: حالة الفلتر في الرابط، وتنزيل CSV للصفوف الظاهرة.
-   مفيش بيانات مخترعة: التصدير بياخد اللي على الشاشة بالحرف، مع المصدر وتاريخ المراجعة. */
+   لا بيانات مخترعة: التصدير بياخد اللي على الشاشة بالحرف، مع المصدر وتاريخ المراجعة. */
 (function () {
   'use strict';
   var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 || location.pathname.indexOf('/en/') === 0;
@@ -7,7 +7,7 @@
     csv: 'Download CSV', rows: 'rows shown', note: 'Exports exactly the rows on screen now, with source and review date.',
     file: 'clinics', cleared: 'Clear filters', copied: 'Filtered link copied'
   } : {
-    csv: 'نزّل CSV', rows: 'صف ظاهر', note: 'بينزّل الصفوف اللي على الشاشة دلوقتي بالحرف، مع المصدر وتاريخ المراجعة.',
+    csv: 'نزّل CSV', rows: 'صف ظاهر', note: 'ينزّل الصفوف التي على الشاشة الآن بالحرف، مع المصدر وتاريخ المراجعة.',
     file: 'العيادات', cleared: 'مسح الفلاتر', copied: 'اتنسخ رابط الفلتر'
   };
 
@@ -46,7 +46,7 @@
     if (!p) return false;
     var any = false, q = $('q'), c = $('f-city'), s = $('f-spec');
     if (p.get('q') && q) { q.value = p.get('q'); any = true; }
-    /* القوائم بتتملى بعد التحميل، فلو مش جاهزة بعد بنستنى ونحاول تاني */
+    /* القوائم بتتملى بعد التحميل، فإن لم تكن جاهزة بعد ننتظر ونحاول مرة أخرى */
     if (p.get('city') && c) {
       if (c.options.length < 2) return false;
       c.value = p.get('city');
@@ -104,7 +104,7 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 
-  /* ---------- تصنيف النوع من اسم المنشأة (مش تخمين: من الكلمات اللي في الاسم) ---------- */
+  /* ---------- تصنيف النوع من اسم المنشأة (لا تخمين: من الكلمات التي في الاسم) ---------- */
   var PAT = {
     lab: /\blab\b|laborator|patholog|مختبر|معمل|تحاليل/i,
     hosp: /hospital|infirmary|medical complex|medical city|مستشفى|مستشفي|مستشفيات|مجمع طب|klinikum|krankenhaus|hospitalier/i,
