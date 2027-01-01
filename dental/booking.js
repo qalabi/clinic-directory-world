@@ -17,7 +17,7 @@
       noWa: 'رقم واتساب غير متاح لهذه المنشأة — استخدم زر الاتصال.',
       general: 'كشف', consult: 'استشارة',
       msg: 'طلب موعد', msgService: 'الخدمة', msgDay: 'اليوم', msgHour: 'الساعة',
-      msgName: 'الاسم', msgPhone: 'التليفون', msgFacility: 'المنشأة', msgAddr: 'العنوان'
+      msgName: 'الاسم', msgPhone: 'الهاتف', msgFacility: 'المنشأة', msgAddr: 'العنوان'
     },
     en: {
       title: 'Request an appointment',
