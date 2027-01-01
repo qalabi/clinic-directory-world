@@ -172,6 +172,14 @@ def fix_links(html):
 
     html = re.sub(r'(\bhref=")([^"]+)(")', rep, html)
 
+    # ٢ب) canonical و og:url لازم يشاوروا على النسخة الإنجليزية نفسها
+    def abs_en(mm):
+        u = mm.group(2)
+        u = u.replace('/dental/city/', '/dental/en/city/')
+        return mm.group(1) + u + mm.group(3)
+    html = re.sub(r'(<link rel="canonical" href=")([^"]+)(")', abs_en, html)
+    html = re.sub(r'(<meta property="og:url" content=")([^"]+)(")', abs_en, html)
+
     # ٣) لينك تبديل اللغة: كان بيشاور على الصفحة الإنجليزية نفسها → يشاور على العربية
     if ar_url:
         def sw(mm):
