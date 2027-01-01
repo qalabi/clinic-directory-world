@@ -1,0 +1,196 @@
+{
+ "_note": "قاموس صفحات المدن (dental/city) — المصدر الوحيد لنصوص الصفحة. أي نص واجهة جديد يتضاف هنا، مش في الصفحات.",
+ "_strings": {
+  "دليل العيادات › قسم الأسنان": "Clinic Directory › Dental",
+  "دليل العيادات": "Clinic Directory",
+  "قسم الأسنان": "Dental",
+  "عدد العيادات": "Clinics",
+  "برقم هاتف منشور": "With a phone",
+  "بساعات عمل منشورة": "With hours",
+  "التخصصات الموجودة": "Specialties present",
+  "افتح المدينة على الخريطة": "Open the city on the map",
+  "العيادة": "Clinic",
+  "هاتف": "Phone",
+  "ساعات العمل": "Hours",
+  "غير منشور": "not published",
+  "المصدر": "Source",
+  "المصادر والرخص": "Sources & licences",
+  "صحّح بيانات عيادة": "Correct a clinic's data",
+  "رجوع إلى الدليل": "Back to the directory",
+  "التخصص موسوم من المصدر نفسه. العيادة غير الموسومة تفضل غير موسومة — لا نضيف تخصص": "Specialties are tagged by the source. Untagged clinics stay untagged — we add no specialty",
+  "هذا دليل بيانات، وليس استشارة طبية. للحالات العاجلة اتصل بالطوارئ في بلدك.": "This is a data directory, not medical advice. In an emergency, call the emergency number in your country.",
+  "بيانات © مساهمو OpenStreetMap، متاحة تحت رخصة ODbL": "Data © OpenStreetMap contributors, available under the ODbL licence",
+  "طب أسنان عام": "General dentistry",
+  "تقويم الأسنان": "Orthodontics",
+  "زراعة الأسنان": "Dental implants",
+  "زراعة أسنان": "Dental implants",
+  "تجميل أسنان": "Cosmetic dentistry",
+  "التجميل والتبييض": "Cosmetic dentistry & whitening",
+  "علاج جذور": "Root canal treatment",
+  "علاج الجذور": "Root canal treatment",
+  "علاج لثة": "Gum treatment",
+  "علاج اللثة": "Gum treatment",
+  "أسنان الأطفال": "Paediatric dentistry",
+  "أسنان أطفال": "Paediatric dentistry",
+  "جراحة الفم والوجه": "Oral and maxillofacial surgery",
+  "التركيبات والتعويضات": "Crowns & prosthetics",
+  "الاثنين": "Mon",
+  "الثلاثاء": "Tue",
+  "الأربعاء": "Wed",
+  "الخميس": "Thu",
+  "الجمعة": "Fri",
+  "السبت": "Sat",
+  "الأحد": "Sun",
+  "التخصص موسوم من المصدر نفسه. العيادة غير الموسومة تفضل غير موسومة — لا نضيف تخصصًا بالاستنتاج.": "Specialties are tagged by the source itself. A clinic that is not tagged stays untagged — we add no specialty by inference.",
+  "الموقع": "Website",
+  "جراحة فم": "Oral surgery",
+  "مغلق": "closed",
+  "شوف الباقي في الدليل": "See the rest in the directory",
+  "عيادة أسنان في": "dental clinics in",
+  "، منها": ", of which",
+  "بطريقة تواصل منشورة (": "with a published way to reach them (",
+  "المجموع أكبر من عدد العيادات لأن العيادة الواحدة قد يكون لديها أكثر من تخصص.": "The totals add up to more than the number of clinics, because one clinic can carry more than one specialty.",
+  "برقم هاتف). الترتيب يبدأ بالعيادات اللي لديها رقم تليفون، وكل سجل مبني على بيانات OpenStreetMap بمصدره وتاريخ تحديثه. الأرقام والمواعيد تتغير، فتأكد من الرقم قبل الزيارة.": "with a phone). The order starts with the clinics that have a phone number, and every record is built on OpenStreetMap data with its source and update date. Numbers and hours change, so check the number before you visit.",
+  "مرجع عيادات الأسنان بالعربي": "Dental Reference",
+  "عيادة": "clinic",
+  "عيادات": "clinics",
+  "مرجع عيادات الأسنان": "Dental Reference",
+  "تركيبات أسنان": "Dentures",
+  "انتهت النتائج": "No more results",
+  "العودة إلى الصفحة الأولى": "Back to the first page",
+  "هذه الصفحة فارغة لأن كل العيادات التي لديها طريقة تواصل ظهرت في الصفحات السابقة.": "This page is empty because every clinic with a published way to reach them already appeared on the earlier pages."
+ },
+ "_patterns": [
+  [
+   "^(.+) · (\\d+) عيادة أسنان في هذا الدليل$",
+   "{1} · {2} dental clinics in this directory"
+  ],
+  [
+   "^(\\d+) عيادة أسنان في (.+)، منها (\\d+) بطريقة تواصل منشورة \\((\\d+) برقم هاتف\\)\\. الترتيب يبدأ بالعيادات التي لديها رقم هاتف، وكل سجل مبني على بيانات OpenStreetMap بمصدره وتاريخ تحديثه\\. الأرقام والمواعيد تتغير، فتأكد من الرقم قبل الزيارة\\.$",
+   "{1} dental clinics in {2}, of which {3} with a published way to reach them ({4} with a phone number). The order starts with the clinics that have a phone number, and every record is built on OpenStreetMap data with its source and update date. Numbers and hours change, so check the number before you visit."
+  ],
+  [
+   "^تُعرض (\\d+) من (\\d+)\\.$",
+   "Showing {1} of {2}."
+  ],
+  [
+   "^› (.+)$",
+   "› {1}"
+  ],
+  [
+   "^(.+) — انتهت النتائج \\| (.+)$",
+   "Dental clinics in {1} — no more results | {2}"
+  ],
+  [
+   "^تُعرض (\\d+) عيادة لديها طريقة تواصل من إجمالي (\\d+) — والباقي بلا هاتف ولا موقع في المصدر\\. تُعرض (\\d+) من (\\d+) — صفحة (\\d+) من (\\d+)\\.$",
+   "Showing {1} clinics with a published way to reach them out of {2} — the rest have neither a phone nor a website in the source. Showing {3} of {4} — page {5} of {6}."
+  ],
+  [
+   "^عيادات الأسنان في (.+) — (\\d+) عيادة — صفحة (\\d+) من (\\d+) \\| (.+)$",
+   "Dental clinics in {1} — {2} clinics — page {3} of {4} | {5}"
+  ],
+  [
+   "^عيادات الأسنان في (.+) — (\\d+) عيادة \\| (.+)$",
+   "Dental clinics in {1} — {2} clinics | {3}"
+  ],
+  [
+   "^(.+) — ([\\d,]+) عيادة$",
+   "{1} — {2} clinics"
+  ],
+  [
+   "^(\\d+) عيادة$",
+   "{1} clinics"
+  ],
+  [
+   "^(.+) — (\\d+) عيادة \\| (.+)$",
+   "{1} — {2} clinics | {3}"
+  ],
+  [
+   "^(\\d+) عيادة أسنان في (.+)، (.+)، منها (\\d+) برقم هاتف منشور و(\\d+) بساعات عمل\\. كل سجل بمصدره وتاريخ تحديثه\\.$",
+   "{1} dental clinics in {2}, {3}, of which {4} with a published phone number and {5} with opening hours. Every record carries its source and update date."
+  ],
+  [
+   "^(\\d+) عيادة$",
+   "{1} clinics"
+  ],
+  [
+   "^عيادات الأسنان في (.+)$",
+   "Dental clinics in {1}"
+  ],
+  [
+   "^عيادة أسنان في (.+)$",
+   "Dental clinic in {1}"
+  ],
+  [
+   "^عيادات الأسنان في (.+?) — (\\d+) عيادة \\| مرجع عيادات الأسنان بالعربي$",
+   "Dental clinics in {1} — {2} clinics | Dental reference"
+  ],
+  [
+   "^عيادات الأسنان في (.+)$",
+   "Dental clinics in {1}"
+  ],
+  [
+   "^عيادات (.+)$",
+   "Clinics in {1}"
+  ],
+  [
+   "^كل العيادات في (.+)$",
+   "Clinics in {1}"
+  ],
+  [
+   "^التخصصات الموجودة في (.+)$",
+   "Specialties present in {1}"
+  ],
+  [
+   "^مدن قريبة في (.+)$",
+   "Nearby cities in {1}"
+  ],
+  [
+   "^(.+?) · (\\d+) عيادة أسنان في هذا الدليل$",
+   "{1} · {2} clinics in this directory"
+  ],
+  [
+   "^(\\d+) عيادة ·$",
+   "{1} clinics ·"
+  ],
+  [
+   "^(\\d+) تخصص$",
+   "{1} specialty"
+  ],
+  [
+   "^(\\d+) تخصصات$",
+   "{1} specialties"
+  ],
+  [
+   "^· آخر تحديث: (\\d{4}-\\d{2}-\\d{2})$",
+   "· last update: {1}"
+  ],
+  [
+   "^معروض (\\d+) من (\\d+)\\.$",
+   "Showing {1} of {2}."
+  ],
+  [
+   "^(\\d+) من (\\d+)$",
+   "{1} of {2}"
+  ]
+ ],
+ "_weekdays": {
+  "الاثنين": "Mon",
+  "الثلاثاء": "Tue",
+  "الأربعاء": "Wed",
+  "الخميس": "Thu",
+  "الجمعة": "Fri",
+  "السبت": "Sat",
+  "الأحد": "Sun"
+ },
+ "_cities": {},
+ "_city_extra": {
+  "ھەولێر": "Erbil",
+  "جيجو": "Jeju",
+  "هەولێر": "Erbil",
+  "سلێمانی": "Sulaymaniyah",
+  "دھۆک": "Duhok",
+  "کەرکووک": "Kirkuk",
+  "دهۆک": "Duhok"
+ }
+}

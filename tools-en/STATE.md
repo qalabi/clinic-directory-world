@@ -22,3 +22,7 @@
 ## Notes
 - Facility names, addresses, phones and coordinates are data and stay untouched. Arabic facility names stay Arabic on the EN page on purpose.
 - Serve locally to test: `python3 -m http.server 8099` in the repo root, then `http://127.0.0.1:8099/en/`.
+
+## الرفع
+
+**الرفع مسؤولية مالك الريبو (مفيش ناشر للريبو ده).** القاعدة القديمة «الناشر يرفع» كانت بتشاور على دور مش موجود، ووقفت شغل. اللي بيعدّل هو اللي بيرفع، بعد تحقق حيّ.
