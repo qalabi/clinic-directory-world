@@ -58,15 +58,25 @@
   "تركيبات أسنان": "Dentures",
   "انتهت النتائج": "No more results",
   "العودة إلى الصفحة الأولى": "Back to the first page",
-  "هذه الصفحة فارغة لأن كل العيادات التي لديها طريقة تواصل ظهرت في الصفحات السابقة.": "This page is empty because every clinic with a published way to reach them already appeared on the earlier pages."
+  "هذه الصفحة فارغة لأن كل العيادات التي لديها طريقة تواصل ظهرت في الصفحات السابقة.": "This page is empty because every clinic with a published way to reach them already appeared on the earlier pages.",
+  "٢٤ ساعة": "24 hours",
+  "24 ساعة": "24 hours"
  },
  "_patterns": [
+  [
+   "^عيادات أسنان فريقها يتحدث العربية في (.+) — (\\d+) عيادات موثّقة \\| (.+)$",
+   "Dental clinics with an Arabic-speaking team in {1} — {2} documented clinics | {3}"
+  ],
+  [
+   "^(\\d+) عيادة أسنان في (.+)، منها (\\d+) برقم هاتف منشور\\. الترتيب يبدأ بالعيادات التي لديها رقم هاتف، وكل سجل مستند إلى بيانات OpenStreetMap بمصدره وتاريخ تحديثه\\. الأرقام والمواعيد تتغير، فتأكد من الرقم قبل الزيارة\\.$",
+   "{1} dental clinics in {2}, of which {3} have a published phone number. The order starts with the clinics that have a phone number, and every record draws on OpenStreetMap data with its source and update date. Numbers and hours change, so check the number before you visit."
+  ],
   [
    "^(.+) · (\\d+) عيادة أسنان في هذا الدليل$",
    "{1} · {2} dental clinics in this directory"
   ],
   [
-   "^(\\d+) عيادة أسنان في (.+)، منها (\\d+) بطريقة تواصل منشورة \\((\\d+) برقم هاتف\\)\\. الترتيب يبدأ بالعيادات التي لديها رقم هاتف، وكل سجل مبني على بيانات OpenStreetMap بمصدره وتاريخ تحديثه\\. الأرقام والمواعيد تتغير، فتأكد من الرقم قبل الزيارة\\.$",
+   "^(\\d+) عيادة أسنان في (.+)، منها (\\d+) بطريقة تواصل منشورة \\((\\d+) برقم هاتف\\)\\. الترتيب يبدأ بالعيادات التي لديها رقم هاتف، وكل سجل مستند إلى بيانات OpenStreetMap بمصدره وتاريخ تحديثه\\. الأرقام والمواعيد تتغير، فتأكد من الرقم قبل الزيارة\\.$",
    "{1} dental clinics in {2}, of which {3} with a published way to reach them ({4} with a phone number). The order starts with the clinics that have a phone number, and every record is built on OpenStreetMap data with its source and update date. Numbers and hours change, so check the number before you visit."
   ],
   [

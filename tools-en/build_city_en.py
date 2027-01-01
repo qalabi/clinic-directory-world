@@ -54,8 +54,8 @@ def tr_text(t):
         return t.replace(s, COUNTRY[s])
     if s in CITY:
         return t.replace(s, CITY[s])
-    if '،' in s or s.startswith('،'):
-        segs = [x.strip() for x in s.split('،')]
+    if '،' in s or ',' in s:
+        segs = [x.strip() for x in re.split(r'[،,]', s)]
         ok = True
         outs = []
         for seg in segs:
@@ -72,6 +72,13 @@ def tr_text(t):
             outs.append(seg)
         if ok and any(o for o in outs):
             return t.replace(s, ', '.join(outs))
+    # سطر ساعات بيبدأ بيوم وينتهي بأوقات لاتينية: «الثلاثاء–الأحد 11 am–7:30 pm»
+    if re.split(r'[\s–-]', s)[0] in DAYS:
+        o = s
+        for a2, e2 in sorted(DAYS.items(), key=lambda x: -len(x[0])):
+            o = o.replace(a2, e2)
+        if not AR.search(o):
+            return t.replace(s, o)
     wd = DAYS
     # «الاثنين–الجمعة» مدى، و«، الثلاثاء، الأربعاء» قايمة، و«الاثنين» مفرد
     if all(part.strip(' ،') in wd for part in re.split(r'[،–-]', s) if part.strip(' ،')):
@@ -231,9 +238,12 @@ def fix_blocks(html):
             return m.group(0)
         if re.search(r'<(p|div|li|td|dd|dt|h1|h2|h3)[\s>]', inner):
             return '<%s%s>%s</%s>' % (tag, attrs, fix_blocks(inner), tag)
-        head, sep, tail = inner.partition('<a ')
-        if sep:
+        cut_at = min([x for x in (inner.find('<a '), inner.find('<b aria-current')) if x >= 0] or [-1])
+        if cut_at >= 0:
+            head, sep, tail = inner[:cut_at], inner[cut_at:cut_at+1], inner[cut_at:]
             inner = head
+        else:
+            sep, tail = '', ''
         parts = []
 
         def cut(mm):
@@ -254,7 +264,7 @@ def fix_blocks(html):
         for t2, a2, txt in parts:
             if txt and txt in new:
                 new = new.replace(txt, '<%s%s>%s</%s>' % (t2, a2, txt, t2), 1)
-        return '<%s%s>%s</%s>%s' % (tag, attrs, new, tag, ('<a ' + tail) if sep else '')
+        return '<%s%s>%s</%s>%s' % (tag, attrs, new, tag, tail if sep else '')
 
     def _unused(mm):
         return rep(type('M', (), {'group': lambda self, i: (mm.group(1), '', mm.group(2), '')[i-1] if i == 1 else (mm.group(1) if i == 1 else ('' if i == 2 else (mm.group(2) if i == 3 else mm.group(3))))})())
