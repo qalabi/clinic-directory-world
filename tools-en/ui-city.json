@@ -64,6 +64,22 @@
  },
  "_patterns": [
   [
+   "^فريقها يتحدث العربية — (\\d+)$",
+   "Arabic-speaking team — {1}"
+  ],
+  [
+   "^عيادات فاتحة السبت — (\\d+)$",
+   "Clinics open on Saturday — {1}"
+  ],
+  [
+   "^عيادات فريقها يتحدث العربية — (\\d+)$",
+   "Clinics with an Arabic-speaking team — {1}"
+  ],
+  [
+   "^عيادات فاتحة السبت$",
+   "Clinics open on Saturday"
+  ],
+  [
    "^عيادات أسنان فريقها يتحدث العربية في (.+) — (\\d+) عيادات موثّقة \\| (.+)$",
    "Dental clinics with an Arabic-speaking team in {1} — {2} documented clinics | {3}"
   ],
