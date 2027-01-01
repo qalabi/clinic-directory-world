@@ -21,6 +21,13 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+# استثناءات مقصودة: صفحات إنجليزية فيها نص عربي بالتصميم، مش سهو ترجمة.
+# القاعدة: كل استثناء ليه سبب مكتوب هنا — وإلا الفحص بيفضل أحمر والناس بتتعلم تتجاهله.
+EXEMPT_ARABIC = {
+    'dental/en/city/DE/berlin-arabic.html':
+        'صفحة عن عيادات فريقها بيتكلم عربي في برلين — الاسم والجملة العربية هما موضوع الصفحة.',
+}
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AR = re.compile(r'[\u0600-\u06FF]')
 SCRIPT = re.compile(r'<script\b.*?</script>', re.S | re.I)
@@ -73,7 +80,7 @@ def scan():
             stripped = SCRIPT.sub('', html)
             stripped = re.sub(r'(<a href="[^"]*/c/[^"]*"[^>]*>)([^<]+)(</a>)', r'\1\3', stripped)
             stripped = stripped.replace('العربية', '')  # اسم اللغة في مبدّل اللغة — مقصود
-            if AR.search(text_of(stripped)):
+            if AR.search(text_of(stripped)) and rel.replace(os.sep, '/') not in EXEMPT_ARABIC:
                 bad = sorted({t.strip() for t in re.findall(r'>([^<>]+)<', stripped)
                               if t.strip() and AR.search(t.strip())})
                 report['arabic_in_en'].append((rel, bad[:5]))
