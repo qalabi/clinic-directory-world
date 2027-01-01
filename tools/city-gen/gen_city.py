@@ -12,6 +12,13 @@ TAG_AR={'general':'طب أسنان عام','ortho':'تقويم الأسنان','
 TAG_EN={'general':'General dentistry','ortho':'Orthodontics','endo':'Root canal','implant':'Implants','cosmetic':'Cosmetic dentistry','pedo':'Paediatric dentistry','perio':'Periodontics','prostho':'Prosthodontics','surgery':'Oral surgery'}
 BASE='https://qalabi.github.io/clinic-directory-world/dental'
 PAGE=40
+REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def page_exists(cc, slug, lang):
+    """لينك بيوّدي على ٤٠٤ أسوأ من مفيش لينك — نربط بس اللي ليه صفحة."""
+    sub = ('en/c/' if lang == 'en' else 'c/')
+    return os.path.exists(os.path.join(REPO, 'dental', sub, cc, slug + '.html'))
 def fetch(u,path):
     if not os.path.exists(path):
         subprocess.run(['curl','-s',u,'-o',path],check=True)

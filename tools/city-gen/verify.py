@@ -23,6 +23,7 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AR = re.compile(r'[\u0600-\u06FF]')
+SCRIPT = re.compile(r'<script\b.*?</script>', re.S | re.I)
 TAG = re.compile(r'<[^>]+>')
 HREF = re.compile(r'href="([^"#?:]+\.html)(?:\?[^"]*)?"')
 TITLE = re.compile(r'<title>(.*?)</title>', re.S)
@@ -69,7 +70,8 @@ def scan():
             report['contradictory'].append((rel, total_pages))
 
         if '/en/' in rel:
-            stripped = re.sub(r'(<a href="[^"]*/c/[^"]*"[^>]*>)([^<]+)(</a>)', r'\1\3', html)
+            stripped = SCRIPT.sub('', html)
+            stripped = re.sub(r'(<a href="[^"]*/c/[^"]*"[^>]*>)([^<]+)(</a>)', r'\1\3', stripped)
             stripped = stripped.replace('العربية', '')  # اسم اللغة في مبدّل اللغة — مقصود
             if AR.search(text_of(stripped)):
                 bad = sorted({t.strip() for t in re.findall(r'>([^<>]+)<', stripped)
