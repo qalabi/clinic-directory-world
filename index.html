@@ -88,7 +88,7 @@ small,.note,.muted{font-size:13px}
       if (i >= chunks.length) { allLoaded = true; if (more && more.parentNode) more.parentNode.removeChild(more); }
       refilter(); progress();
       if (done) done();
-    }).catch(function () { busy = false; if (more) { more.disabled = false; more.textContent = 'جرّب تاني'; } });
+    }).catch(function () { busy = false; if (more) { more.disabled = false; more.textContent = 'جرّب مرة أخرى'; } });
   }
   if (more) more.addEventListener('click', function () { loadNext(); });
   /* أي فلتر أو بحث: نكمّل تحميل كل الصفوف الأول عشان النتيجة تبقى على الدليل كله */
@@ -122,7 +122,7 @@ small,.note,.muted{font-size:13px}
     if (note) note.textContent = 'مرتّب بالمسافة من مكانك، ومفيش موقعك متسجّل عندنا.';
   }
   if (near) near.addEventListener('click', function () {
-    if (!navigator.geolocation) { if (note) note.textContent = 'المتصفح مش بيدعم تحديد الموقع.'; return; }
+    if (!navigator.geolocation) { if (note) note.textContent = 'المتصفح لا يدعم تحديد الموقع.'; return; }
     near.disabled = true; near.textContent = 'بحدد مكانك…';
     navigator.geolocation.getCurrentPosition(function (p) {
       var go = function () { sortByDistance(p.coords.latitude, p.coords.longitude); };
@@ -131,7 +131,7 @@ small,.note,.muted{font-size:13px}
       step();
     }, function () {
       near.disabled = false; near.textContent = 'الأقرب ليّا';
-      if (note) note.textContent = 'مفيش إذن للوصول لمكانك. تقدر تدوس تاني وتسمح.';
+      if (note) note.textContent = 'لا يوجد إذن للوصول إلى مكانك. يمكنك الضغط مرة أخرى والسماح.';
     }, { timeout: 8000 });
   });
 })();

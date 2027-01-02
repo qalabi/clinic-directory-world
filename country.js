@@ -110,7 +110,7 @@
     hideStatic(true);
     fillSelect('all');
     var live = countries.filter(function (c) { return c.real > 0; }).sort(function (a, b) { return b.real - a.real; });
-    cx.innerHTML = '<div class="s-note cx-ask"><b>اختر دولتك</b>ما قدرناش نحدد دولتك من إعدادات المتصفح، فاختارها من القائمة جنب البحث أو من هنا. بنعرض لك منشآتها على طول.</div>' +
+    cx.innerHTML = '<div class="s-note cx-ask"><b>اختر دولتك</b>لم نتمكن من تحديد دولتك من إعدادات المتصفح، فاخترها من القائمة بجوار البحث أو من هنا. ونعرض لك منشآتها مباشرة.</div>' +
       '<div class="panel"><div class="panel-h">الدول <span class="m">' + fmt(live.length) + ' دولة</span></div><div style="padding:12px"><div class="s-cgrid">' +
       live.map(function (c) { return '<a class="s-cc" href="?c=' + c.code.toLowerCase() + '" data-cc="' + c.code.toLowerCase() + '"><span>' + esc(ar(c.name)) + '</span><b>' + fmt(c.real) + ' منشأة</b></a>'; }).join('') +
       '</div></div></div>';
